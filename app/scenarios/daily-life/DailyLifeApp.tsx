@@ -7,9 +7,9 @@ import {
   faArrowRotateLeft,
   faArrowUpRightFromSquare,
   faCheck,
+  faChevronDown,
   faCircleExclamation,
   faClock,
-  faListCheck,
   faPlay,
   faPlus,
   faRotate,
@@ -19,8 +19,8 @@ import { ScenarioSignIn } from "../../components/ScenarioSignIn";
 import { clearLearner, useLearner } from "../../lib/learner-session";
 import { DATA_CHANGED_EVENT } from "../practice-bank/bank-api";
 import {
-  DAILY_LIFE_CATEGORY_LABELS,
   type DailyLifeTaskStatus,
+  type DailyLifeTaskView,
 } from "../../../workers/practice-bank/src/shared/daily-life-types";
 import {
   getDailyLife,
@@ -35,7 +35,7 @@ const STATUS_LABEL: Record<DailyLifeTaskStatus, string> = {
   pending: "To do",
   waiting: "Waiting",
   needs_attention: "Needs attention",
-  completed: "Completed",
+  completed: "Done",
 };
 
 const QUICK_SITES = [
@@ -65,6 +65,55 @@ function formatTimeShort(iso: string): string {
   }
 }
 
+function ProgressRing({ percent, done, total }: { percent: number; done: number; total: number }) {
+  const radius = 42;
+  const circumference = 2 * Math.PI * radius;
+  return (
+    <div
+      className="dl-ring"
+      role="progressbar"
+      aria-valuenow={percent}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`${done} of ${total} tasks done`}
+    >
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle className="dl-ring__track" cx="50" cy="50" r={radius} />
+        <circle
+          className="dl-ring__fill"
+          cx="50"
+          cy="50"
+          r={radius}
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - percent / 100)}
+        />
+      </svg>
+      <div className="dl-ring__text">
+        <strong>
+          {done}/{total}
+        </strong>
+        <span>done</span>
+      </div>
+    </div>
+  );
+}
+
+function StepNode({ task }: { task: DailyLifeTaskView }) {
+  return (
+    <span className={`dl-step__node dl-step__node--${task.status}`} aria-hidden="true">
+      {task.status === "completed" ? (
+        <FontAwesomeIcon icon={faCheck} />
+      ) : task.status === "needs_attention" ? (
+        <FontAwesomeIcon icon={faCircleExclamation} />
+      ) : task.status === "waiting" ? (
+        <FontAwesomeIcon icon={faClock} />
+      ) : (
+        task.position
+      )}
+    </span>
+  );
+}
+
 export default function DailyLifeApp() {
   const username = useLearner();
   const [data, setData] = useState<DailyLifePayload | null>(null);
@@ -74,6 +123,8 @@ export default function DailyLifeApp() {
   const [busyAction, setBusyAction] = useState<"new" | "reset" | null>(null);
   const [confirmMode, setConfirmMode] = useState<"new" | "reset" | null>(null);
   const [banner, setBanner] = useState<{ tone: "info" | "success" | "error"; text: string } | null>(null);
+  // undefined = open the next task automatically. A number = the task the learner chose. 0 = everything closed.
+  const [chosenTask, setChosenTask] = useState<number | undefined>(undefined);
 
   const load = useCallback(
     async (silent = false) => {
@@ -165,6 +216,7 @@ export default function DailyLifeApp() {
     if (result.status === "ready") {
       setData(result.data);
       setResumedNotice(false);
+      setChosenTask(undefined);
       setBanner({
         tone: "success",
         text: "Started a new Daily Life session with a fresh situation and new combination of everyday tasks.",
@@ -183,6 +235,7 @@ export default function DailyLifeApp() {
     if (result.status === "ready") {
       setData(result.data);
       setResumedNotice(false);
+      setChosenTask(undefined);
       setBanner({
         tone: "info",
         text: "Your previous session was reset. Press “Start a new session” whenever you are ready for a fresh everyday situation.",
@@ -195,39 +248,46 @@ export default function DailyLifeApp() {
   const session = data?.session ?? null;
   const percent = session && session.taskCount > 0 ? Math.round((session.completedCount / session.taskCount) * 100) : 0;
   const allComplete = Boolean(session && session.taskCount > 0 && session.completedCount === session.taskCount);
+  const nextTask = session?.tasks.find((task) => task.status === "needs_attention" || task.status === "pending") ?? null;
+  const openId = chosenTask === undefined ? nextTask?.id ?? 0 : chosenTask;
+  const busy = busyAction !== null || loading;
+
+  const startNewFromBrief = () => {
+    if (!session || allComplete || session.completedCount === 0) void handleNewSession();
+    else setConfirmMode("new");
+  };
 
   return (
     <div className="dl-page">
-      <div className="dl-wrap">
-        <section className="dl-intro-card" aria-labelledby="dl-title">
-          <p className="dl-eyebrow">
-            <FontAwesomeIcon icon={faListCheck} aria-hidden="true" /> Everyday practice
-          </p>
-          <h1 id="dl-title">Daily Life</h1>
-          <p>
-            Work through a realistic set of everyday online jobs across Westford’s practice websites — shopping, bills, bookings,
-            emails, deliveries and banking — all using your existing Computer Steps username.
-          </p>
-          <div className="dl-how-it-works">
-            <div className="dl-how-item">
-              <strong>Real actions only</strong>
-              Tasks tick off automatically once you actually complete them on the Westford websites — never by opening a page or ticking a box manually.
-            </div>
-            <div className="dl-how-item">
-              <strong>Connected across sites</strong>
-              Payments use your shared Westford Bank balance and confirmations arrive in Westford Mail. Failed payments or cancelled bookings are spotted too.
-            </div>
-            <div className="dl-how-item">
-              <strong>Resume any time</strong>
-              Your progress stays saved across refreshes and sign-outs. Start a new session whenever you want a fresh situation.
-            </div>
+      <header className="dl-hero">
+        <div className="dl-wrap dl-hero__inner">
+          <div>
+            <h1>Daily Life</h1>
+            <p className="dl-hero__lead">A realistic set of everyday jobs across the Westford websites. Tasks tick off by themselves when you really do them.</p>
           </div>
-        </section>
+          {username ? (
+            <div className="dl-hero__user">
+              <span className="dl-account-pill">
+                <FontAwesomeIcon icon={faUser} aria-hidden="true" /> {data?.username ?? username}
+              </span>
+              {data ? (
+                <span className="dl-hero__count">
+                  {data.completedSessionsCount === 1 ? "1 session completed" : `${data.completedSessionsCount} sessions completed`}
+                </span>
+              ) : null}
+              <button type="button" className="dl-link-btn" onClick={() => clearLearner()}>
+                Switch username
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </header>
 
+      <div className="dl-wrap dl-content">
         {!username ? (
           <section className="dl-signin-box" aria-label="Sign in to Daily Life">
-            <h2 style={{ marginTop: 0, color: "#0b1f4b" }}>Use your Computer Steps username</h2>
-            <p style={{ color: "#3f4f68", marginBottom: "18px" }}>
+            <h2>Use your Computer Steps username</h2>
+            <p>
               Daily Life shares the same username as Westford Bank, Westford Foods, Westford Mail and all other Computer Steps scenarios.
               Sign in or create a username below to resume or begin your session.
             </p>
@@ -235,70 +295,6 @@ export default function DailyLifeApp() {
           </section>
         ) : (
           <>
-            <div className="dl-account-bar">
-              <div className="dl-account-meta">
-                <span className="dl-account-pill">
-                  <FontAwesomeIcon icon={faUser} aria-hidden="true" /> {data?.username ?? username}
-                </span>
-                {data ? (
-                  <span>
-                    {session ? (resumedNotice ? "Resumed your saved session" : "Active session") : "No active session"} ·{" "}
-                    {data.completedSessionsCount === 1
-                      ? "1 session completed"
-                      : `${data.completedSessionsCount} sessions completed`}
-                  </span>
-                ) : null}
-                <button
-                  type="button"
-                  className="dl-btn dl-btn--secondary"
-                  style={{ minHeight: "34px", padding: "5px 11px", fontSize: "0.84rem" }}
-                  onClick={() => clearLearner()}
-                >
-                  Switch username
-                </button>
-              </div>
-
-              <div className="dl-session-actions">
-                {session ? (
-                  <button
-                    type="button"
-                    className="dl-btn dl-btn--secondary"
-                    onClick={() => void load(true)}
-                    disabled={syncing || loading || busyAction !== null}
-                  >
-                    <FontAwesomeIcon icon={faRotate} spin={syncing} aria-hidden="true" />
-                    {syncing ? "Checking…" : "Check progress"}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="dl-btn dl-btn--primary"
-                  onClick={() => {
-                    if (!session || allComplete || session.completedCount === 0) {
-                      void handleNewSession();
-                    } else {
-                      setConfirmMode("new");
-                    }
-                  }}
-                  disabled={busyAction !== null || loading}
-                >
-                  <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
-                  {busyAction === "new" ? "Starting…" : "Start new session"}
-                </button>
-                {session ? (
-                  <button
-                    type="button"
-                    className="dl-btn dl-btn--warn"
-                    onClick={() => setConfirmMode("reset")}
-                    disabled={busyAction !== null || loading}
-                  >
-                    <FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden="true" />
-                    {busyAction === "reset" ? "Resetting…" : "Reset session"}
-                  </button>
-                ) : null}
-              </div>
-            </div>
-
             {confirmMode === "new" ? (
               <div className="dl-confirm-bar" role="alertdialog" aria-label="Confirm starting a new session">
                 <p>
@@ -340,154 +336,162 @@ export default function DailyLifeApp() {
             ) : null}
 
             {loading && !data ? (
-              <div className="dl-situation">
-                <p style={{ margin: 0, color: "#3f4f68" }}>Loading your Daily Life progress…</p>
-              </div>
+              <p className="dl-loading">Loading your Daily Life progress…</p>
             ) : !session ? (
-              <section className="dl-situation" aria-labelledby="dl-empty-heading">
-                <h2 id="dl-empty-heading">Ready for a realistic everyday session?</h2>
-                <p className="dl-situation__intro">
-                  Start a Daily Life session to receive a fresh situation and a varied set of 5–6 everyday tasks across shopping, bills,
-                  bookings, emails, deliveries and online safety. Progress saves automatically so you can leave and come back any time.
-                </p>
-                <div style={{ marginTop: "18px" }}>
-                  <button
-                    type="button"
-                    className="dl-btn dl-btn--primary"
-                    onClick={() => void handleNewSession()}
-                    disabled={busyAction !== null}
-                  >
+              <section className="dl-empty" aria-labelledby="dl-empty-heading">
+                <div>
+                  <h2 id="dl-empty-heading">Ready for a realistic everyday session?</h2>
+                  <p>
+                    You will get a fresh situation and 5–6 varied tasks across shopping, bills, bookings, emails, deliveries and online
+                    safety. Progress saves automatically, so you can leave and come back any time.
+                  </p>
+                  <button type="button" className="dl-btn dl-btn--primary" onClick={() => void handleNewSession()} disabled={busyAction !== null}>
                     <FontAwesomeIcon icon={faPlay} aria-hidden="true" />
                     {busyAction === "new" ? "Creating your session…" : "Start a new session"}
                   </button>
                 </div>
+                <ol className="dl-empty__how">
+                  <li>
+                    <strong>Do the real thing</strong>
+                    Open a website and carry out the task. Opening a page never counts.
+                  </li>
+                  <li>
+                    <strong>It ticks itself</strong>
+                    Payments, bookings and messages are spotted automatically.
+                  </li>
+                  <li>
+                    <strong>Pick up later</strong>
+                    Your session is saved when you leave.
+                  </li>
+                </ol>
               </section>
             ) : (
-              <>
-                <section className="dl-situation" aria-labelledby="dl-situation-heading">
-                  <div className="dl-situation__top">
-                    <div>
-                      <span className="dl-situation__badge">
-                        {resumedNotice ? "Resumed session" : "Current session"} · Started {formatTimeShort(session.createdAt)}
-                      </span>
-                      <h2 id="dl-situation-heading">{session.headline}</h2>
-                      <p className="dl-situation__intro">{session.intro}</p>
-                    </div>
-                    <div className="dl-progress-box" aria-live="polite">
-                      <div className="dl-progress-box__numbers">
-                        <strong>
-                          {session.completedCount} / {session.taskCount}
-                        </strong>
-                        <span>{percent}% done</span>
-                      </div>
-                      <div className="dl-progress-track" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-                        <div className="dl-progress-fill" style={{ width: `${percent}%` }} />
-                      </div>
-                    </div>
-                  </div>
-                  <p className="dl-auto-note">
-                    <span>
-                      Open each website below to carry out the task. When you come back to this tab, completed tasks update automatically.
+              <div className="dl-board">
+                <aside className="dl-side" aria-label="Session">
+                  <section className="dl-brief" aria-labelledby="dl-situation-heading">
+                    <span className="dl-brief__badge">
+                      {resumedNotice ? "Resumed session" : "Current session"} · {formatTimeShort(session.createdAt)}
                     </span>
-                    <span>Manual ticking is disabled — progress reflects real actions.</span>
-                  </p>
-                </section>
-
-                {allComplete ? (
-                  <section className="dl-all-done" role="status">
-                    <div>
-                      <h3>Everything on today’s list is complete</h3>
+                    <h2 id="dl-situation-heading">{session.headline}</h2>
+                    <p>{session.intro}</p>
+                    <div className="dl-brief__progress" aria-live="polite">
+                      <ProgressRing percent={percent} done={session.completedCount} total={session.taskCount} />
                       <p>
-                        Well done — every task was verified automatically from your actions across Westford’s practice websites.
-                        Ready for another day?
+                        {allComplete
+                          ? "Everything is done."
+                          : nextTask
+                            ? `Next: ${nextTask.title}`
+                            : "Finish the earlier task to unlock the next."}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      className="dl-btn dl-btn--primary"
-                      onClick={() => void handleNewSession()}
-                      disabled={busyAction !== null}
-                    >
-                      <FontAwesomeIcon icon={faPlus} aria-hidden="true" /> Start a new session
+                    <div className="dl-brief__actions">
+                      <button type="button" className="dl-btn dl-btn--light" onClick={() => void load(true)} disabled={syncing || busy}>
+                        <FontAwesomeIcon icon={faRotate} spin={syncing} aria-hidden="true" />
+                        {syncing ? "Checking…" : "Check progress"}
+                      </button>
+                      <button type="button" className="dl-btn dl-btn--gold" onClick={startNewFromBrief} disabled={busy}>
+                        <FontAwesomeIcon icon={faPlus} aria-hidden="true" />
+                        {busyAction === "new" ? "Starting…" : "New session"}
+                      </button>
+                    </div>
+                    <button type="button" className="dl-brief__reset" onClick={() => setConfirmMode("reset")} disabled={busy}>
+                      <FontAwesomeIcon icon={faArrowRotateLeft} aria-hidden="true" />
+                      {busyAction === "reset" ? "Resetting…" : "Reset session"}
                     </button>
                   </section>
-                ) : null}
 
-                <ol className="dl-tasks" aria-label="Everyday tasks">
-                  {session.tasks.map((task) => {
-                    const isCompleted = task.status === "completed";
-                    const isWaiting = task.status === "waiting";
-                    const isAttention = task.status === "needs_attention";
-                    return (
-                      <li key={task.id} className={`dl-task dl-task--${task.status}`}>
-                        <span className={`dl-task__icon dl-task__icon--${task.status}`} aria-hidden="true">
-                          {isCompleted ? (
-                            <FontAwesomeIcon icon={faCheck} />
-                          ) : isAttention ? (
-                            <FontAwesomeIcon icon={faCircleExclamation} />
-                          ) : isWaiting ? (
-                            <FontAwesomeIcon icon={faClock} />
-                          ) : (
-                            task.position
-                          )}
-                        </span>
+                  <details className="dl-fold">
+                    <summary>All Westford websites</summary>
+                    <div className="dl-shortcuts__links">
+                      {QUICK_SITES.map((site) => (
+                        <Link key={site.href} href={site.href} target="_blank" rel="noopener noreferrer" className="dl-shortcut">
+                          {site.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </details>
+                </aside>
 
-                        <div>
-                          <div className="dl-task__meta">
-                            <span className={`dl-chip dl-chip--status-${task.status}`}>{STATUS_LABEL[task.status]}</span>
-                            <span className="dl-chip dl-chip--category">{DAILY_LIFE_CATEGORY_LABELS[task.category]}</span>
-                            <span className="dl-chip dl-chip--site">{task.siteName}</span>
-                          </div>
-                          <h3>{task.title}</h3>
-                          <p className="dl-task__desc">{task.description}</p>
-                          {!isCompleted && !isWaiting ? <TaskGuide guidance={task.guidance} /> : null}
-                          {task.statusNote ? (
-                            <p className={`dl-task__note dl-task__note--${task.status}`}>
-                              {task.statusNote}
-                              {isCompleted && task.completedAt ? ` · Verified ${formatTimeShort(task.completedAt)}` : ""}
-                            </p>
-                          ) : null}
-                        </div>
-
-                        <div className="dl-task__action">
-                          {isWaiting ? (
-                            <span className="dl-btn dl-btn--secondary" aria-disabled="true" style={{ opacity: 0.65, cursor: "default" }}>
-                              Finish earlier task first
-                            </span>
-                          ) : (
-                            <Link
-                              href={task.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`dl-btn ${isCompleted ? "dl-btn--secondary" : "dl-btn--primary"}`}
-                            >
-                              {isCompleted ? `View ${task.siteName}` : `Open ${task.siteName}`}
-                              <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" style={{ fontSize: "0.82em" }} />
-                            </Link>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                <section className="dl-shortcuts" aria-label="Quick access to Westford websites">
-                  <h3>All Westford practice websites</h3>
-                  <div className="dl-shortcuts__links">
-                    {QUICK_SITES.map((site) => (
-                      <Link
-                        key={site.href}
-                        href={site.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="dl-shortcut"
-                      >
-                        {site.label}
-                      </Link>
-                    ))}
+                <section className="dl-list" aria-labelledby="dl-list-heading">
+                  <div className="dl-list__head">
+                    <h2 id="dl-list-heading">Your list</h2>
+                    <p>Open a site, do the task, then come back. It ticks itself.</p>
                   </div>
+
+                  {allComplete ? (
+                    <div className="dl-all-done" role="status">
+                      <div>
+                        <h3>Everything on today’s list is complete</h3>
+                        <p>Well done. Every task was checked automatically from what you did on the Westford websites.</p>
+                      </div>
+                      <button type="button" className="dl-btn dl-btn--primary" onClick={() => void handleNewSession()} disabled={busyAction !== null}>
+                        <FontAwesomeIcon icon={faPlus} aria-hidden="true" /> New session
+                      </button>
+                    </div>
+                  ) : null}
+
+                  <ol className="dl-steps">
+                    {session.tasks.map((task) => {
+                      const isOpen = openId === task.id;
+                      const isDone = task.status === "completed";
+                      const isWaiting = task.status === "waiting";
+                      const panelId = `dl-step-${task.id}`;
+                      return (
+                        <li key={task.id} className={`dl-step dl-step--${task.status}${isOpen ? " is-open" : ""}`}>
+                          <StepNode task={task} />
+                          <div className="dl-step__main">
+                            <button
+                              type="button"
+                              className="dl-step__head"
+                              aria-expanded={isOpen}
+                              aria-controls={panelId}
+                              onClick={() => setChosenTask(isOpen ? 0 : task.id)}
+                            >
+                              <span className="dl-step__heading">
+                                <span className="dl-step__title">{task.title}</span>
+                                <span className="dl-step__sub">
+                                  {task.siteName}
+                                  {task.id === nextTask?.id && !isOpen ? " · Up next" : ""}
+                                </span>
+                              </span>
+                              <span className={`dl-chip dl-chip--${task.status}`}>{STATUS_LABEL[task.status]}</span>
+                              <FontAwesomeIcon icon={faChevronDown} className="dl-step__chevron" aria-hidden="true" />
+                            </button>
+
+                            {isOpen ? (
+                              <div className="dl-step__body" id={panelId}>
+                                <p className="dl-step__desc">{task.description}</p>
+                                {task.statusNote ? (
+                                  <p className={`dl-task__note dl-task__note--${task.status}`}>
+                                    {task.statusNote}
+                                    {isDone && task.completedAt ? ` · Verified ${formatTimeShort(task.completedAt)}` : ""}
+                                  </p>
+                                ) : null}
+                                {!isDone && !isWaiting ? <TaskGuide guidance={task.guidance} /> : null}
+                                <div className="dl-step__action">
+                                  {isWaiting ? (
+                                    <span className="dl-step__locked">Finish the earlier task first</span>
+                                  ) : (
+                                    <Link
+                                      href={task.href}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`dl-btn ${isDone ? "dl-btn--secondary" : "dl-btn--primary"}`}
+                                    >
+                                      {isDone ? `View ${task.siteName}` : `Open ${task.siteName}`}
+                                      <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" style={{ fontSize: "0.82em" }} />
+                                    </Link>
+                                  )}
+                                </div>
+                              </div>
+                            ) : null}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
                 </section>
-              </>
+              </div>
             )}
           </>
         )}
