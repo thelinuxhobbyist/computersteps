@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ShopGate from "../components/shop/ShopGate";
 import ShopCatalog from "./ShopCatalog";
 import { SHOP_NAME } from "./shop-data";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function ShopPage() {
-  return <ShopCatalog />;
+  return (
+    <ShopGate>
+      <ShopCatalog />
+    </ShopGate>
+  );
 }

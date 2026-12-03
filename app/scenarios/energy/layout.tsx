@@ -23,7 +23,9 @@ export default function EnergyLayout({ children }: { children: ReactNode }) {
             <strong>Practice website.</strong> Westford Energy is not a real company and uses pretend money. Never enter your real
             details.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <EnergyHeader />

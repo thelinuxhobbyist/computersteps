@@ -1,9 +1,14 @@
+"use client";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { formatDate, formatMoney, formatSignedMoney, formatTime, groupByDay, type TransactionWithBalance } from "../bank-data";
+import { useLearner } from "../../../lib/learner-session";
+import { recordActivity } from "../../../lib/activity-api";
 
 /** Newest first, grouped by day. Each row opens to show the full details. */
 export default function TransactionList({ transactions }: { transactions: TransactionWithBalance[] }) {
+  const username = useLearner();
   const groups = groupByDay([...transactions].reverse());
 
   return (
@@ -14,7 +19,19 @@ export default function TransactionList({ transactions }: { transactions: Transa
           <ul className="pb-day__list">
             {group.transactions.map((transaction) => (
               <li key={transaction.id}>
-                <details className="pb-transaction">
+                <details
+                  className="pb-transaction"
+                  onToggle={(event) => {
+                    if (!username || !event.currentTarget.open) return;
+                    void recordActivity(username, {
+                      eventType: "bank.transaction_inspected",
+                      transactionId: transaction.id,
+                      description: transaction.description,
+                      amountPence: transaction.amountPence,
+                      reference: transaction.reference,
+                    });
+                  }}
+                >
                   <summary>
                     <span className="pb-transaction__name">
                       <strong>{transaction.description}</strong>

@@ -1,5 +1,6 @@
 import { BROADBAND_PAYEE, OLD_BROADBAND_PAYEE, checkCardDetails, normaliseCardNumber, readCardDetails, usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf, insertTransactions, loadAccount, type AccountRow } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import {
   bankTransactionFor,
   billStatuses,
@@ -255,7 +256,16 @@ export async function payEnergyByCard(request: Request, env: Env, rawUsername: s
   if (card.username_key !== key) return json({ error: "not_your_card" }, 400);
 
   const errors = checkCardDetails({ nameOnCard: card.name_on_card, cardNumber: card.card_number, expiry: card.expiry, cvv: card.cvv }, details);
-  if (Object.keys(errors).length > 0) return json({ error: "card_details_wrong", errors }, 400);
+  if (Object.keys(errors).length > 0) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "energy.payment_failed",
+      sourceSite: "energy",
+      status: "failed",
+      metadata: { reason: "card_details_wrong", amountPence },
+    });
+    return json({ error: "card_details_wrong", errors }, 400);
+  }
 
   const idempotencyKey = readIdempotencyKey(body.idempotencyKey);
   if (idempotencyKey === "invalid") return json({ error: "bad_idempotency_key" }, 400);
@@ -286,7 +296,17 @@ async function takeEnergyPayment(
   });
 
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(db, {
+        usernameKey: key,
+        eventType: "energy.payment_failed",
+        sourceSite: "energy",
+        status: "failed",
+        metadata: { reason: "insufficient_funds", amountPence, balancePence: debit.balancePence, method },
+        createdAt: now,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
 
@@ -302,6 +322,15 @@ async function takeEnergyPayment(
 
   const [bank, energy] = await Promise.all([loadAccount(db, key), loadEnergy(db, key)]);
   if (!debit.duplicate && energy) {
+    await recordActivityEvent(db, {
+      usernameKey: key,
+      eventType: "energy.bill_paid",
+      sourceSite: "energy",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { amountPence, reference: debit.reference, method },
+      createdAt: now,
+    });
     const methodLabel = method === "bank_transfer" ? "Bank transfer" : "Debit card";
     await sendScenarioMail(db, key, (holder) => [
       ...movementMail(holder, {
@@ -363,10 +392,29 @@ export async function payByBankTransfer(request: Request, env: Env, rawUsername:
   });
 
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "bank.payment_failed",
+        sourceSite: "bank",
+        status: "failed",
+        metadata: { reason: "insufficient_funds", payeeName, amountPence: checked.request.amountPence, balancePence: debit.balancePence },
+        createdAt: now,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
   if (!debit.duplicate) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "bank.transfer_completed",
+      sourceSite: "bank",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { payee: checked.request.payee, payeeName, amountPence: checked.request.amountPence, reference: debit.reference },
+      createdAt: now,
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) =>
       movementMail(holder, {
         description: payeeName,
@@ -402,17 +450,28 @@ export async function setUpDirectDebit(request: Request, env: Env, rawUsername: 
   if ("errors" in checked) return json({ error: "invalid_direct_debit", errors: checked.errors }, 400);
 
   const { accountName, sortCode, accountNumber, day } = checked.request;
+  const ddAt = new Date().toISOString();
   await env.BANK_DB.prepare(
     `UPDATE energy_accounts SET payment_method = 'direct_debit', dd_account_name = ?, dd_sort_code = ?, dd_account_number = ?, dd_day = ?, dd_set_up_at = ?
      WHERE username_key = ?`,
   )
-    .bind(accountName, sortCode, accountNumber, day, new Date().toISOString(), key)
+    .bind(accountName, sortCode, accountNumber, day, ddAt, key)
     .run();
+
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "energy.direct_debit_created",
+    sourceSite: "energy",
+    status: "completed",
+    entityRef: String(day),
+    metadata: { day },
+    createdAt: ddAt,
+  });
 
   const energy = await loadEnergy(env.BANK_DB, key);
   if (energy) {
     await sendScenarioMail(env.BANK_DB, key, (holder) =>
-      directDebitMail(holder, { accountNumber: energy.accountNumber, day, at: new Date().toISOString() }),
+      directDebitMail(holder, { accountNumber: energy.accountNumber, day, at: ddAt }),
     );
   }
   return json({ energy });
@@ -427,6 +486,13 @@ export async function cancelDirectDebit(env: Env, rawUsername: string): Promise<
   )
     .bind(key)
     .run();
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "energy.direct_debit_cancelled",
+    sourceSite: "energy",
+    status: "cancelled",
+    metadata: {},
+  });
   const energy = await loadEnergy(env.BANK_DB, key);
   return energy ? json({ energy }) : json({ error: "account_not_found" }, 404);
 }
@@ -449,6 +515,15 @@ export async function submitMeterReading(request: Request, env: Env, rawUsername
   await env.BANK_DB.prepare("INSERT INTO energy_readings (username_key, read_on, submitted_at, reading, source) VALUES (?, ?, ?, ?, 'customer')")
     .bind(key, readOn, now.toISOString(), checked.reading)
     .run();
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "energy.meter_reading_submitted",
+    sourceSite: "energy",
+    status: "completed",
+    entityRef: String(checked.reading),
+    metadata: { reading: checked.reading, readOn },
+    createdAt: now.toISOString(),
+  });
   await sendScenarioMail(env.BANK_DB, key, (holder) =>
     meterMail(holder, { accountNumber: energy.accountNumber, reading: checked.reading, readOn, at: now.toISOString() }),
   );
@@ -481,6 +556,15 @@ export async function sendEnergyMessage(request: Request, env: Env, rawUsername:
       )
         .bind(key, sentAt, checked.topic, checked.message, reference, sentAt, reply)
         .run();
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "energy.message_sent",
+        sourceSite: "energy",
+        status: "completed",
+        entityRef: reference,
+        metadata: { topic: checked.topic, reference },
+        createdAt: sentAt,
+      });
       await sendScenarioMail(env.BANK_DB, key, (holder) =>
         serviceMail(holder, {
           from: "energy",

@@ -22,7 +22,9 @@ export default function GpSurgeryLayout({ children }: { children: ReactNode }) {
           <p>
             <strong>Practice website.</strong> This surgery is not real. Never enter your real personal or medical information.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <GpHeader />

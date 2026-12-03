@@ -73,7 +73,7 @@ test("the final step needs the emergency confirmation", () => {
   assert.deepEqual(validateStep("check", { ...EMPTY_ANSWERS, confirmedNotUrgent: true }), {});
 });
 
-test("reference numbers look like YC-123456", () => {
-  assert.equal(makeReference(() => 0), "YC-100000");
-  assert.match(makeReference(), /^YC-\d{6}$/);
+test("reference numbers look like WS-123456", () => {
+  assert.equal(makeReference(() => 0), "WS-100000");
+  assert.match(makeReference(), /^WS-\d{6}$/);
 });

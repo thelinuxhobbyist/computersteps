@@ -1,0 +1,183 @@
+.quest-shell {
+  --q-ink: #1d2430;
+  --q-soft: #5c6570;
+  --q-paper: #f6f1e7;
+  --q-card: #fffdf8;
+  --q-line: #e3d9c8;
+  --q-accent: #1e3a5f;
+  --q-accent-soft: #e4f0ee;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.quest-brand,
+.quest-level {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--q-accent);
+}
+
+.quest-brand {
+  font-size: 1.7rem;
+  letter-spacing: 0.14em;
+}
+
+.quest-stage h1,
+.quest-done h1,
+.quest-choose h1 {
+  margin: 6px 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.quest-target {
+  margin: 18px 0 0;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-size: clamp(4.75rem, 18vw, 8.5rem);
+}
+
+.play-shell[data-scale="larger"] .quest-target {
+  font-size: clamp(6rem, 22vw, 10.5rem);
+}
+
+.play-shell[data-scale="largest"] .quest-target {
+  font-size: clamp(7.5rem, 28vw, 13rem);
+}
+
+.quest-target.is-yes {
+  animation: quest-yes 0.4s ease;
+}
+
+.quest-target.is-no {
+  animation: quest-no 0.35s ease;
+}
+
+@keyframes quest-yes {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes quest-no {
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.quest-hint {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+  font-size: 1.15rem;
+  color: var(--q-soft);
+}
+
+.quest-board {
+  width: min(100%, 40rem);
+  margin: 36px auto 0;
+}
+
+.quest-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.quest-key {
+  display: grid;
+  place-items: center;
+  width: clamp(1.35rem, 7.2vw, 2.75rem);
+  height: clamp(2.15rem, 8vw, 3rem);
+  border: 1px solid var(--q-line);
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  background: var(--q-card);
+  color: var(--q-ink);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 2.4vw, 1rem);
+}
+
+.quest-key--wide {
+  width: auto;
+  min-width: 4.8rem;
+  padding: 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+.quest-key.is-pressed {
+  background: var(--q-accent-soft);
+  border-color: var(--q-accent);
+  transform: translateY(1px);
+}
+
+.quest-progress {
+  width: min(100%, 28rem);
+  margin: 36px auto 0;
+  text-align: center;
+}
+
+.quest-progress p {
+  color: var(--q-soft);
+}
+
+.quest-challenges {
+  margin-top: 8px;
+}
+
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.quest-done,
+.quest-choose {
+  margin-top: 18px;
+}
+
+.quest-choose ol {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quest-choose button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 32rem);
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--q-line);
+  border-radius: 12px;
+  background: var(--q-card);
+  color: var(--q-ink);
+  font-weight: 700;
+  text-align: left;
+}
+
+.quest-choose button:disabled {
+  color: var(--q-soft);
+  cursor: not-allowed;
+}
+
+.play-shell[data-contrast="high"] .quest-key.is-pressed {
+  background: #ffe14a;
+  color: #000;
+}

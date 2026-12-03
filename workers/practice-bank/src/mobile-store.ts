@@ -1,5 +1,6 @@
 import { usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf, loadAccount } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { json, readJson, secureRandom } from "./http";
 import { makeEnquiryReference, simulatedReply } from "./messaging";
 import { debitSharedBalance, readIdempotencyKey } from "./payments";
@@ -154,7 +155,17 @@ export async function payMobileBill(request: Request, env: Env, rawUsername: str
     idempotencyKey,
   });
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence, mobile }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "mobile.payment_failed",
+        sourceSite: "mobile",
+        status: "failed",
+        metadata: { reason: "insufficient_funds", amountPence: next.amountPence, balancePence: debit.balancePence },
+        createdAt: now,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence, mobile }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
   await env.BANK_DB.prepare(
@@ -165,6 +176,15 @@ export async function payMobileBill(request: Request, env: Env, rawUsername: str
     .run();
   const [updated, bank] = await Promise.all([loadMobile(env.BANK_DB, key), loadAccount(env.BANK_DB, key)]);
   if (!debit.duplicate && updated) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "mobile.bill_paid",
+      sourceSite: "mobile",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { amountPence: next.amountPence, reference: debit.reference },
+      createdAt: now,
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) => [
       ...movementMail(holder, {
         description: MOBILE.name,
@@ -205,6 +225,14 @@ export async function changeMobilePlan(request: Request, env: Env, rawUsername: 
   const mobile = await loadMobile(env.BANK_DB, key);
   if (!mobile) return json({ error: "account_not_found" }, 404);
   await env.BANK_DB.prepare("UPDATE mobile_accounts SET plan_id = ? WHERE username_key = ?").bind(plan.id satisfies MobilePlanId, key).run();
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "mobile.plan_changed",
+    sourceSite: "mobile",
+    status: "completed",
+    entityRef: plan.id,
+    metadata: { planId: plan.id, planName: plan.name, monthlyPence: plan.monthlyPence },
+  });
   const updated = await loadMobile(env.BANK_DB, key);
   if (updated) {
     await sendScenarioMail(env.BANK_DB, key, (holder) =>
@@ -252,6 +280,15 @@ export async function sendMobileMessage(request: Request, env: Env, rawUsername:
       )
         .bind(key, now.toISOString(), topic.id, message, reference, now.toISOString(), reply)
         .run();
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "mobile.message_sent",
+        sourceSite: "mobile",
+        status: "completed",
+        entityRef: reference,
+        metadata: { topic: topic.id, reference },
+        createdAt: now.toISOString(),
+      });
       await sendScenarioMail(env.BANK_DB, key, (holder) =>
         serviceMail(holder, {
           from: "mobile",

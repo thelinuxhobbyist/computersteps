@@ -15,8 +15,6 @@ import {
   formatCvvInput,
   formatExpiryInput,
   formatPrice,
-  isPracticeCardNumber,
-  validateCardDetails,
   validateCardFormat,
   validateDeliveryDetails,
   type CardDetails,
@@ -25,6 +23,7 @@ import {
 } from "../shop/shop-data";
 import { payWithPracticeBank } from "../scenarios/practice-bank/bank-api";
 import { BANK_BASE } from "../scenarios/practice-bank/bank-data";
+import { useLearner } from "../lib/learner-session";
 
 type FormValues = DeliveryDetails & CardDetails;
 type FieldName = keyof FormValues;
@@ -100,6 +99,7 @@ function makeOrderNumber() {
 
 export default function CheckoutForm() {
   const router = useRouter();
+  const username = useLearner();
   const hasMounted = useHasMounted();
   const { lines, totals, itemCount } = useBasket();
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
@@ -153,19 +153,17 @@ export default function CheckoutForm() {
     event.preventDefault();
     if (checkingCard) return;
 
-    const usesPracticeCard = isPracticeCardNumber(values.cardNumber);
-    const cardErrors = usesPracticeCard ? validateCardDetails(values) : validateCardFormat(values);
-    const nextErrors: FieldErrors<FormValues> = { ...validateDeliveryDetails(values), ...cardErrors };
+    const nextErrors: FieldErrors<FormValues> = { ...validateDeliveryDetails(values), ...validateCardFormat(values) };
     if (Object.keys(nextErrors).length > 0) {
       showErrors(nextErrors);
       return;
     }
-
-    const orderNumber = makeOrderNumber();
-    if (usesPracticeCard) {
-      placeOrder(orderNumber);
+    if (!username) {
+      showErrors({}, "Sign in with your Computer Steps username before you pay. The money comes out of that bank account.");
       return;
     }
+
+    const orderNumber = makeOrderNumber();
 
     setCheckingCard(true);
     const details = {
@@ -178,7 +176,13 @@ export default function CheckoutForm() {
       expiry: values.expiry,
       cvv: values.cvv,
     };
-    const result = await payWithPracticeBank(details, totals.totalPence, orderNumber);
+    const result = await payWithPracticeBank(
+      details,
+      totals.totalPence,
+      orderNumber,
+      username,
+      Object.entries(lines).map(([id, quantity]) => ({ id, quantity })),
+    );
     setCheckingCard(false);
 
     if (result.ok) {
@@ -187,6 +191,10 @@ export default function CheckoutForm() {
       showErrors({ cardNumber: "We don't recognise this card number. Check each group of 4 numbers against your card." });
     } else if (result.reason === "card-details") {
       showErrors(result.errors);
+    } else if (result.reason === "wrong-account") {
+      showErrors({ cardNumber: "This card belongs to a different Computer Steps username. Use the card from the account you signed in with." });
+    } else if (result.reason === "sign-in") {
+      showErrors({}, "Sign in with your Computer Steps username before you pay. The money comes out of that bank account.");
     } else if (result.reason === "insufficient-funds") {
       showErrors(
         {},

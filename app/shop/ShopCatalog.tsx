@@ -16,6 +16,7 @@ import {
   CATEGORY_FILTERS,
   PRODUCTS,
   SORT_OPTIONS,
+  categoryLabel,
   filterProducts,
   formatItemCount,
   formatPrice,
@@ -49,8 +50,9 @@ export default function ShopCatalog() {
         <section className="shop-intro">
           <h1>{SHOP_NAME}</h1>
           <p>
-            Click on an item to see more about it, then add it to your basket. Nothing here costs real money — it is a safe
-            place to practise shopping online.
+            Westford Foods is a supermarket. You can buy food, household goods, toys, clothes, things for the home and
+            technology such as a television or a laptop. Search for an item, or choose a department. Nothing here costs real
+            money.
           </p>
         </section>
 
@@ -63,7 +65,7 @@ export default function ShopCatalog() {
                 id={searchId}
                 type="search"
                 className="shop-input"
-                placeholder="For example: tea"
+                placeholder="For example: tea, laptop or teddy"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 autoComplete="off"
@@ -82,7 +84,11 @@ export default function ShopCatalog() {
             </select>
           </div>
 
-          <div className="shop-filters" role="group" aria-label="Category">
+          <div className="shop-departments">
+            <p className="shop-departments__label" id="departments-label">
+              Departments
+            </p>
+            <div className="shop-filters" role="group" aria-labelledby="departments-label">
             {CATEGORY_FILTERS.map((filter) => (
               <button
                 key={filter.id}
@@ -94,6 +100,7 @@ export default function ShopCatalog() {
                 {filter.label}
               </button>
             ))}
+            </div>
           </div>
         </section>
 
@@ -145,7 +152,7 @@ export default function ShopCatalog() {
                       </p>
                     ) : null}
                     <p className="product-card__price">{formatPrice(product.pricePence)}</p>
-                    <p className="product-card__category">{product.category === "groceries" ? "Groceries" : "Household"}</p>
+                    <p className="product-card__category">{categoryLabel(product.category)}</p>
                   </div>
                   <Link href={href} className="product-card__add" aria-label={`View ${product.name}`}>
                     View item <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />

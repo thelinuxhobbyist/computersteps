@@ -1,0 +1,390 @@
+.pot-shell {
+  --q-ink: #1d2430;
+  --q-soft: #5c5144;
+  --q-paper: #f6f1e7;
+  --q-card: #fffdf8;
+  --q-line: #e6dccb;
+  --q-accent: #8a5a12;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.flag {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 2px solid #243044;
+  overflow: hidden;
+}
+
+.flag-afghanistan {
+  background: linear-gradient(90deg, #000 0 33.34%, #d32011 33.34% 66.67%, #007a36 66.67%);
+}
+
+.flag-japan {
+  background: #fff;
+}
+
+.flag-japan::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #bc002d;
+}
+
+.flag-france {
+  background: linear-gradient(90deg, #0055a4 0 33.34%, #fff 33.34% 66.67%, #ef4135 66.67%);
+}
+
+.flag-italy {
+  background: linear-gradient(90deg, #009246 0 33.34%, #fff 33.34% 66.67%, #ce2b37 66.67%);
+}
+
+.flag-germany {
+  background: linear-gradient(#000 0 33.34%, #dd0000 33.34% 66.67%, #ffce00 66.67%);
+}
+
+.flag-netherlands {
+  background: linear-gradient(#ae1c28 0 33.34%, #fff 33.34% 66.67%, #21468b 66.67%);
+}
+
+.flag-spain {
+  background: linear-gradient(#aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%);
+}
+
+.flag-sweden {
+  background-color: #006aa7;
+  background-image: linear-gradient(#fecc00, #fecc00), linear-gradient(#fecc00, #fecc00);
+  background-size: 100% 22%, 20% 100%;
+  background-position: center, 30% center;
+  background-repeat: no-repeat;
+}
+
+.flag-norway {
+  background-color: #ba0c2f;
+  background-image:
+    linear-gradient(#00205b, #00205b),
+    linear-gradient(#00205b, #00205b),
+    linear-gradient(#fff, #fff),
+    linear-gradient(#fff, #fff);
+  background-size: 100% 14%, 12% 100%, 100% 28%, 22% 100%;
+  background-position: center, 30% center, center, 30% center;
+  background-repeat: no-repeat;
+}
+
+.flag-nigeria {
+  background: linear-gradient(90deg, #008751 0 33.34%, #fff 33.34% 66.67%, #008751 66.67%);
+}
+
+.flag-switzerland {
+  background-color: #da291c;
+  background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+  background-size: 58% 22%, 22% 64%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.flag-ukraine {
+  background: linear-gradient(#0057b7 0 50%, #ffd700 50%);
+}
+
+.flag-india {
+  background: linear-gradient(#ff9933 0 33.34%, #fff 33.34% 66.67%, #138808 66.67%);
+}
+
+.flag-india::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #000080;
+}
+
+.flag-bangladesh {
+  background: #006a4e;
+}
+
+.flag-bangladesh::after {
+  content: "";
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  width: 36%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #f42a41;
+}
+
+.flag-brazil {
+  background: #009b3a;
+}
+
+.flag-brazil::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  background: #fedd00;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.flag-brazil::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #002776;
+}
+
+.flag-canada {
+  background: linear-gradient(90deg, #d80621 0 25%, #fff 25% 75%, #d80621 75%);
+}
+
+.flag-canada::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 22%;
+  height: 64%;
+  transform: translate(-50%, -50%);
+  background: #d80621;
+  clip-path: polygon(
+    50% 0,
+    61% 22%,
+    78% 14%,
+    70% 36%,
+    100% 40%,
+    74% 52%,
+    86% 78%,
+    62% 66%,
+    58% 100%,
+    50% 76%,
+    42% 100%,
+    38% 66%,
+    14% 78%,
+    26% 52%,
+    0 40%,
+    30% 36%,
+    22% 14%,
+    39% 22%
+  );
+}
+
+.flag-greece {
+  background: repeating-linear-gradient(#0d5eaf 0 11.111%, #fff 11.111% 22.222%);
+}
+
+.flag-greece::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 37%;
+  height: 55.56%;
+  background: #0d5eaf;
+}
+
+.flag-greece::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 37%;
+  height: 55.56%;
+  background:
+    linear-gradient(#fff, #fff) center / 22% 100% no-repeat,
+    linear-gradient(#fff, #fff) center / 100% 20% no-repeat;
+}
+
+.flag-united-kingdom {
+  background-color: #012169;
+  background-image:
+    linear-gradient(#c8102e, #c8102e),
+    linear-gradient(#c8102e, #c8102e),
+    linear-gradient(#fff, #fff),
+    linear-gradient(#fff, #fff),
+    linear-gradient(to bottom right, transparent 47.5%, #c8102e 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(to bottom left, transparent 47.5%, #c8102e 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(to bottom right, transparent 43%, #fff 43% 57%, transparent 57%),
+    linear-gradient(to bottom left, transparent 43%, #fff 43% 57%, transparent 57%);
+  background-size:
+    100% 16%,
+    12% 100%,
+    100% 28%,
+    22% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.star {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.flag-china {
+  background: #de2910;
+}
+
+.flag-china .star {
+  background: #ffde00;
+}
+
+.flag-china .star-lg {
+  left: 8%;
+  top: 12%;
+  width: 18%;
+}
+
+.flag-china .star-s1 {
+  left: 30%;
+  top: 4%;
+  width: 7%;
+}
+
+.flag-china .star-s2 {
+  left: 38%;
+  top: 16%;
+  width: 7%;
+}
+
+.flag-china .star-s3 {
+  left: 38%;
+  top: 30%;
+  width: 7%;
+}
+
+.flag-china .star-s4 {
+  left: 30%;
+  top: 40%;
+  width: 7%;
+}
+
+.flag-turkey {
+  background: #e30a17;
+}
+
+.crescent {
+  position: absolute;
+  left: 16%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+}
+
+.crescent::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  top: 50%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e30a17;
+  transform: translateY(-50%);
+}
+
+.flag-turkey .star-tr {
+  left: 54%;
+  top: 50%;
+  width: 16%;
+  background: #fff;
+  transform: translateY(-50%);
+}
+
+.flag-sample {
+  width: min(280px, 86%);
+  margin-top: 16px;
+}
+
+.flag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.flag-choice {
+  width: 11.2rem;
+  padding: 8px 8px 10px;
+  border: 2px solid #243044;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #1d2430;
+  text-align: left;
+}
+
+.flag-choice span {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.flag-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.flag-word {
+  min-width: min(100%, 18rem);
+  min-height: 52px;
+  padding: 10px 16px;
+  border: 2px solid #243044;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #1d2430;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.flag-choice.is-wrong,
+.flag-word.is-wrong {
+  outline: 3px solid #8c3d3d;
+  outline-offset: 3px;
+}
+
+.play-shell[data-contrast="high"] .flag,
+.play-shell[data-contrast="high"] .flag-choice,
+.play-shell[data-contrast="high"] .flag-word {
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .flag-choice,
+.play-shell[data-contrast="high"] .flag-word {
+  background: #000;
+  color: #fff;
+}
+
+.play-shell[data-contrast="high"] .flag-choice.is-wrong,
+.play-shell[data-contrast="high"] .flag-word.is-wrong {
+  outline-color: #ffe14a;
+}

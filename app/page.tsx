@@ -107,6 +107,21 @@ function HomeContent() {
             </div>
           </section>
 
+          <section className="section wrap section--tight" id="games" aria-labelledby="games-heading">
+            <div className="section-head">
+              <h2 id="games-heading">ComputerSteps Games</h2>
+              <p>
+                Keyboard, mouse, colour and a small desktop. You learn by playing. There is no timer.
+              </p>
+            </div>
+
+            <div className="section-foot">
+              <Link href="/games/" className="btn btn-primary">
+                See the games <FontAwesomeIcon icon={faArrowRight} className="text-[0.85em]" />
+              </Link>
+            </div>
+          </section>
+
           <section className="section section-muted" id="how-it-works">
             <div className="wrap">
               <div className="section-head">

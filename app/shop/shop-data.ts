@@ -1,16 +1,33 @@
 /** Learner-facing name. New shops and services use Westford plus the kind of organisation. */
 export const SHOP_NAME = "Westford Foods";
 
-export type ProductCategory = "groceries" | "household";
+export type ProductCategory = "groceries" | "household" | "health" | "baby" | "toys" | "clothing" | "home" | "technology";
 
 export type Product = {
   id: string;
   name: string;
   pricePence: number;
   category: ProductCategory;
+  /** Extra words a learner might type, such as "television" for a TV. */
+  keywords?: string[];
   image: string;
   imageAlt: string;
 };
+
+export const DEPARTMENTS: { id: ProductCategory; label: string }[] = [
+  { id: "groceries", label: "Groceries" },
+  { id: "household", label: "Household" },
+  { id: "health", label: "Health & Beauty" },
+  { id: "baby", label: "Baby" },
+  { id: "toys", label: "Toys" },
+  { id: "clothing", label: "Clothing" },
+  { id: "home", label: "Home" },
+  { id: "technology", label: "Technology" },
+];
+
+export function categoryLabel(category: ProductCategory): string {
+  return DEPARTMENTS.find((department) => department.id === category)?.label ?? category;
+}
 
 export const PRODUCTS: Product[] = [
   { id: "wholemeal-bread", name: "Loaf of Wholemeal Bread", pricePence: 120, category: "groceries", image: "/shop/products/wholemeal-bread.jpg", imageAlt: "A brown wholemeal loaf on a wooden board" },
@@ -37,6 +54,29 @@ export const PRODUCTS: Product[] = [
   { id: "hand-soap", name: "Hand Soap (250ml)", pricePence: 125, category: "household", image: "/shop/products/hand-soap.jpg", imageAlt: "A white pump bottle of hand soap" },
   { id: "toothpaste", name: "Toothpaste (75ml)", pricePence: 160, category: "household", image: "/shop/products/toothpaste.jpg", imageAlt: "A tube of toothpaste" },
   { id: "sponges", name: "Cleaning Sponges (Pack of 3)", pricePence: 100, category: "household", image: "/shop/products/sponges.jpg", imageAlt: "A yellow cleaning sponge" },
+  { id: "shampoo", name: "Shampoo", pricePence: 250, category: "health", keywords: ["hair"], image: "/shop/products/shampoo.jpg", imageAlt: "Bottles of shampoo" },
+  { id: "plasters", name: "Fabric Plasters", pricePence: 175, category: "health", keywords: ["first aid", "plaster", "bandage"], image: "/shop/products/plasters.jpg", imageAlt: "Fabric plasters in several shapes" },
+  { id: "deodorant", name: "Deodorant", pricePence: 225, category: "health", image: "/shop/products/deodorant.jpg", imageAlt: "Bottles and cans of deodorant" },
+  { id: "nappies", name: "Disposable Nappies", pricePence: 899, category: "baby", keywords: ["nappy", "diaper"], image: "/shop/products/nappies.jpg", imageAlt: "A white disposable nappy" },
+  { id: "baby-wipes", name: "Baby Wipes", pricePence: 149, category: "baby", keywords: ["wipe"], image: "/shop/products/baby-wipes.jpg", imageAlt: "An open pack of baby wipes" },
+  { id: "teddy-bear", name: "Teddy Bear", pricePence: 1200, category: "toys", keywords: ["toy", "children", "child"], image: "/shop/products/teddy-bear.jpg", imageAlt: "A white teddy bear with a pink ribbon" },
+  { id: "building-blocks", name: "Wooden Alphabet Blocks", pricePence: 1500, category: "toys", keywords: ["toy", "children", "child"], image: "/shop/products/building-blocks.jpg", imageAlt: "A pile of wooden alphabet blocks" },
+  { id: "colouring-set", name: "Children's Colouring Crayons", pricePence: 450, category: "toys", keywords: ["toy", "crayon"], image: "/shop/products/colouring-set.jpg", imageAlt: "A row of coloured wax crayons" },
+  { id: "jigsaw-puzzle", name: "Jigsaw Puzzle", pricePence: 800, category: "toys", keywords: ["toy", "puzzle"], image: "/shop/products/jigsaw-puzzle.jpg", imageAlt: "A jigsaw puzzle being put together on a table" },
+  { id: "ride-on-silver", name: "Silver Ride-on Toy Car", pricePence: 2499, category: "toys", keywords: ["toy", "children", "child"], image: "/shop/products/ride-on-silver.jpg", imageAlt: "A silver ride-on toy car" },
+  { id: "ride-on-yellow", name: "Yellow Ride-on Toy Car", pricePence: 2299, category: "toys", keywords: ["toy", "children", "child"], image: "/shop/products/ride-on-yellow.jpg", imageAlt: "A yellow ride-on toy car" },
+  { id: "doll", name: "Soft Doll", pricePence: 1400, category: "toys", keywords: ["toy", "children", "child"], image: "/shop/products/doll.jpg", imageAlt: "A handmade cloth doll in a green top and a colourful skirt" },
+  { id: "raincoat", name: "Yellow Rain Cape", pricePence: 1200, category: "clothing", keywords: ["clothes", "coat", "raincoat", "poncho"], image: "/shop/products/raincoat.jpg", imageAlt: "A yellow rain cape hanging on a hanger" },
+  { id: "slippers", name: "Pair of Slippers", pricePence: 1000, category: "clothing", keywords: ["clothes", "shoes"], image: "/shop/products/slippers.jpg", imageAlt: "A pair of dark blue slippers" },
+  { id: "kettle", name: "Electric Kettle", pricePence: 1800, category: "home", keywords: ["kitchen"], image: "/shop/products/kettle.jpg", imageAlt: "A white electric kettle with its plug" },
+  { id: "bath-towel", name: "Striped Bath Towel", pricePence: 800, category: "home", keywords: ["bathroom", "towel"], image: "/shop/products/bath-towel.jpg", imageAlt: "A towel with blue, purple and green stripes" },
+  { id: "table-lamp", name: "Desk Lamp", pricePence: 1400, category: "home", keywords: ["light", "lighting", "lamp"], image: "/shop/products/table-lamp.jpg", imageAlt: "A brass desk lamp with a green glass shade" },
+  { id: "cushion", name: "Striped Cushion", pricePence: 700, category: "home", keywords: ["sofa", "pillow"], image: "/shop/products/cushion.jpg", imageAlt: "A pink and red striped cushion" },
+  { id: "smart-tv-32", name: "32 Inch Smart TV", pricePence: 19900, category: "technology", keywords: ["television", "telly"], image: "/shop/products/smart-tv-32.jpg", imageAlt: "A flat screen television in a wooden cabinet" },
+  { id: "smart-tv-43", name: "43 Inch Smart TV", pricePence: 27900, category: "technology", keywords: ["television", "telly"], image: "/shop/products/smart-tv-43.jpg", imageAlt: "A large black flat screen television" },
+  { id: "laptop-15", name: "15 Inch Laptop", pricePence: 34900, category: "technology", keywords: ["computer", "notebook"], image: "/shop/products/laptop-15.jpg", imageAlt: "An open laptop computer" },
+  { id: "tablet", name: "10 Inch Tablet", pricePence: 12900, category: "technology", keywords: ["computer"], image: "/shop/products/tablet.jpg", imageAlt: "A tablet computer with a blue keyboard cover and a pen" },
+  { id: "headphones", name: "Headphones", pricePence: 2499, category: "technology", keywords: ["earphones"], image: "/shop/products/headphones.jpg", imageAlt: "Black and silver headphones" },
 ];
 
 export type PhotoCredit = {
@@ -73,6 +113,29 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   { productId: "hand-soap", title: "250ml HDPE pump plastic bottle", author: "Plasticbottlesupplier", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:250ml_HDPE_pump_plastic_bottle.jpg" },
   { productId: "toothpaste", title: "Vitis Dentaid toothpaste tube, Rotterdam (2021)", author: "Donald Trung Quoc Don", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Vitis_Dentaid_toothpaste_tube,_Hillegersberg,_Rotterdam_(2021)_03.jpg" },
   { productId: "sponges", title: "Sponge-viscose", author: "Johan", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sponge-viscose.jpg" },
+  { productId: "shampoo", title: "Shampoo", author: "Unknown author", license: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Shampoo.jpg" },
+  { productId: "plasters", title: "Adhesive bandages", author: "Jonn Leffmann", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Plåster_-_Adhesive_bandage_-_2025.jpg" },
+  { productId: "deodorant", title: "Deodorant", author: "Th145", license: "CC BY-SA 2.0 de", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/de/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Deodorant.jpg" },
+  { productId: "nappies", title: "Disposable nappy", author: "Ip19216811", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Couche_culotte_Couche-culotte_Jetable_Diaper_Nappy_Disposable_Windel_Einweg_Pañal_Desechables_bébé_baby_bebé_01.jpg" },
+  { productId: "baby-wipes", title: "Baby wipes", author: "Headlock0225", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Baby_wipes.jpg" },
+  { productId: "teddy-bear", title: "Handmade teddy bear", author: "Clément Bucco-Lechat", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Handmade_teddy_bear.jpg" },
+  { productId: "building-blocks", title: "A pile of alphabet wooden blocks", author: "Bobjgalindo", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:A_pile_of_alphabet_wooden_blocks.jpg" },
+  { productId: "colouring-set", title: "Crayons with colors", author: "Ks.mini", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Crayons_with_colors.JPG" },
+  { productId: "jigsaw-puzzle", title: "Jigsaw puzzle 01 by Scouten", author: "Scouten", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Jigsaw_puzzle_01_by_Scouten.jpg" },
+  { productId: "ride-on-silver", title: "Grey toy car", author: "Jebulon", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Grey_toy_car.jpg" },
+  { productId: "ride-on-yellow", title: "Yellow toy car", author: "Jebulon", license: "CC0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:Yellow_toy_car.jpg" },
+  { productId: "doll", title: "Mexican rag doll from Chiapas (muñeca chiapaneca)", author: "Mapache027", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Mexican_rag_doll_from_Chiapas_(muñeca_chiapaneca).jpg" },
+  { productId: "raincoat", title: "Raincoat", author: "B. Kroll", license: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Raincoat.jpg" },
+  { productId: "slippers", title: "Slippers", author: "PiccoloNamek", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Slippers.jpg" },
+  { productId: "kettle", title: "Electric kettle", author: "Petr.adamek", license: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Electric_kettle.jpg" },
+  { productId: "bath-towel", title: "Towel", author: "More paper", license: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:Towel.jpg" },
+  { productId: "table-lamp", title: "Desk lamp", author: "hunterdt", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Desk_lamp.jpg" },
+  { productId: "cushion", title: "Cushion", author: "Unknown author", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Cushion.jpg" },
+  { productId: "smart-tv-32", title: "A flat-screen television", author: "EvanProdromou", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:A_flat-screen_television.jpg" },
+  { productId: "smart-tv-43", title: "Techwood flat screen television from 2010", author: "Percivalor", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Techwood_flat_screen_television_from_2010.jpg" },
+  { productId: "laptop-15", title: "Schenker VIA14 laptop", author: "A.Savin", license: "FAL", licenseUrl: "https://artlibre.org/licence/lal/en", sourceUrl: "https://commons.wikimedia.org/wiki/File:Schenker_VIA14_Laptop_asv2021-01.jpg" },
+  { productId: "tablet", title: "Tablet computer", author: "KK IN HK", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg" },
+  { productId: "headphones", title: "Headphones", author: "Atorero (Alexander Kozlov)", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Headphones.jpg" },
 ];
 
 export function getPhotoCredit(productId: string): PhotoCredit | undefined {
@@ -84,13 +147,12 @@ export const STANDARD_DELIVERY_PENCE = 399;
 export const UNDER_FIVE_LIMIT_PENCE = 500;
 export const MAX_QUANTITY_PER_ITEM = 20;
 
-export type CategoryFilter = "all" | "groceries" | "household" | "under-5";
+export type CategoryFilter = "all" | ProductCategory | "under-5";
 export type SortOrder = "featured" | "price-asc" | "price-desc";
 
 export const CATEGORY_FILTERS: { id: CategoryFilter; label: string }[] = [
   { id: "all", label: "All Items" },
-  { id: "groceries", label: "Groceries" },
-  { id: "household", label: "Household" },
+  ...DEPARTMENTS,
   { id: "under-5", label: "Under £5" },
 ];
 
@@ -108,6 +170,13 @@ export function getProduct(id: string): Product | undefined {
   return PRODUCTS.find((product) => product.id === id);
 }
 
+function matchesQuery(product: Product, keyword: string): boolean {
+  const text = [product.name, ...(product.keywords ?? [])].join(" ").toLowerCase();
+  if (text.includes(keyword)) return true;
+  const words = categoryLabel(product.category).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return words.some((word) => word === keyword || word === `${keyword}s`);
+}
+
 export function filterProducts(
   products: Product[],
   { query = "", category = "all", sort = "featured" }: { query?: string; category?: CategoryFilter; sort?: SortOrder },
@@ -115,7 +184,7 @@ export function filterProducts(
   const keyword = query.trim().toLowerCase();
 
   const matches = products.filter((product) => {
-    if (keyword && !product.name.toLowerCase().includes(keyword)) return false;
+    if (keyword && !matchesQuery(product, keyword)) return false;
     if (category === "under-5") return product.pricePence < UNDER_FIVE_LIMIT_PENCE;
     if (category !== "all") return product.category === category;
     return true;

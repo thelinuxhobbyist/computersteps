@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBasketShopping } from "@fortawesome/free-solid-svg-icons";
 import { useBasket } from "../../shop/basket-store";
 import { formatItemCount, formatPrice, SHOP_NAME } from "../../shop/shop-data";
+import { clearLearner, useLearner } from "../../lib/learner-session";
 
 const STEPS = [
   { id: "shop", label: "Shop", href: "/shop/" },
@@ -16,6 +17,7 @@ const STEPS = [
 type ShopStep = (typeof STEPS)[number]["id"];
 
 export default function ShopBar({ current }: { current: ShopStep }) {
+  const username = useLearner();
   const { itemCount, totals } = useBasket();
   const basketLabel = itemCount > 0 ? `${formatItemCount(itemCount)} (${formatPrice(totals.subtotalPence)})` : formatItemCount(itemCount);
   const currentIndex = STEPS.findIndex((step) => step.id === current);
@@ -26,6 +28,14 @@ export default function ShopBar({ current }: { current: ShopStep }) {
         <div className="shop-bar__brand">
           <span className="shop-bar__name">{SHOP_NAME}</span>
           <span className="shop-bar__tag">Pretend money only</span>
+          {username ? (
+            <span className="shop-bar__who">
+              Signed in as {username}
+              <button type="button" onClick={() => clearLearner()}>
+                Sign out
+              </button>
+            </span>
+          ) : null}
         </div>
 
         <ol className="shop-steps" aria-label="Shopping steps">

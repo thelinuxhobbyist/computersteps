@@ -17,6 +17,112 @@ const BALLOON_COLORS: Record<string, string> = {
   pink: "#ed64a6",
 };
 
+const BALLOON_COLOR_NAMES = Object.keys(BALLOON_COLORS);
+
+const SKY_SLOTS: { left: string; top: string; scale: number; delay: string }[] = [
+  { left: "2%", top: "4%", scale: 0.84, delay: "0s" },
+  { left: "14%", top: "20%", scale: 1, delay: "0.45s" },
+  { left: "26%", top: "3%", scale: 0.74, delay: "1.15s" },
+  { left: "38%", top: "16%", scale: 0.92, delay: "0.2s" },
+  { left: "50%", top: "1%", scale: 0.78, delay: "1.55s" },
+  { left: "62%", top: "14%", scale: 0.98, delay: "0.75s" },
+  { left: "74%", top: "5%", scale: 0.7, delay: "1.35s" },
+  { left: "86%", top: "18%", scale: 0.88, delay: "0.5s" },
+  { left: "7%", top: "44%", scale: 0.86, delay: "1.7s" },
+  { left: "20%", top: "38%", scale: 0.72, delay: "0.25s" },
+  { left: "34%", top: "48%", scale: 1.02, delay: "1.05s" },
+  { left: "48%", top: "40%", scale: 0.8, delay: "0.6s" },
+  { left: "62%", top: "46%", scale: 0.9, delay: "1.45s" },
+  { left: "76%", top: "36%", scale: 0.76, delay: "0.9s" },
+  { left: "28%", top: "64%", scale: 0.84, delay: "0.15s" },
+  { left: "56%", top: "62%", scale: 0.73, delay: "1.25s" },
+];
+
+function skyBalloons(stepId: string, target: string) {
+  const offset = [...stepId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const others = BALLOON_COLOR_NAMES.filter((color) => color !== target);
+  const palette = others.length > 0 ? others : BALLOON_COLOR_NAMES;
+  const targetSlots = new Set(
+    Array.from({ length: 5 }, (_, index) => (offset + index * 3) % SKY_SLOTS.length),
+  );
+
+  return SKY_SLOTS.map((slot, index) => ({
+    ...slot,
+    id: `${stepId}-${index}`,
+    color: targetSlots.has(index) ? target : palette[(index + offset) % palette.length],
+  }));
+}
+
+function BalloonSky({
+  stepId,
+  targetColor,
+  stepComplete,
+  onSuccess,
+  onError,
+}: {
+  stepId: string;
+  targetColor: string;
+  stepComplete: boolean;
+  onSuccess: () => void;
+  onError: () => void;
+}) {
+  const [poppedIds, setPoppedIds] = useState<string[]>([]);
+  const [shakingId, setShakingId] = useState<string | null>(null);
+  const balloons = skyBalloons(stepId, targetColor);
+  const targetIds = balloons.filter((balloon) => balloon.color === targetColor).map((balloon) => balloon.id);
+
+  return (
+    <div className="task-panel play-sky" role="group" aria-label="Balloons">
+      <span className="play-sky__sun" aria-hidden="true" />
+      <span className="play-sky__cloud play-sky__cloud--a" aria-hidden="true" />
+      <span className="play-sky__cloud play-sky__cloud--b" aria-hidden="true" />
+      <span className="play-sky__cloud play-sky__cloud--c" aria-hidden="true" />
+      <span className="play-sky__ground" aria-hidden="true" />
+      {balloons.map((balloon) => {
+        const popped = poppedIds.includes(balloon.id);
+        const balloonColor = BALLOON_COLORS[balloon.color] ?? BALLOON_COLORS.red;
+        return (
+          <button
+            key={balloon.id}
+            type="button"
+            aria-label={`${balloon.color} balloon`}
+            onClick={() => {
+              if (stepComplete || popped) return;
+              if (balloon.color === targetColor) {
+                const next = [...poppedIds, balloon.id];
+                setPoppedIds(next);
+                if (targetIds.every((id) => next.includes(id))) onSuccess();
+                return;
+              }
+              setShakingId(balloon.id);
+              onError();
+            }}
+            onAnimationEnd={() => {
+              if (shakingId === balloon.id) setShakingId(null);
+            }}
+            className={`play-balloon ${popped ? "is-popped is-success" : ""} ${shakingId === balloon.id ? "is-shake" : ""}`}
+            style={{
+              "--balloon-color": balloonColor,
+              "--balloon-left": balloon.left,
+              "--balloon-top": balloon.top,
+              "--balloon-scale": balloon.scale,
+              "--float-delay": balloon.delay,
+              zIndex: Math.round(balloon.scale * 10),
+            } as CSSProperties}
+          >
+            <span className="play-balloon__float">
+              <span className="play-balloon__body" aria-hidden="true" />
+              <span className="play-balloon__shine" aria-hidden="true" />
+              <span className="play-balloon__string" aria-hidden="true" />
+            </span>
+            {popped ? <span className="play-balloon__pop" aria-hidden="true">Pop!</span> : null}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 const GIFT_COLORS: Record<string, string> = {
   red: "#c53030",
   blue: "#2b6cb0",
@@ -261,27 +367,14 @@ export default function ExercisePanel({ step, stepComplete, onSuccess, onError }
   switch (step.type) {
     case "click":
       if (step.theme === "balloon") {
-        const balloonColor = BALLOON_COLORS[step.themeColor ?? "red"] ?? BALLOON_COLORS.red;
         return (
-          <div className="task-panel flex justify-center py-6 sm:py-8">
-            <button
-              type="button"
-              aria-label={step.buttonLabel ?? "Balloon"}
-              onClick={() => {
-                setPlayAnimating(true);
-                succeed();
-              }}
-              className={`play-balloon ${playAnimating || stepComplete ? "is-popped" : ""} ${stepComplete ? "is-success" : ""}`}
-              style={{ "--balloon-color": balloonColor } as CSSProperties}
-            >
-              <span className="play-balloon__body" aria-hidden="true" />
-              <span className="play-balloon__shine" aria-hidden="true" />
-              <span className="play-balloon__string" aria-hidden="true" />
-              {playAnimating || stepComplete ? (
-                <span className="play-balloon__pop" aria-hidden="true">Pop!</span>
-              ) : null}
-            </button>
-          </div>
+          <BalloonSky
+            stepId={step.id}
+            targetColor={step.themeColor ?? "red"}
+            stepComplete={stepComplete}
+            onSuccess={succeed}
+            onError={fail}
+          />
         );
       }
 
@@ -349,7 +442,7 @@ export default function ExercisePanel({ step, stepComplete, onSuccess, onError }
             onDoubleClick={succeed}
             className={`task-button px-6 py-4 text-xl sm:px-8 sm:py-5 sm:text-2xl ${stepComplete ? "is-success" : ""}`}
           >
-            {successLabel(step.buttonLabel ?? "Double-click me", stepComplete)}
+            {successLabel(step.buttonLabel ?? "Click twice", stepComplete)}
           </button>
         </div>
       );

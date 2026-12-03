@@ -4,6 +4,7 @@ export const COUNCIL_NAV = [
   { label: "Home", href: `${COUNCIL_BASE}/` },
   { label: "My Account", href: `${COUNCIL_BASE}/account/` },
   { label: "Council Tax", href: `${COUNCIL_BASE}/council-tax/` },
+  { label: "Parking Permits", href: `${COUNCIL_BASE}/parking/` },
   { label: "Bins & Recycling", href: `${COUNCIL_BASE}/bins/` },
   { label: "Report a Problem", href: `${COUNCIL_BASE}/report/` },
   { label: "Housing", href: `${COUNCIL_BASE}/housing/` },
@@ -26,7 +27,7 @@ export const COUNCIL_STORAGE_PREFIX = "computer-steps:westford-council";
 
 export type CouncilRequest = {
   id: string;
-  kind: "contact" | "report" | "bins" | "housing" | "benefits" | "council-tax";
+  kind: "contact" | "report" | "bins" | "housing" | "benefits" | "council-tax" | "parking";
   topic: string;
   subject: string;
   location?: string;

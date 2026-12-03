@@ -1,5 +1,6 @@
 import { checkCardDetails, checkDeliveryDetails, normaliseCardNumber, readCardDetails, readDeliveryDetails, usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf, loadAccount } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { json, readJson, secureRandom } from "./http";
 import { makeEnquiryReference } from "./messaging";
 import { creditSharedBalance, debitSharedBalance, readIdempotencyKey } from "./payments";
@@ -87,7 +88,16 @@ export async function bookTrip(request: Request, env: Env, rawUsername: string):
   if (normaliseCardNumber(card.cardNumber) !== account.card_number) {
     errors.cardNumber = "We don't recognise this card number. Use the card Westford Bank gave you when you registered.";
   }
-  if (Object.keys(errors).length > 0) return json({ error: "card_details_wrong", errors }, 400);
+  if (Object.keys(errors).length > 0) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "travel.payment_failed",
+      sourceSite: "travel",
+      status: "failed",
+      metadata: { reason: "card_details_wrong", totalPence: priced.quote.totalPence },
+    });
+    return json({ error: "card_details_wrong", errors }, 400);
+  }
 
   const quote = { ...priced.quote, passengerName: identity.fullName };
   const now = new Date();
@@ -103,7 +113,17 @@ export async function bookTrip(request: Request, env: Env, rawUsername: string):
     idempotencyKey,
   });
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "travel.payment_failed",
+        sourceSite: "travel",
+        status: "failed",
+        metadata: { reason: "insufficient_funds", totalPence: priced.quote.totalPence, balancePence: debit.balancePence },
+        createdAt: now.toISOString(),
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
 
@@ -128,6 +148,26 @@ export async function bookTrip(request: Request, env: Env, rawUsername: string):
   if (!reference) throw new Error("Could not save the booking.");
   const bank = await loadAccount(env.BANK_DB, key);
   if (!debit.duplicate) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "travel.booking_confirmed",
+      sourceSite: "travel",
+      status: "completed",
+      entityRef: reference,
+      metadata: {
+        reference,
+        totalPence: quote.totalPence,
+        hasFlight: Boolean(quote.flight),
+        hasReturnFlight: Boolean(quote.returnFlight),
+        hasStay: Boolean(quote.stay),
+        flightFrom: quote.flight?.from ?? null,
+        flightTo: quote.flight?.to ?? null,
+        stayCity: quote.stay?.city ?? null,
+        stayKind: quote.stay?.kind ?? null,
+        stayName: quote.stay?.name ?? null,
+      },
+      createdAt: now.toISOString(),
+    });
     const summary = quote.lines.map((line) => line.label).join("; ");
     await sendScenarioMail(env.BANK_DB, key, (holder) => [
       ...movementMail(holder, {
@@ -183,6 +223,15 @@ export async function cancelTrip(request: Request, env: Env, rawUsername: string
   });
   if (!credit.ok) return json({ error: credit.error }, 409);
   await env.BANK_DB.prepare("UPDATE travel_bookings SET status = 'cancelled' WHERE username_key = ? AND reference = ?").bind(key, reference).run();
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "travel.booking_cancelled",
+    sourceSite: "travel",
+    status: "cancelled",
+    entityRef: reference,
+    metadata: { reference, refundPence: booking.total_pence },
+    createdAt: now,
+  });
   await sendScenarioMail(env.BANK_DB, key, (holder) =>
     serviceMail(holder, {
       from: "travel",

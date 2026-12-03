@@ -21,7 +21,9 @@ export default function PracticeBankLayout({ children }: { children: ReactNode }
           <p>
             <strong>Practice website.</strong> This bank is not real and uses pretend money. Never enter your real bank details.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <BankHeader />

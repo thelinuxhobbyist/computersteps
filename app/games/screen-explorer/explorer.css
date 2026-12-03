@@ -1,0 +1,129 @@
+.desk-shell {
+  --q-ink: #1d2430;
+  --q-soft: #3d5144;
+  --q-paper: #e7eee8;
+  --q-card: #f7fbf8;
+  --q-line: #d3e0d6;
+  --q-accent: #3e5c4a;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.monitor {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 10px solid #243044;
+  border-radius: 16px;
+  background: #243044;
+}
+
+.desk-top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 18px;
+  min-height: 380px;
+  padding: 16px;
+  background:
+    radial-gradient(circle at 80% 20%, rgb(255 255 255 / 18%), transparent 28%),
+    linear-gradient(#7f9aab, #5d7384);
+}
+
+.desk-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  min-height: 84px;
+  padding: 6px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.desk-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.desk-icon.is-selected {
+  background: rgb(255 225 74 / 28%);
+  outline: 2px solid #ffe14a;
+}
+
+.desk-window {
+  position: absolute;
+  width: min(16rem, calc(100% - 24px));
+  border: 2px solid #243044;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #1d2430;
+  box-shadow: 0 16px 30px rgb(29 36 48 / 22%);
+}
+
+.desk-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px 0 12px;
+  background: #3e5c4a;
+  color: #fff;
+  font-weight: 700;
+  touch-action: none;
+  cursor: grab;
+}
+
+.desk-title button {
+  width: 44px;
+  height: 36px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.desk-window p {
+  margin: 0;
+  padding: 16px;
+  font-size: 1.15rem;
+}
+
+.desk-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: #1d2430;
+  color: #fff;
+  font-weight: 700;
+}
+
+.desk-bar span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #314052;
+}
+
+.play-shell[data-contrast="high"] .desk-top {
+  background: #000;
+}
+
+.play-shell[data-contrast="high"] .desk-icon {
+  color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .desk-window {
+  background: #000;
+  color: #fff;
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .desk-title,
+.play-shell[data-contrast="high"] .desk-title button {
+  background: #ffe14a;
+  color: #000;
+}

@@ -14,7 +14,8 @@ export const MAIL_ORGS = [
   { id: "deliveries", name: "Westford Deliveries", address: "help@westforddeliveries.practice", scenario: "deliveries" },
   { id: "mobile", name: "Westford Mobile", address: "help@westfordmobile.practice", scenario: "mobile" },
   { id: "travel", name: "Westford Travel", address: "help@westfordtravel.practice", scenario: "travel" },
-  { id: "gp", name: "Yama Clinic", address: "reception@yamaclinic.practice", scenario: "gp" },
+  { id: "gp", name: "Westford Surgery", address: "reception@westfordsurgery.practice", scenario: "gp" },
+  { id: "leisure", name: "Westford Leisure", address: "bookings@westfordleisure.practice", scenario: "leisure" },
   { id: "mail", name: "Westford Mail", address: "hello@westfordmail.practice", scenario: "mail" },
 ] as const;
 
@@ -551,7 +552,7 @@ export function organisationReply(
   if (orgId === "gp") {
     const script = context.prescriptionReference ? ` Your latest prescription reference is ${context.prescriptionReference}.` : "";
     return sign(
-      "Yama Clinic",
+      "Westford Surgery",
       `Thank you for your message.${script} For a routine practice appointment, the next free slot we can offer is in 8 days. Use Contact us online, or call 01632 960 482 during opening hours. If someone is seriously unwell, this practice website is not the right place to get help.`,
     );
   }
@@ -564,6 +565,7 @@ export function organisationReply(
     return sign("Westford Mobile", `Thank you for your message.${number} Bills and usage are on the Westford Mobile website.`);
   }
   if (orgId === "travel") return sign("Westford Travel", "Thank you for your message. Booking references are listed in My trips on Westford Travel.");
+  if (orgId === "leisure") return sign("Westford Leisure", "Thank you for your message. You can view or cancel your bookings any time on the Westford Leisure website.");
   if (orgId === "foods") return sign("Westford Foods", "Thank you for your message. Order numbers look like the reference on your confirmation email, and the card payment is in Westford Bank.");
   return sign("Westford Mail", "Thank you. Your message is saved in Sent.");
 }

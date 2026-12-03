@@ -4,7 +4,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
-  color: #1c2526;
+  color: #0b1f4b;
   font-size: 16px;
   line-height: 1.5;
 }
@@ -52,15 +52,15 @@
 
 .tm-panel {
   background: #fff;
-  border: 1px solid #cfd8d8;
+  border: 1px solid #d4dced;
   border-radius: 10px;
   padding: 18px 20px;
   margin-bottom: 16px;
 }
 
 .tm-panel--highlight {
-  border: 2px solid #0f5e63;
-  background: #f3fafa;
+  border: 2px solid #1a57d6;
+  background: #edf3ff;
 }
 
 .tm-learners {
@@ -78,7 +78,7 @@
   width: 100%;
   min-height: 42px;
   padding: 6px 10px;
-  border: 2px solid #5f6b6c;
+  border: 2px solid #1a57d6;
   border-radius: 6px;
   background: #fff;
   font-size: 1rem;
@@ -101,7 +101,7 @@
   justify-content: center;
   min-height: 42px;
   padding: 6px 16px;
-  border: 2px solid #0f5e63;
+  border: 2px solid #1a57d6;
   border-radius: 6px;
   font-weight: 700;
   cursor: pointer;
@@ -114,24 +114,35 @@
 }
 
 .tm-btn--primary {
-  background: #0f5e63;
+  background: #1a57d6;
   color: #fff;
+}
+
+.tm-btn--primary:hover:not(:disabled) {
+  background: #ffb020;
+  border-color: #ffb020;
+  color: #0b1f4b;
+}
+
+.tm-btn--secondary:hover:not(:disabled) {
+  background: #fff6e0;
+  border-color: #ffb020;
 }
 
 .tm-btn--secondary {
   background: #fff;
-  color: #0f5e63;
+  color: #0b1f4b;
 }
 
 .tm-link-btn {
-  color: #0f5e63;
+  color: #1a57d6;
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .tm-muted {
-  color: #5b6869;
+  color: #3d4d73;
   font-weight: 400;
 }
 
@@ -164,15 +175,15 @@
   width: 100%;
   text-align: left;
   padding: 8px 10px;
-  border: 1px solid #cfd8d8;
+  border: 1px solid #d4dced;
   border-radius: 8px;
   cursor: pointer;
 }
 
 .tm-learner:hover,
 .tm-learner.is-selected {
-  border-color: #0f5e63;
-  background: #e6f3f3;
+  border-color: #ffb020;
+  background: #fff6e0;
 }
 
 .tm-learner span {
@@ -194,7 +205,7 @@
 
 .tm-stats dt {
   font-size: 0.85rem;
-  color: #5b6869;
+  color: #3d4d73;
 }
 
 .tm-stats dd {
@@ -240,7 +251,7 @@
 }
 
 .tm-tag--skill {
-  background: #e6f3f3;
+  background: #edf3ff;
 }
 
 .tm-picker summary {

@@ -367,6 +367,246 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       { author: "Nasreen, Leeds", date: "30 April 2026", rating: 5, title: "Useful", body: "Great for my non-stick pans, no scratches." },
     ],
   },
+  shampoo: {
+    unitPrice: "each",
+    description: "Shampoo for everyday hair washing. A little lathers up well in the shower or at the basin.",
+    highlights: ["For everyday washing", "Rinse out thoroughly"],
+    usage: "Wet the hair, massage in a small amount, then rinse. Repeat if you like.",
+    safety: "Avoid contact with eyes. If it gets in the eyes, rinse well with water.",
+    reviews: [
+      { author: "Pauline, Leeds", date: "14 August 2026", rating: 4, title: "Does the job", body: "Leaves my hair clean and easy to comb." },
+      { author: "Yusuf, Bradford", date: "2 June 2026", rating: 4, title: "Good everyday shampoo", body: "A simple shampoo. I buy it with the weekly shop." },
+    ],
+  },
+  plasters: {
+    unitPrice: "assorted pack",
+    description: "Fabric plasters in different shapes, for small cuts and grazes.",
+    highlights: ["Several shapes and sizes", "Fabric, so they bend with you"],
+    usage: "Clean the cut, dry the skin, then press a plaster on. Change it if it gets wet or dirty.",
+    safety: "For small cuts only. If a cut is deep, keeps bleeding, or looks infected, get medical advice.",
+    reviews: [
+      { author: "June, Pudsey", date: "19 August 2026", rating: 5, title: "Handy pack", body: "I keep a few in the kitchen drawer. They stay on well." },
+      { author: "Owen, Leeds", date: "8 May 2026", rating: 4, title: "Useful shapes", body: "The small round ones are good for fingers." },
+    ],
+  },
+  deodorant: {
+    unitPrice: "each",
+    description: "Everyday deodorant to help keep you feeling fresh.",
+    highlights: ["For daily use", "Apply to clean, dry skin"],
+    usage: "Apply under the arms and let it dry before you get dressed.",
+    safety: "For external use only. Do not apply to broken skin. Stop using it if it irritates the skin.",
+    reviews: [
+      { author: "Claire, Horsforth", date: "21 July 2026", rating: 4, title: "Lasts the day", body: "Fine for work. Nothing fancy, which is what I want." },
+      { author: "Imran, Leeds", date: "11 April 2026", rating: 5, title: "Good price", body: "Cheaper than the chemist and works just as well." },
+    ],
+  },
+  nappies: {
+    unitPrice: "pack",
+    description: "Soft disposable nappies for babies. Fasten the tabs at the front and check the fit around the legs.",
+    highlights: ["Disposable", "Soft lining", "Tabs fasten at the front"],
+    usage: "Change the nappy often. Wash your hands before and after.",
+    reviews: [
+      { author: "Hannah, Leeds", date: "26 August 2026", rating: 4, title: "No leaks overnight", body: "We use these at night. They stay put." },
+      { author: "Chris, Morley", date: "9 June 2026", rating: 4, title: "Soft", body: "Gentle on my granddaughter's skin." },
+    ],
+  },
+  "baby-wipes": {
+    unitPrice: "pack",
+    description: "Mild baby wipes for nappy changes and sticky hands and faces.",
+    highlights: ["A pack of wipes", "Mild on skin", "Resealable pack"],
+    usage: "Pull one wipe out and close the pack so the rest stay damp.",
+    safety: "Not a toy. Keep the pack closed and away from babies, so a wipe cannot cover the mouth or nose.",
+    reviews: [
+      { author: "Sophie, Leeds", date: "16 August 2026", rating: 5, title: "Always in the changing bag", body: "They do not dry out if I remember to close the lid." },
+      { author: "Mark, Otley", date: "3 May 2026", rating: 4, title: "Gentle", body: "Fine for faces as well as nappy changes." },
+    ],
+  },
+  "teddy-bear": {
+    unitPrice: "each",
+    description: "A soft teddy bear for cuddling, bedtime and play.",
+    highlights: ["Soft fur", "A ribbon at the neck", "Suitable for older children"],
+    safety: "This bear has a ribbon and small stitched parts. Not suitable for children under 3 years.",
+    reviews: [
+      { author: "Angela, Leeds", date: "22 August 2026", rating: 5, title: "A new bedtime friend", body: "My grandson will not put it down." },
+      { author: "Ruth, Harrogate", date: "1 July 2026", rating: 4, title: "Lovely and soft", body: "A simple bear. The ribbon is a nice touch." },
+    ],
+  },
+  "building-blocks": {
+    unitPrice: "set",
+    description: "Wooden alphabet blocks for stacking, sorting and learning letters.",
+    highlights: ["Wooden blocks", "Letters on the sides", "For building and play"],
+    safety: "Small blocks. Not suitable for children under 3 years.",
+    reviews: [
+      { author: "David, Leeds", date: "18 August 2026", rating: 5, title: "Hours of building", body: "The children make towers and knock them down. Great fun." },
+      { author: "Nadia, Bradford", date: "12 May 2026", rating: 4, title: "Solid wood", body: "Heavier than plastic bricks, which I like." },
+    ],
+  },
+  "colouring-set": {
+    unitPrice: "pack of crayons",
+    description: "A set of coloured wax crayons for drawing and colouring.",
+    highlights: ["Lots of colours", "Wax crayons", "For paper and colouring books"],
+    safety: "Not suitable for children under 3 years.",
+    reviews: [
+      { author: "Louise, Garforth", date: "9 August 2026", rating: 5, title: "Bright colours", body: "The crayons colour in easily. The box lives on the kitchen table." },
+      { author: "Sam, Leeds", date: "20 April 2026", rating: 4, title: "Good rainy-day set", body: "A simple set that children actually use." },
+    ],
+  },
+  "jigsaw-puzzle": {
+    unitPrice: "each",
+    description: "A jigsaw puzzle to piece together at the table. A calm activity for children and adults.",
+    highlights: ["Card pieces", "Something to do together", "Keep the box to store the pieces"],
+    safety: "Small pieces. Not suitable for children under 3 years.",
+    reviews: [
+      { author: "Maureen, Ilkley", date: "28 August 2026", rating: 5, title: "We finished it together", body: "A proper puzzle. We left it out on the table all week." },
+      { author: "Ben, Leeds", date: "6 June 2026", rating: 4, title: "Good pieces", body: "They fit well and the picture is clear." },
+    ],
+  },
+  "ride-on-silver": {
+    unitPrice: "each",
+    description: "A silver ride-on toy car. A child sits on it and pushes along with their feet.",
+    highlights: ["Ride-on toy", "Silver body", "For play on flat ground"],
+    safety: "For use with an adult nearby. Use it on flat ground, not on the road or near traffic.",
+    reviews: [
+      { author: "Karen, Yeadon", date: "15 August 2026", rating: 5, title: "Out in the garden all day", body: "Sturdy little car. My son prefers the silver one to the yellow." },
+      { author: "Pete, Leeds", date: "2 May 2026", rating: 4, title: "Well made", body: "The seat and steering wheel feel solid." },
+    ],
+  },
+  "ride-on-yellow": {
+    unitPrice: "each",
+    description: "A yellow ride-on toy car. A child sits on it and pushes along with their feet.",
+    highlights: ["Ride-on toy", "Yellow body", "For play on flat ground"],
+    safety: "For use with an adult nearby. Use it on flat ground, not on the road or near traffic.",
+    reviews: [
+      { author: "Joanne, Leeds", date: "24 August 2026", rating: 5, title: "Bright and sturdy", body: "Easy to spot in the garden. It has already done a few summers." },
+      { author: "Alan, Pudsey", date: "17 June 2026", rating: 4, title: "The yellow one", body: "We looked at both cars and chose the yellow. Cheaper, and the children like the colour." },
+    ],
+  },
+  "doll": {
+    unitPrice: "each",
+    description: "A soft cloth doll with a bright outfit, for cuddles and pretend play.",
+    highlights: ["Soft cloth doll", "Colourful clothes", "Light enough to carry about"],
+    safety: "This doll has small stitched parts and pom-poms. Not suitable for children under 3 years.",
+    reviews: [
+      { author: "Aisha, Leeds", date: "11 August 2026", rating: 5, title: "She goes everywhere", body: "A lovely doll. The clothes are bright and cheerful." },
+      { author: "Ellen, Otley", date: "29 March 2026", rating: 4, title: "Well made", body: "The stitching is neat. A nice present." },
+    ],
+  },
+  raincoat: {
+    unitPrice: "each",
+    description: "A bright yellow rain cape to pull on over your clothes when the weather turns.",
+    highlights: ["Yellow, so you can be seen", "Pulls on over clothes", "Light to carry"],
+    usage: "Shake off the rain and hang it up to dry.",
+    reviews: [
+      { author: "Barbara, Leeds", date: "7 August 2026", rating: 4, title: "Handy in a shower", body: "I keep it by the door. It covers a coat easily." },
+      { author: "Tom, Shipley", date: "18 May 2026", rating: 4, title: "Bright yellow", body: "Easy to spot, which I like on dark mornings." },
+    ],
+  },
+  slippers: {
+    unitPrice: "one pair",
+    description: "A pair of soft slippers for around the house.",
+    highlights: ["One pair", "Soft upper", "For indoor use"],
+    reviews: [
+      { author: "Irene, Leeds", date: "20 August 2026", rating: 5, title: "Warm feet", body: "I live in these in the winter. Soft and easy to slip on." },
+      { author: "Gareth, Horsforth", date: "4 April 2026", rating: 4, title: "Comfortable", body: "A simple pair. They stay on when I walk to the kitchen." },
+    ],
+  },
+  kettle: {
+    unitPrice: "each",
+    description: "An electric kettle for boiling water for tea, coffee and cooking.",
+    highlights: ["Electric kettle", "Water level window", "Lift-off lid"],
+    usage: "Fill it above the minimum line and below the maximum, close the lid, put it on the base and switch it on. It switches itself off when the water boils.",
+    safety: "Do not immerse the kettle or the base in water. Keep the lead away from children and from the hot kettle. Unplug it when you are not using it.",
+    reviews: [
+      { author: "Dorothy, Leeds", date: "27 August 2026", rating: 5, title: "Boils quickly", body: "Just what you want from a kettle. The window makes it easy to see the water." },
+      { author: "Neil, Guiseley", date: "13 June 2026", rating: 4, title: "Does the job", body: "A plain kettle. No fuss, and the tea is ready fast." },
+    ],
+  },
+  "bath-towel": {
+    unitPrice: "each",
+    description: "A striped bath towel. Soft enough for after a bath or shower.",
+    highlights: ["Bath size", "Striped", "Machine washable"],
+    usage: "Wash before first use. Wash with similar colours.",
+    reviews: [
+      { author: "Janet, Leeds", date: "8 August 2026", rating: 4, title: "Nice and thick", body: "Dries well and the stripes look cheerful in the bathroom." },
+      { author: "Omar, Bradford", date: "22 May 2026", rating: 4, title: "Good towel", body: "Soft after a wash. I bought a second one." },
+    ],
+  },
+  "table-lamp": {
+    unitPrice: "each",
+    description: "A desk lamp with a green glass shade, for a table, desk or bedside.",
+    highlights: ["Green glass shade", "Pull-cord switch", "For a desk or bedside table"],
+    usage: "Place it on a firm, flat surface. Use a bulb that fits the fitting and does not go over the wattage printed on the lamp.",
+    safety: "Unplug the lamp before you change the bulb. Do not use it with a damaged lead.",
+    reviews: [
+      { author: "Howard, Leeds", date: "16 August 2026", rating: 5, title: "Perfect for reading", body: "The shade throws the light down onto the page. Just right." },
+      { author: "Fiona, Ilkley", date: "1 June 2026", rating: 4, title: "Looks smart", body: "A proper lamp, not a flimsy one. The cord switch is easy." },
+    ],
+  },
+  cushion: {
+    unitPrice: "each",
+    description: "A striped cushion for a sofa or armchair.",
+    highlights: ["Square cushion", "Striped cover", "A spare for the sofa"],
+    usage: "Plump it up after washing. Wash the cover according to the label.",
+    reviews: [
+      { author: "Sheila, Roundhay", date: "12 August 2026", rating: 4, title: "Cheerful", body: "It brightens a grey sofa. Comfortable too." },
+      { author: "Mick, Leeds", date: "27 April 2026", rating: 5, title: "Good size", body: "Just right behind my back when I read." },
+    ],
+  },
+  "smart-tv-32": {
+    unitPrice: "32 inch screen",
+    description: "A 32 inch smart television. Connect it to your aerial or broadband and use the remote to change channel.",
+    highlights: ["32 inch screen", "Smart TV, so it can use the internet", "Remote control included", "The smaller of the two televisions"],
+    usage: "Put it on a sturdy stand that can take the weight. Follow the setup on the screen the first time you switch it on.",
+    safety: "This is a heavy item. Ask someone to help you lift it. Keep the stand on a flat surface, and keep leads tidy so nobody trips.",
+    reviews: [
+      { author: "Robert, Leeds", date: "25 August 2026", rating: 5, title: "Right size for the bedroom", body: "I wanted the smaller television, not the 43 inch. The picture is clear." },
+      { author: "Anita, Morley", date: "7 July 2026", rating: 4, title: "Easy to set up", body: "The on-screen steps were clear. I was watching the news within half an hour." },
+    ],
+  },
+  "smart-tv-43": {
+    unitPrice: "43 inch screen",
+    description: "A 43 inch smart television, the larger of the two. A good size for a living room.",
+    highlights: ["43 inch screen", "Smart TV, so it can use the internet", "Remote control included", "Larger than the 32 inch television"],
+    usage: "Put it on a sturdy stand that can take the weight. Follow the setup on the screen the first time you switch it on.",
+    safety: "This is a heavy item. Ask someone to help you lift it. Keep the stand on a flat surface, and keep leads tidy so nobody trips.",
+    reviews: [
+      { author: "Patricia, Leeds", date: "19 August 2026", rating: 5, title: "Lovely big picture", body: "We compared the two sizes and kept this one for the front room." },
+      { author: "Steve, Batley", date: "30 May 2026", rating: 4, title: "Worth the extra", body: "Bigger than the 32 inch, and the difference shows." },
+    ],
+  },
+  "laptop-15": {
+    unitPrice: "15 inch screen",
+    description: "A 15 inch laptop for email, browsing and documents. It opens like a book, with the screen on top and the keyboard below.",
+    highlights: ["15 inch screen", "Built-in keyboard and trackpad", "A full laptop, not a tablet"],
+    usage: "Charge it before a long session. Shut the lid to put it to sleep.",
+    safety: "Use it on a firm surface so the vents are not covered. Do not leave the charger lead where someone can trip.",
+    reviews: [
+      { author: "Colin, Leeds", date: "23 August 2026", rating: 5, title: "Just what I needed", body: "I wanted a laptop, not a tablet. The keyboard is comfortable for letters and email." },
+      { author: "Priya, Headingley", date: "14 June 2026", rating: 4, title: "A sensible size", body: "Big enough to read easily, and it still fits on the kitchen table." },
+    ],
+  },
+  tablet: {
+    unitPrice: "10 inch screen",
+    description: "A 10 inch tablet. The screen comes away from the keyboard cover, so you can hold it like a book or type with the cover attached.",
+    highlights: ["10 inch touch screen", "Keyboard cover and pen included", "Lighter than the 15 inch laptop"],
+    usage: "Charge it with the supplied lead. You can use the screen on its own, or clip on the keyboard cover.",
+    safety: "The pen and the small clip-on parts are not suitable for children under 3 years.",
+    reviews: [
+      { author: "Margaret, Roundhay", date: "17 August 2026", rating: 5, title: "Light to hold", body: "I read the paper on it in the evening. The keyboard is there when I want to type." },
+      { author: "James, Leeds", date: "5 May 2026", rating: 4, title: "Not a laptop", body: "Good if you want a screen you can carry. For long typing I would still choose the laptop." },
+    ],
+  },
+  headphones: {
+    unitPrice: "each",
+    description: "Headphones for music, radio and video, so you can listen without the sound filling the room.",
+    highlights: ["Over-ear pads", "Adjustable band", "For a laptop, tablet, television or phone"],
+    usage: "Plug them in, or connect them the way your device describes, then start with the volume low.",
+    safety: "Long, loud listening can harm your hearing. Keep the volume down, and take breaks.",
+    reviews: [
+      { author: "Liz, Leeds", date: "10 August 2026", rating: 4, title: "Comfortable", body: "I use them for the radio in the evening. They do not pinch." },
+      { author: "Dan, Farsley", date: "21 March 2026", rating: 5, title: "Clear sound", body: "A simple pair. They work with the laptop and the television." },
+    ],
+  },
 };
 
 export function getProductDetails(productId: string): ProductDetails | undefined {

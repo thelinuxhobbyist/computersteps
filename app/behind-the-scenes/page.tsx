@@ -25,7 +25,7 @@ export default function BehindTheScenesPage() {
         <h3>What if learning felt less frightening?</h3>
         <p>What if people could learn by doing, rather than simply reading instructions or watching someone demonstrate something?</p>
         <p>
-          Imagine learning to double-click by popping balloons. Click one balloon, then another. Try again. Gradually, you understand the action through experience. When someone eventually calls it a <em>double-click</em>, the term makes sense because you already know what it feels like to do it.
+          Imagine learning to open something by clicking it twice. Click once, then click again. The next one asks for the same thing. Gradually, you understand the action because you have done it many times.
         </p>
         <p>No complicated terminology to memorise. No important form to worry about. Just a safe place to experiment, make mistakes and try again.</p>
         <p>That&apos;s the thinking behind ComputerSteps.</p>

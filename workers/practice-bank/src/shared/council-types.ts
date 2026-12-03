@@ -32,6 +32,17 @@ export type CouncilServiceRequest = {
   replyBody: string | null;
 };
 
+export type CouncilParkingPermit = {
+  permitNumber: string;
+  zone: string;
+  status: "renewal_due" | "active";
+  expiresOn: string;
+  renewalFeePence: number;
+  visitorVouchers: number;
+  lastRenewedAt: string | null;
+  reminderMessage: string;
+};
+
 export type CouncilAccount = {
   username: string;
   fullName: string;
@@ -47,4 +58,5 @@ export type CouncilAccount = {
   payments: CouncilPayment[];
   requests: CouncilServiceRequest[];
   bins: { nextDate: string; binType: string; briefing: string };
+  parkingPermit: CouncilParkingPermit;
 };

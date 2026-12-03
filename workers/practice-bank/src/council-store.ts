@@ -1,13 +1,14 @@
 import { usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf, loadAccount } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { addDays, ukToday } from "./energy";
 import { json, readJson, secureRandom } from "./http";
 import { makeEnquiryReference, simulatedReply } from "./messaging";
 import { debitSharedBalance, readIdempotencyKey } from "./payments";
 import { sendScenarioMail } from "./mail-store";
 import { movementMail, pounds, serviceMail } from "./shared/mail";
-import { COUNCIL, COUNCIL_INSTALMENT_PENCE, COUNCIL_REQUEST_KINDS, type CouncilRequestKind } from "./shared/council";
-import type { CouncilAccount, CouncilBill, CouncilPayment, CouncilServiceRequest } from "./shared/council-types";
+import { COUNCIL, COUNCIL_INSTALMENT_PENCE, COUNCIL_REQUEST_KINDS, PARKING_RENEWAL_PENCE, PARKING_VOUCHER_PACK_PENCE, type CouncilRequestKind } from "./shared/council";
+import type { CouncilAccount, CouncilBill, CouncilParkingPermit, CouncilPayment, CouncilServiceRequest } from "./shared/council-types";
 
 type CouncilRow = {
   username_key: string;
@@ -104,6 +105,66 @@ function withPaymentStatus(bills: CouncilBill[], payments: CouncilPayment[]): Co
   });
 }
 
+type ParkingRow = {
+  username_key: string;
+  permit_number: string;
+  zone: string;
+  status: string;
+  expires_on: string;
+  renewal_fee_pence: number;
+  visitor_vouchers: number;
+  last_renewed_at: string | null;
+};
+
+async function ensureParkingPermit(db: D1Database, key: string): Promise<CouncilParkingPermit> {
+  const existing = await db.prepare("SELECT * FROM council_parking_permits WHERE username_key = ?").bind(key).first<ParkingRow>();
+  if (existing) {
+    const status = existing.status === "active" ? "active" : "renewal_due";
+    return {
+      permitNumber: existing.permit_number,
+      zone: existing.zone,
+      status,
+      expiresOn: existing.expires_on,
+      renewalFeePence: existing.renewal_fee_pence,
+      visitorVouchers: existing.visitor_vouchers,
+      lastRenewedAt: existing.last_renewed_at,
+      reminderMessage:
+        status === "renewal_due"
+          ? `Reminder: your Zone B resident parking permit (${existing.permit_number}) is due for renewal on ${existing.expires_on}. Renew online or query this notice if you no longer need a permit.`
+          : `Your Zone B resident parking permit (${existing.permit_number}) is active until ${existing.expires_on}.`,
+    };
+  }
+  const now = new Date();
+  const expiresOn = addDays(ukToday(now), 14);
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const permitNumber = `WP-${digits(5)}`;
+    try {
+      await db
+        .prepare(
+          `INSERT INTO council_parking_permits (username_key, permit_number, zone, status, expires_on, renewal_fee_pence, visitor_vouchers, created_at)
+           VALUES (?, ?, 'Zone B — Westford Central', 'renewal_due', ?, ?, 4, ?)`,
+        )
+        .bind(key, permitNumber, expiresOn, PARKING_RENEWAL_PENCE, now.toISOString())
+        .run();
+      return {
+        permitNumber,
+        zone: "Zone B — Westford Central",
+        status: "renewal_due",
+        expiresOn,
+        renewalFeePence: PARKING_RENEWAL_PENCE,
+        visitorVouchers: 4,
+        lastRenewedAt: null,
+        reminderMessage: `Reminder: your Zone B resident parking permit (${permitNumber}) is due for renewal on ${expiresOn}. Renew online or query this notice if you no longer need a permit.`,
+      };
+    } catch (error) {
+      const message = String(error);
+      if (message.includes("council_parking_permits.username_key")) return ensureParkingPermit(db, key);
+      if (!message.includes("UNIQUE")) throw error;
+    }
+  }
+  throw new Error("Could not open a Westford Council parking permit.");
+}
+
 export async function loadCouncil(db: D1Database, key: string): Promise<CouncilAccount | null> {
   const account = await findAccountRow(db, key);
   if (!account) return null;
@@ -151,6 +212,7 @@ export async function loadCouncil(db: D1Database, key: string): Promise<CouncilA
   const billed = billList.reduce((sum, bill) => sum + bill.amountPence, 0);
   const paid = paymentList.reduce((sum, payment) => sum + payment.amountPence, 0);
   const identity = identityOf(account);
+  const parkingPermit = await ensureParkingPermit(db, key);
 
   return {
     username: account.username,
@@ -176,6 +238,7 @@ export async function loadCouncil(db: D1Database, key: string): Promise<CouncilA
       }),
     ),
     bins: BINS,
+    parkingPermit,
   };
 }
 
@@ -226,13 +289,32 @@ export async function payCouncilTax(request: Request, env: Env, rawUsername: str
   });
 
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence, council }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "council.payment_failed",
+        sourceSite: "council",
+        status: "failed",
+        metadata: { kind: "council_tax", reason: "insufficient_funds", amountPence: next.amountPence, balancePence: debit.balancePence },
+        createdAt: now,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence, council }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
 
   await rememberCouncilPayment(env.BANK_DB, key, now, next.amountPence, debit.reference);
   const [updated, bank] = await Promise.all([loadCouncil(env.BANK_DB, key), loadAccount(env.BANK_DB, key)]);
   if (!debit.duplicate) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "council.tax_paid",
+      sourceSite: "council",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { amountPence: next.amountPence, reference: debit.reference },
+      createdAt: now,
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) => [
       ...movementMail(holder, {
         description: COUNCIL.name,
@@ -304,6 +386,15 @@ export async function sendCouncilRequest(request: Request, env: Env, rawUsername
       )
         .bind(key, kind satisfies CouncilRequestKind, topic, location || null, message, reference, sentAt, sentAt, reply)
         .run();
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "council.request_submitted",
+        sourceSite: "council",
+        status: "completed",
+        entityRef: reference,
+        metadata: { kind, topic, location: location || null, reference },
+        createdAt: sentAt,
+      });
       await sendScenarioMail(env.BANK_DB, key, (holder) =>
         serviceMail(holder, {
           from: "council",
@@ -330,4 +421,169 @@ Westford Council`,
     }
   }
   throw new Error("Could not generate a unique council reference.");
+}
+
+/** Renews the resident parking permit for 12 months from the shared Westford Bank balance. */
+export async function renewParkingPermit(request: Request, env: Env, rawUsername: string): Promise<Response> {
+  const key = readUsername(rawUsername);
+  if (!key) return json({ error: "account_not_found" }, 404);
+  const body = await readJson(request);
+  if (!body) return json({ error: "bad_request" }, 400);
+  const idempotencyKey = readIdempotencyKey(body.idempotencyKey);
+  if (idempotencyKey === "invalid" || !idempotencyKey) return json({ error: "bad_idempotency_key" }, 400);
+
+  const council = await loadCouncil(env.BANK_DB, key);
+  if (!council) return json({ error: "account_not_found" }, 404);
+  const permit = council.parkingPermit;
+  if (permit.status === "active") return json({ error: "already_active", council }, 400);
+
+  const now = new Date();
+  const iso = now.toISOString();
+  const reference = `WP${digits(7)}`;
+  const debit = await debitSharedBalance(env.BANK_DB, {
+    usernameKey: key,
+    amountPence: permit.renewalFeePence,
+    postedAt: iso,
+    description: `${COUNCIL.name} — Parking Permit`,
+    type: "Parking permit",
+    category: "Bills",
+    reference,
+    idempotencyKey,
+  });
+
+  if (!debit.ok) {
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "council.payment_failed",
+        sourceSite: "council",
+        status: "failed",
+        metadata: { kind: "parking", reason: "insufficient_funds", amountPence: permit.renewalFeePence, balancePence: debit.balancePence },
+        createdAt: iso,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence, council }, 402);
+    }
+    return json({ error: debit.error }, 409);
+  }
+
+  const nextExpiry = addDays(ukToday(now), 365);
+  await env.BANK_DB.prepare(
+    "UPDATE council_parking_permits SET status = 'active', expires_on = ?, last_renewed_at = ? WHERE username_key = ?",
+  )
+    .bind(nextExpiry, iso, key)
+    .run();
+
+  const [updated, bank] = await Promise.all([loadCouncil(env.BANK_DB, key), loadAccount(env.BANK_DB, key)]);
+  if (!debit.duplicate) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "council.parking_renewed",
+      sourceSite: "council",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { permitNumber: permit.permitNumber, amountPence: permit.renewalFeePence, reference: debit.reference, expiresOn: nextExpiry },
+      createdAt: iso,
+    });
+    await sendScenarioMail(env.BANK_DB, key, (holder) => [
+      ...movementMail(holder, {
+        description: `${COUNCIL.name} — Parking Permit`,
+        amountPence: permit.renewalFeePence,
+        reference: debit.reference,
+        paidAt: iso,
+        balancePence: bank?.balancePence ?? debit.balancePence,
+        kind: "card",
+      }),
+      ...serviceMail(holder, {
+        from: "council",
+        scenario: "council",
+        subject: `Parking permit renewed — ${permit.permitNumber}`,
+        body: `Dear ${holder.fullName},
+
+Your resident parking permit (${permit.permitNumber}) for ${permit.zone} has been renewed.
+
+Amount paid: ${pounds(permit.renewalFeePence)}
+Payment reference: ${debit.reference}
+New expiry date: ${nextExpiry}
+
+This is a practice renewal only.
+
+Westford Council`,
+        at: iso,
+        eventKey: `council.parking.renew:${debit.reference}`,
+        eventRef: debit.reference,
+      }),
+    ]);
+  }
+  return json({
+    ok: true,
+    duplicate: debit.duplicate,
+    reference: debit.reference,
+    amountPence: permit.renewalFeePence,
+    balancePence: bank?.balancePence ?? debit.balancePence,
+    council: updated,
+  });
+}
+
+/** Orders a pack of 10 visitor parking vouchers (£10.00) from the shared Westford Bank balance. */
+export async function orderParkingVouchers(request: Request, env: Env, rawUsername: string): Promise<Response> {
+  const key = readUsername(rawUsername);
+  if (!key) return json({ error: "account_not_found" }, 404);
+  const body = await readJson(request);
+  if (!body) return json({ error: "bad_request" }, 400);
+  const idempotencyKey = readIdempotencyKey(body.idempotencyKey);
+  if (idempotencyKey === "invalid" || !idempotencyKey) return json({ error: "bad_idempotency_key" }, 400);
+
+  const council = await loadCouncil(env.BANK_DB, key);
+  if (!council) return json({ error: "account_not_found" }, 404);
+
+  const now = new Date();
+  const iso = now.toISOString();
+  const reference = `WV${digits(7)}`;
+  const debit = await debitSharedBalance(env.BANK_DB, {
+    usernameKey: key,
+    amountPence: PARKING_VOUCHER_PACK_PENCE,
+    postedAt: iso,
+    description: `${COUNCIL.name} — Visitor Vouchers`,
+    type: "Parking vouchers",
+    category: "Bills",
+    reference,
+    idempotencyKey,
+  });
+
+  if (!debit.ok) {
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "council.payment_failed",
+        sourceSite: "council",
+        status: "failed",
+        metadata: { kind: "parking_vouchers", reason: "insufficient_funds", amountPence: PARKING_VOUCHER_PACK_PENCE, balancePence: debit.balancePence },
+        createdAt: iso,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence, council }, 402);
+    }
+    return json({ error: debit.error }, 409);
+  }
+
+  if (!debit.duplicate) {
+    await env.BANK_DB.prepare("UPDATE council_parking_permits SET visitor_vouchers = visitor_vouchers + 10 WHERE username_key = ?").bind(key).run();
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "council.parking_vouchers_ordered",
+      sourceSite: "council",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { count: 10, amountPence: PARKING_VOUCHER_PACK_PENCE, reference: debit.reference },
+      createdAt: iso,
+    });
+  }
+  const [updated, bank] = await Promise.all([loadCouncil(env.BANK_DB, key), loadAccount(env.BANK_DB, key)]);
+  return json({
+    ok: true,
+    duplicate: debit.duplicate,
+    reference: debit.reference,
+    amountPence: PARKING_VOUCHER_PACK_PENCE,
+    balancePence: bank?.balancePence ?? debit.balancePence,
+    council: updated,
+  });
 }

@@ -18,7 +18,9 @@ export default function MobileLayout({ children }: { children: ReactNode }) {
           <p>
             <strong>Practice website.</strong> Westford Mobile is not a real network. Bills use pretend money.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <MobileNav />

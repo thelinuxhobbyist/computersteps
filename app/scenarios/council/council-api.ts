@@ -56,3 +56,52 @@ export async function payCouncilInstalment(username: string, idempotencyKey: str
   if (result.status === 402) return { ok: false, reason: "insufficient-funds", balancePence: Number(result.body.balancePence), council };
   return { ok: false, reason: "unavailable" };
 }
+
+export type ParkingActionResult =
+  | { ok: true; council: CouncilAccount; reference: string; amountPence: number; balancePence: number | null; duplicate: boolean }
+  | { ok: false; reason: "already-renewed"; council: CouncilAccount | null }
+  | { ok: false; reason: "insufficient-funds"; balancePence: number; council: CouncilAccount | null }
+  | { ok: false; reason: "unavailable" };
+
+export async function renewParkingPermit(username: string, input: { idempotencyKey: string; vehicleReg?: string }): Promise<ParkingActionResult> {
+  const result = await request(`/council/${encodeURIComponent(username)}/parking/renew`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  if (!result) return { ok: false, reason: "unavailable" };
+  if (result.status === 200) {
+    return {
+      ok: true,
+      council: result.body.council as CouncilAccount,
+      reference: String(result.body.reference),
+      amountPence: Number(result.body.amountPence),
+      balancePence: typeof result.body.balancePence === "number" ? result.body.balancePence : null,
+      duplicate: Boolean(result.body.duplicate),
+    };
+  }
+  const council = result.body.council ? (result.body.council as CouncilAccount) : null;
+  if (result.status === 400 && result.body.error === "already_renewed") return { ok: false, reason: "already-renewed", council };
+  if (result.status === 402) return { ok: false, reason: "insufficient-funds", balancePence: Number(result.body.balancePence), council };
+  return { ok: false, reason: "unavailable" };
+}
+
+export async function orderParkingVouchers(username: string, idempotencyKey: string): Promise<ParkingActionResult> {
+  const result = await request(`/council/${encodeURIComponent(username)}/parking/vouchers`, {
+    method: "POST",
+    body: JSON.stringify({ idempotencyKey }),
+  });
+  if (!result) return { ok: false, reason: "unavailable" };
+  if (result.status === 200) {
+    return {
+      ok: true,
+      council: result.body.council as CouncilAccount,
+      reference: String(result.body.reference),
+      amountPence: Number(result.body.amountPence),
+      balancePence: typeof result.body.balancePence === "number" ? result.body.balancePence : null,
+      duplicate: Boolean(result.body.duplicate),
+    };
+  }
+  const council = result.body.council ? (result.body.council as CouncilAccount) : null;
+  if (result.status === 402) return { ok: false, reason: "insufficient-funds", balancePence: Number(result.body.balancePence), council };
+  return { ok: false, reason: "unavailable" };
+}

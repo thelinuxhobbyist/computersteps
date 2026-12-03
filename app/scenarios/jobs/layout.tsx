@@ -40,7 +40,10 @@ export default function JobsLayout({ children }: { children: ReactNode }) {
             <Link href="/scenarios/jobs/safety/">Avoid job scams</Link>
           </nav>
           <p>&copy; 2026 Westford Jobs</p>
-          <p className="wj-footer__practice">Practice site for learning to apply for jobs. These jobs are not real.</p>
+          <p className="wj-footer__practice">
+            Practice site for learning to apply for jobs. These jobs are not real.
+            <Link href="/scenarios/">Back to Computer Steps</Link>
+          </p>
         </div>
       </footer>
     </div>

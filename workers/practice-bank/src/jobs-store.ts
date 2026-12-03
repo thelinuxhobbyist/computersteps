@@ -1,4 +1,5 @@
 import { findAccountRow, identityOf } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { usernameKey, validateUsername } from "./bank";
 import { checkJobExercise, type ExerciseApplication, type ExerciseSnapshot } from "./job-exercise-checks";
 import { json, readJson, secureRandom } from "./http";
@@ -144,6 +145,15 @@ export async function saveJob(request: Request, env: Env, rawUsername: string, r
     )
       .bind(key, jobId, now)
       .run();
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "jobs.job_saved",
+      sourceSite: "jobs",
+      status: "completed",
+      entityRef: jobId,
+      metadata: { jobId },
+      createdAt: now,
+    });
   }
   await touch(env.BANK_DB, key);
   const data = await loadSnapshot(env.BANK_DB, key);
@@ -196,6 +206,15 @@ export async function submitJobApplication(request: Request, env: Env, rawUserna
   }
   await touch(env.BANK_DB, key);
   if (reference) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "jobs.application_submitted",
+      sourceSite: "jobs",
+      status: "completed",
+      entityRef: reference,
+      metadata: { jobId: job.id, reference, title: job.title, suspicious: job.suspicious === true },
+      createdAt: now.toISOString(),
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) =>
       jobApplicationMail(holder, {
         reference,

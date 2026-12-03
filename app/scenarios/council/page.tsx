@@ -51,6 +51,10 @@ export default function CouncilHomePage() {
                 <h3>Council Tax</h3>
                 <p>Check your bill, due date and payment plan.</p>
               </Link>
+              <Link href={`${COUNCIL_BASE}/parking/`} className="council-card">
+                <h3>Parking Permits</h3>
+                <p>Check a renewal reminder, renew a resident permit or order visitor vouchers.</p>
+              </Link>
               <Link href={`${COUNCIL_BASE}/bins/`} className="council-card">
                 <h3>Bins &amp; Recycling</h3>
                 <p>Find your collection day and report a missed collection.</p>

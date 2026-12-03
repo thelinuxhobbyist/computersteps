@@ -1,17 +1,17 @@
 /* The practice task panel. It belongs to Computer Steps, not to the practice websites,
-   so it uses its own calm teal look on every website. */
+   so it keeps the site's navy on every website. */
 
 .tp-panel,
 .tp-pill {
-  --tp-teal: #0f5e63;
-  --tp-teal-dark: #0a4245;
-  --tp-teal-tint: #e6f3f3;
+  --tp-teal: #1a57d6;
+  --tp-teal-dark: #0b1f4b;
+  --tp-teal-tint: #edf3ff;
   --tp-green: #1d7a46;
   --tp-green-tint: #e8f5ee;
   --tp-red: #a1260f;
   --tp-red-tint: #fdeee9;
-  --tp-text: #1c2526;
-  --tp-soft: #4d5b5c;
+  --tp-text: #1e2430;
+  --tp-soft: #4a5160;
 
   position: fixed;
   right: 20px;
@@ -36,7 +36,7 @@
 
 .tp-panel :focus-visible,
 .tp-pill:focus-visible {
-  outline: 3px solid #f2c14e;
+  outline: 3px solid #ffb020;
   outline-offset: 2px;
 }
 
@@ -216,7 +216,8 @@
 }
 
 .tp-btn--primary:hover:not(:disabled) {
-  background: var(--tp-teal-dark);
+  background: #ffb020;
+  color: #0b1f4b;
 }
 
 .tp-btn--secondary {
@@ -259,13 +260,13 @@
 }
 
 .tp-hint {
-  background: #fff8e1;
+  background: #fff6e0;
   border-radius: 8px;
   padding: 10px 12px;
 }
 
 .tp-hint svg {
-  color: #b7791f;
+  color: #b57a0a;
 }
 
 .tp-text-btn {
@@ -300,7 +301,8 @@
 }
 
 .tp-pill:hover {
-  background: var(--tp-teal-dark);
+  background: #ffb020;
+  color: #0b1f4b;
 }
 
 .tp-visually-hidden {

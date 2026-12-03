@@ -4,7 +4,7 @@
 // Exercises refer to page ids like "energy.bills.history", never to buttons or layouts,
 // so a page can be redesigned without touching the exercise library.
 
-export type SiteId = "bank" | "shop" | "gp" | "energy" | "council" | "mobile" | "deliveries" | "travel" | "jobs" | "mail";
+export type SiteId = "bank" | "shop" | "gp" | "energy" | "council" | "mobile" | "deliveries" | "travel" | "jobs" | "mail" | "leisure";
 
 export type Site = { id: SiteId; name: string; href: string; bases: string[] };
 
@@ -12,13 +12,14 @@ export const SITES: Site[] = [
   { id: "energy", name: "Westford Energy", href: "/scenarios/energy/", bases: ["/scenarios/energy"] },
   { id: "bank", name: "Westford Bank", href: "/scenarios/practice-bank/", bases: ["/scenarios/practice-bank"] },
   { id: "shop", name: "Westford Foods", href: "/shop/", bases: ["/shop", "/basket", "/checkout"] },
-  { id: "gp", name: "Yama Clinic", href: "/scenarios/gp-surgery/", bases: ["/scenarios/gp-surgery"] },
+  { id: "gp", name: "Westford Surgery", href: "/scenarios/gp-surgery/", bases: ["/scenarios/gp-surgery"] },
   { id: "council", name: "Westford Council", href: "/scenarios/council/", bases: ["/scenarios/council"] },
   { id: "mobile", name: "Westford Mobile", href: "/scenarios/mobile/", bases: ["/scenarios/mobile"] },
   { id: "deliveries", name: "Westford Deliveries", href: "/scenarios/deliveries/", bases: ["/scenarios/deliveries"] },
   { id: "travel", name: "Westford Travel", href: "/scenarios/travel/", bases: ["/scenarios/travel"] },
   { id: "jobs", name: "Westford Jobs", href: "/scenarios/jobs/", bases: ["/scenarios/jobs"] },
   { id: "mail", name: "Westford Mail", href: "/scenarios/mail/", bases: ["/scenarios/mail"] },
+  { id: "leisure", name: "Westford Leisure", href: "/scenarios/leisure/", bases: ["/scenarios/leisure"] },
 ];
 
 export function getSite(id: string): Site | undefined {

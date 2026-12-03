@@ -1,5 +1,6 @@
 import { usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { ACTION_LABELS, findParcel, type DeliveryAction } from "./shared/deliveries";
 import { json, readJson, secureRandom } from "./http";
 import { sendScenarioMail } from "./mail-store";
@@ -72,6 +73,15 @@ export async function saveDeliveryRequest(request: Request, env: Env, rawUsernam
       )
         .bind(key, action === "support" ? "GENERAL" : code, action, `${ACTION_LABELS[action] ?? action}: ${savedDetail}`, reference, now.toISOString())
         .run();
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "deliveries.request_saved",
+        sourceSite: "deliveries",
+        status: "completed",
+        entityRef: reference,
+        metadata: { trackingCode: action === "support" ? "GENERAL" : code, action, reference },
+        createdAt: now.toISOString(),
+      });
       const parcel = action === "support" ? null : findParcel(code);
       const later = new Date(now.getTime() + FOLLOW_UP_DELAY_MS).toISOString();
       await sendScenarioMail(env.BANK_DB, key, (holder) => {

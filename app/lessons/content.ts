@@ -388,9 +388,9 @@ function popBalloonStep(id: string, color: string): LessonStep {
   return {
     id,
     type: "click",
-    ...lines(`Click the ${color} balloon.`),
-    buttonLabel: `${color} balloon`,
-    hint: `Click the ${color} balloon.`,
+    ...lines(`Pop the ${color} balloons.`),
+    buttonLabel: `${color} balloons`,
+    hint: `Pop the ${color} balloons.`,
     theme: "balloon",
     themeColor: color,
   };
@@ -1197,7 +1197,7 @@ export const lessons: Lesson[] = [
   {
     id: "computer",
     title: "Computer Basics",
-    description: "Click, double-click, drag, scroll and delete.",
+    description: "Click, click twice, drag, scroll and delete.",
     icon: faComputerMouse,
     steps: computerBasicsSteps,
   },
@@ -1253,7 +1253,7 @@ export const lessons: Lesson[] = [
   {
     id: "mouse",
     title: "Mouse Skills",
-    description: "Practise clicking and double-clicking with confidence.",
+    description: "Practise clicking, and clicking twice, until it feels familiar.",
     icon: faHandPointer,
     steps: mouseSkillsSteps,
   },

@@ -7,7 +7,9 @@ import {
   faBuildingColumns,
   faCartShopping,
   faLandmark,
+  faListCheck,
   faMobileScreen,
+  faPersonSwimming,
   faPlane,
   faStethoscope,
 } from "@fortawesome/free-solid-svg-icons";
@@ -34,12 +36,34 @@ export type Scenario = {
  */
 export const SCENARIOS: Scenario[] = [
   {
+    id: "daily-life",
+    name: "Daily Life",
+    icon: faListCheck,
+    summary: "Everyday to-do lists that update automatically as you finish tasks",
+    description:
+      "Practise realistic everyday situations across all of Westford’s websites. Get a fresh mix of shopping, bills, bookings, emails, deliveries and admin jobs that tick off automatically when you actually complete them.",
+    href: "/scenarios/daily-life/",
+    badge: "New",
+    skills: [
+      "Managing everyday tasks across websites",
+      "Paying bills and checking Westford Bank",
+      "Handling emails, deliveries and bookings",
+      "Dealing with unexpected reminders and changes",
+    ],
+    tutorTasks: [
+      "Start a Daily Life session with your Computer Steps username and complete every task on the list.",
+      "Follow a task that links two websites together, such as paying a bill and confirming it in Westford Bank or Westford Mail.",
+      "Return to Daily Life after refreshing or signing out and resume your saved progress.",
+      "Start a new session to try a fresh everyday situation.",
+    ],
+  },
+  {
     id: "practice-shop",
     name: "Westford Foods",
     icon: faCartShopping,
-    summary: "Buy groceries online with a pretend bank card",
+    summary: "Shop online for food, toys and technology",
     description:
-      "An online supermarket where nothing costs real money. Search for items, fill a basket, reach free delivery and check out with a pretend bank card.",
+      "An online supermarket for food, household goods, toys, clothes, home and technology. Nothing costs real money. Search for an item, or look in a department, then fill a basket and check out with a pretend bank card.",
     href: "/shop/",
     skills: ["Searching and filtering", "Using a basket", "Filling in forms", "Paying by card safely"],
     tutorTasks: [
@@ -47,6 +71,8 @@ export const SCENARIOS: Scenario[] = [
       "Find the cheapest household item in the shop.",
       "Get your basket to free delivery, then remove one item and see what happens to the delivery price.",
       "Find out whether the chocolate biscuits contain milk.",
+      "Buy a teddy bear from Toys and the 32 inch television from Technology.",
+      "Search for a laptop. Add the 15 inch laptop to your basket, not the tablet.",
     ],
   },
   {
@@ -71,11 +97,11 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: "gp-surgery",
-    name: "GP Surgery",
+    name: "Westford Surgery",
     icon: faStethoscope,
     summary: "Find surgery information and contact the practice online",
     description:
-      "The website of Yama Clinic, a pretend GP surgery. Find opening hours and contact details, read about appointments, order a prescription and fill in an online consultation form.",
+      "The website of Westford Surgery, a pretend GP surgery. It uses your Computer Steps username. Find opening hours and contact details, read about appointments, order a prescription and fill in an online consultation form.",
     href: "/scenarios/gp-surgery/",
     skills: [
       "Finding information on a website",
@@ -211,6 +237,23 @@ export const SCENARIOS: Scenario[] = [
     ],
   },
   {
+    id: "westford-leisure",
+    name: "Westford Leisure",
+    icon: faPersonSwimming,
+    summary: "Book swimming lessons, fitness classes and courts",
+    description:
+      "A fictional community leisure centre website. Filter activities, choose a session time, pay using your shared Westford Bank balance, receive confirmation in Westford Mail and cancel a booking for a refund.",
+    href: "/scenarios/leisure/",
+    badge: "New",
+    skills: ["Filtering a timetable", "Choosing a session slot", "Paying online safely", "Cancelling a booking and checking a refund"],
+    tutorTasks: [
+      "Find and book an Adult Beginner Swimming Lesson.",
+      "Filter the timetable to Fitness classes and book a morning or evening class.",
+      "Check Westford Mail for your leisure booking confirmation.",
+      "Cancel a booking in My bookings and verify the refund in Westford Bank.",
+    ],
+  },
+  {
     id: "westford-mail",
     name: "Westford Mail",
     icon: faEnvelope,
@@ -224,7 +267,7 @@ export const SCENARIOS: Scenario[] = [
       "Open Westford Mail with your Computer Steps username and find the message about your bank account.",
       "Apply for a job, then find the confirmation in Westford Mail.",
       "Reply to Westford Bank and ask about a payment.",
-      "Send a message to Yama Clinic with a practice attachment.",
+      "Send a message to Westford Surgery with a practice attachment.",
     ],
   },
 ];

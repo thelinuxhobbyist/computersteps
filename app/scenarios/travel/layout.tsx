@@ -19,7 +19,9 @@ export default function TravelLayout({ children }: { children: ReactNode }) {
           <p>
             <strong>Practice website.</strong> Westford Travel does not sell real trips. Payments use pretend money.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <TravelNav />

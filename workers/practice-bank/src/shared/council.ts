@@ -9,7 +9,9 @@ export const COUNCIL = {
 
 /** The instalment a new resident account owes. Historical payments are not invented, so the bank balance stays intact. */
 export const COUNCIL_INSTALMENT_PENCE = 4000;
+export const PARKING_RENEWAL_PENCE = 3500;
+export const PARKING_VOUCHER_PACK_PENCE = 1000;
 
-export const COUNCIL_REQUEST_KINDS = ["contact", "report", "bins", "housing", "benefits"] as const;
+export const COUNCIL_REQUEST_KINDS = ["contact", "report", "bins", "housing", "benefits", "parking"] as const;
 
 export type CouncilRequestKind = (typeof COUNCIL_REQUEST_KINDS)[number];

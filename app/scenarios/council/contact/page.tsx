@@ -77,6 +77,7 @@ function ContactContent({ account, replace }: { account: CouncilAccount; replace
             </label>
             <select id="contact-topic" className="council-select" value={topic} onChange={(event) => setTopic(event.target.value)}>
               <option value="Council Tax">Council Tax</option>
+              <option value="Parking permits">Parking permits</option>
               <option value="Bins and recycling">Bins and recycling</option>
               <option value="Housing">Housing</option>
               <option value="Benefits and support">Benefits and support</option>

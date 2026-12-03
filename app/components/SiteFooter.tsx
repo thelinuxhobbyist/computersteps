@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { GAMES_NAME, GAMES_PATH } from "../games/catalog";
 
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/courses/", label: "Courses" },
   { href: "/scenarios/", label: "Scenarios" },
+  { href: "/scenarios/daily-life/", label: "Daily Life" },
+  { href: GAMES_PATH, label: GAMES_NAME },
   { href: "/for-libraries/", label: "For Libraries & Tutors" },
 ] as const;
 
@@ -12,8 +15,13 @@ export default function SiteFooter({ hideDeveloperLink = false }: { hideDevelope
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link href="/" className="footer-logo">
-            ComputerSteps
+          <Link href="/" className="footer-logo" aria-label="ComputerSteps home">
+            <img
+              src="/logos/computersteps-logo-light.svg"
+              alt="ComputerSteps"
+              width="304"
+              height="84"
+            />
           </Link>
 
           <p className="footer-description">

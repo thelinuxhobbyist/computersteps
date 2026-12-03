@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { GAMES_NAME, GAMES_PATH } from "../games/catalog";
 
 type SiteHeaderProps = {
   homeHref?: string;
+  current?: "home" | "courses" | "scenarios" | "daily-life" | "games";
 };
 
-export default function SiteHeader({ homeHref = "/" }: SiteHeaderProps) {
+export default function SiteHeader({ homeHref = "/", current }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuId = useId();
 
@@ -37,17 +39,32 @@ export default function SiteHeader({ homeHref = "/" }: SiteHeaderProps) {
     <>
       <header className="site-header">
         <div className="wrap header-inner">
-          <Link href={homeHref} className="logo" aria-label="Go home" onClick={closeMenu}>
-            <span className="logo-mark" aria-hidden="true">
-              C
-            </span>
-            Computer<span className="accent">Steps</span>
+          <Link href={homeHref} className="logo" aria-label="ComputerSteps home" onClick={closeMenu}>
+            <img
+              className="logo-image"
+              src="/logos/computersteps-logo-light.svg"
+              alt="ComputerSteps"
+              width="304"
+              height="84"
+            />
           </Link>
 
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/">Home</Link>
-            <Link href="/courses/">Courses</Link>
-            <Link href="/scenarios/">Scenarios</Link>
+            <Link href="/" aria-current={current === "home" ? "page" : undefined}>
+              Home
+            </Link>
+            <Link href="/courses/" aria-current={current === "courses" ? "page" : undefined}>
+              Courses
+            </Link>
+            <Link href="/scenarios/" aria-current={current === "scenarios" ? "page" : undefined}>
+              Scenarios
+            </Link>
+            <Link href="/scenarios/daily-life/" aria-current={current === "daily-life" ? "page" : undefined}>
+              Daily Life
+            </Link>
+            <Link href={GAMES_PATH} aria-current={current === "games" ? "page" : undefined}>
+              {GAMES_NAME}
+            </Link>
           </nav>
 
           <button
@@ -64,11 +81,51 @@ export default function SiteHeader({ homeHref = "/" }: SiteHeaderProps) {
       </header>
 
       <div className={`mobile-nav ${mobileMenuOpen ? "open" : ""}`} aria-hidden={!mobileMenuOpen}>
-        <button type="button" className="mobile-nav__backdrop" aria-label="Close navigation menu" onClick={closeMenu} />
+        <button
+          type="button"
+          className="mobile-nav__backdrop"
+          aria-label="Close navigation menu"
+          tabIndex={mobileMenuOpen ? 0 : -1}
+          onClick={closeMenu}
+        />
         <nav id={menuId} className="mobile-nav__panel" aria-label="Main navigation">
-          <Link href="/" onClick={closeMenu}>Home</Link>
-          <Link href="/courses/" onClick={closeMenu}>Courses</Link>
-          <Link href="/scenarios/" onClick={closeMenu}>Scenarios</Link>
+          <div className="mobile-nav__header">
+            <img
+              className="mobile-nav__logo"
+              src="/logos/computersteps-logo-light.svg"
+              alt="ComputerSteps"
+              width="304"
+              height="84"
+            />
+            <button
+              type="button"
+              className="mobile-nav__close"
+              aria-label="Close navigation menu"
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={closeMenu}
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </button>
+          </div>
+          <Link href="/" onClick={closeMenu} aria-current={current === "home" ? "page" : undefined}>
+            Home
+          </Link>
+          <Link href="/courses/" onClick={closeMenu} aria-current={current === "courses" ? "page" : undefined}>
+            Courses
+          </Link>
+          <Link href="/scenarios/" onClick={closeMenu} aria-current={current === "scenarios" ? "page" : undefined}>
+            Scenarios
+          </Link>
+          <Link
+            href="/scenarios/daily-life/"
+            onClick={closeMenu}
+            aria-current={current === "daily-life" ? "page" : undefined}
+          >
+            Daily Life
+          </Link>
+          <Link href={GAMES_PATH} onClick={closeMenu} aria-current={current === "games" ? "page" : undefined}>
+            {GAMES_NAME}
+          </Link>
         </nav>
       </div>
     </>

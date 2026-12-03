@@ -14,6 +14,8 @@ import {
   validateUsername,
 } from "./bank";
 import { ensureIdentity, identityOf, insertTransactions, loadAccount, type AccountRow } from "./accounts";
+import { recordActivityEvent, recordClientActivityEvent } from "./activity-events";
+import { createDailyLifeSession, getDailyLife, resetDailyLifeSession } from "./daily-life/store";
 import {
   cancelDirectDebit,
   getEnergy,
@@ -37,7 +39,8 @@ import {
   tutorStop,
 } from "./exercises/store";
 import { corsHeaders, json, readJson, secureRandom } from "./http";
-import { getCouncil, payCouncilTax, sendCouncilRequest } from "./council-store";
+import { getCouncil, orderParkingVouchers, payCouncilTax, renewParkingPermit, sendCouncilRequest } from "./council-store";
+import { bookLeisure, cancelLeisureBooking, getLeisure } from "./leisure-store";
 import { getDeliveries, saveDeliveryRequest } from "./delivery-store";
 import { changeMobilePlan, getMobile, payMobileBill, sendMobileMessage } from "./mobile-store";
 import { checkJobsExercise, getJobs, saveJob, submitJobApplication } from "./jobs-store";
@@ -47,6 +50,7 @@ import { creditSharedBalance, debitSharedBalance, readIdempotencyKey } from "./p
 import { getMailbox, markMailRead, pruneMail, recordClientEvent, saveDraftMail, sendLearnerMail, sendScenarioMail, updateMail } from "./mail-store";
 import { foodsOrderMail, movementMail, openedAccountMail } from "./shared/mail";
 import { createPatient, getPatient, orderPrescription } from "./patients";
+import { readShopItems } from "./shop-items";
 
 const INACTIVE_DAYS = 365;
 
@@ -108,7 +112,7 @@ async function createAccount(request: Request, env: Env): Promise<Response> {
 }
 
 async function takePayment(request: Request, env: Env): Promise<Response> {
-  const body = await readJson(request);
+  const body = await readJson(request, 20_000);
   if (!body) return json({ error: "bad_request" }, 400);
 
   const amountPence = readAmount(body.amountPence);
@@ -121,6 +125,10 @@ async function takePayment(request: Request, env: Env): Promise<Response> {
   if (!found) return json({ error: "card_not_found" }, 404);
   const account = await ensureIdentity(env.BANK_DB, found);
 
+  const signedIn = validateUsername(body.username);
+  if ("error" in signedIn) return json({ error: "sign_in_required" }, 401);
+  if (usernameKey(signedIn.username) !== account.username_key) return json({ error: "wrong_account" }, 403);
+
   const errors = {
     ...checkDeliveryDetails(identityOf(account), readDeliveryDetails(body)),
     ...checkCardDetails(
@@ -128,7 +136,16 @@ async function takePayment(request: Request, env: Env): Promise<Response> {
       details,
     ),
   };
-  if (Object.keys(errors).length > 0) return json({ error: "card_details_wrong", errors }, 400);
+  if (Object.keys(errors).length > 0) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: account.username_key,
+      eventType: "shop.payment_failed",
+      sourceSite: "shop",
+      status: "failed",
+      metadata: { reason: "card_details_wrong", amountPence },
+    });
+    return json({ error: "card_details_wrong", errors }, 400);
+  }
 
   const key = account.username_key;
   const now = new Date().toISOString();
@@ -147,10 +164,30 @@ async function takePayment(request: Request, env: Env): Promise<Response> {
   });
 
   if (!debit.ok) {
-    if (debit.error === "insufficient_funds") return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    if (debit.error === "insufficient_funds") {
+      await recordActivityEvent(env.BANK_DB, {
+        usernameKey: key,
+        eventType: "shop.payment_failed",
+        sourceSite: "shop",
+        status: "failed",
+        metadata: { reason: "insufficient_funds", amountPence, balancePence: debit.balancePence },
+        createdAt: now,
+      });
+      return json({ error: "insufficient_funds", balancePence: debit.balancePence }, 402);
+    }
     return json({ error: debit.error }, 409);
   }
   if (!debit.duplicate) {
+    const items = readShopItems(body.items);
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "shop.order_completed",
+      sourceSite: "shop",
+      status: "completed",
+      entityRef: debit.reference,
+      metadata: { reference: debit.reference, amountPence, items: items ?? [] },
+      createdAt: now,
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) => [
       ...movementMail(holder, {
         description: "Westford Foods",
@@ -162,6 +199,19 @@ async function takePayment(request: Request, env: Env): Promise<Response> {
       }),
       ...foodsOrderMail(holder, { reference: debit.reference, amountPence, paidAt: now }),
     ]);
+    if (items) {
+      try {
+        await env.BANK_DB.prepare("INSERT INTO shop_orders (username_key, reference, paid_at, amount_pence, items_json) VALUES (?, ?, ?, ?, ?)").bind(
+          key,
+          debit.reference,
+          now,
+          amountPence,
+          JSON.stringify(items),
+        ).run();
+      } catch (error) {
+        console.error(JSON.stringify({ message: "Could not save shop order lines", error: String(error) }));
+      }
+    }
   }
   return json({ ok: true, duplicate: debit.duplicate, username: account.username, balancePence: debit.balancePence });
 }
@@ -192,6 +242,15 @@ async function addPracticeMoney(request: Request, env: Env, rawUsername: string)
   });
   if (!credit.ok) return json({ error: credit.error }, 409);
   if (!credit.duplicate) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "bank.top_up_completed",
+      sourceSite: "bank",
+      status: "completed",
+      entityRef: "TOPUP",
+      metadata: { amountPence: TOP_UP_PENCE, balancePence: credit.balancePence },
+      createdAt: now,
+    });
     await sendScenarioMail(env.BANK_DB, key, (holder) =>
       movementMail(holder, {
         description: "Extra practice money",
@@ -285,13 +344,39 @@ async function route(request: Request, env: Env, pathname: string): Promise<Resp
     if (post && cancel) return cancelTrip(request, env, username, decodeURIComponent(cancel[1]));
   }
 
-  const council = pathname.match(/^\/council\/([^/]+)(\/[a-z-]+)?$/);
+  const council = pathname.match(/^\/council\/([^/]+)(\/[a-z-/]+)?$/);
   if (council) {
     const username = decodeURIComponent(council[1]);
     const action = council[2] ?? "";
     if (get && action === "") return getCouncil(env, username);
     if (post && action === "/payments") return payCouncilTax(request, env, username);
     if (post && action === "/requests") return sendCouncilRequest(request, env, username);
+    if (post && action === "/parking/renew") return renewParkingPermit(request, env, username);
+    if (post && action === "/parking/vouchers") return orderParkingVouchers(request, env, username);
+  }
+
+  const leisure = pathname.match(/^\/leisure\/([^/]+)(\/bookings(?:\/[^/]+\/cancel)?)?$/);
+  if (leisure) {
+    const username = decodeURIComponent(leisure[1]);
+    const action = leisure[2] ?? "";
+    if (get && action === "") return getLeisure(env, username);
+    if (post && action === "/bookings") return bookLeisure(request, env, username);
+    const cancel = action.match(/^\/bookings\/([^/]+)\/cancel$/);
+    if (post && cancel) return cancelLeisureBooking(env, username, decodeURIComponent(cancel[1]));
+  }
+
+  const activity = pathname.match(/^\/activity\/([^/]+)\/events$/);
+  if (activity && post) {
+    return recordClientActivityEvent(request, env, decodeURIComponent(activity[1]));
+  }
+
+  const dailyLife = pathname.match(/^\/daily-life\/([^/]+)(\/sessions(?:\/reset)?)?$/);
+  if (dailyLife) {
+    const username = decodeURIComponent(dailyLife[1]);
+    const action = dailyLife[2] ?? "";
+    if (get && action === "") return getDailyLife(env, username);
+    if (post && action === "/sessions") return createDailyLifeSession(env, username);
+    if (post && action === "/sessions/reset") return resetDailyLifeSession(env, username);
   }
 
   const energy = pathname.match(/^\/energy\/([^/]+)(\/[a-z-/]+)?$/);

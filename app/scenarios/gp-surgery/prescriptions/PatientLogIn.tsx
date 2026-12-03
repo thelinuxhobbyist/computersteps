@@ -84,7 +84,7 @@ export default function PatientLogIn({ onRegistered }: { onRegistered: () => voi
       logInPatient(result.patient.username);
       return "";
     }
-    if (result.status === "not-found") return `We can't find a patient called ${username}. Check the spelling, or register below.`;
+    if (result.status === "not-found") return `We can't find ${username}. Use the username from Westford Bank, or register below.`;
     return NO_CONNECTION;
   };
 
@@ -111,9 +111,9 @@ export default function PatientLogIn({ onRegistered }: { onRegistered: () => voi
         <UsernameForm
           id="gp-rx-login-username"
           title="Log in"
-          intro="Already registered? Type your username."
+          intro="Type the username you use on Westford Bank and the other practice websites."
           label="Username"
-          hint="The username you chose when you registered, like JohnSmith."
+          hint="The same username works on every Computer Steps website."
           button="Log in"
           busyButton="Checking…"
           onSubmit={logIn}
@@ -121,7 +121,7 @@ export default function PatientLogIn({ onRegistered }: { onRegistered: () => voi
         <UsernameForm
           id="gp-rx-register-username"
           title="New patient? Register"
-          intro="Choose a username. We will set up your pretend patient record with your own repeat medicines."
+          intro="Choose a username if you do not have one yet. If you already use one on Westford Bank, log in above."
           label="Choose a username"
           hint="Letters and numbers only, with no spaces. For example: JohnSmith or Mary72. Do not use your real full name."
           button="Register"

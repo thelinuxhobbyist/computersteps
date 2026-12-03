@@ -18,7 +18,9 @@ export default function DeliveryLayout({ children }: { children: ReactNode }) {
           <p>
             <strong>Practice website.</strong> Westford Deliveries is not a real courier. No parcel is moved.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <DeliveryNav />

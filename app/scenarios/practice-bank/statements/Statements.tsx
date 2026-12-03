@@ -6,6 +6,7 @@ import { faArrowLeft, faDownload, faEye } from "@fortawesome/free-solid-svg-icon
 import AccountGate from "../components/AccountGate";
 import { buildStatements, formatMoney, formatShortDate, statementFileName, type BankAccount, type Statement } from "../bank-data";
 import { downloadStatementPdf, statementPdfBlob } from "../statement-pdf";
+import { recordActivity } from "../../../lib/activity-api";
 
 export default function Statements() {
   return <AccountGate>{(account) => <StatementList account={account} />}</AccountGate>;
@@ -44,6 +45,12 @@ function StatementList({ account }: { account: BankAccount }) {
     const fileName = statementFileName(statement);
     downloadStatementPdf(account, statement, fileName);
     setDownloaded(fileName);
+    void recordActivity(account.username, {
+      eventType: "bank.statement_downloaded",
+      statementKey: statement.key,
+      title: statement.title,
+      fileName,
+    });
   };
 
   const downloadedNote = downloaded ? (

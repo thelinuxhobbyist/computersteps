@@ -1,4 +1,6 @@
-import { makeIdentity, usernameKey, validateUsername } from "./bank";
+import { findAccountRow, identityOf } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
+import { makeIdentity, usernameKey, validateUsername, type Identity } from "./bank";
 import { sendScenarioMail } from "./mail-store";
 import { serviceMail } from "./shared/mail";
 import { json, readJson, secureRandom } from "./http";
@@ -36,6 +38,47 @@ type OrderRow = {
 
 const ORDER_INSERT =
   "INSERT INTO prescription_orders (username_key, placed_at, reference, kind, items, reason, message, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+const SURGERY_NAME = "Westford Surgery";
+
+function isPatientTaken(error: unknown) {
+  return String(error).includes("patients.username_key");
+}
+
+/** Opens the surgery record for a Computer Steps username, using the bank account's name and address when there is one. */
+async function insertPatient(db: D1Database, key: string, username: string, identity: Identity) {
+  const medicineIds = pickRepeatMedicines(secureRandom);
+  const now = new Date();
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO patients (username_key, username, full_name, address_line1, town_or_city, postcode, nhs_number, medicine_ids, created_at, last_used_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        key,
+        username,
+        identity.fullName,
+        identity.addressLine1,
+        identity.townOrCity,
+        identity.postcode,
+        makeNhsNumber(secureRandom),
+        JSON.stringify(medicineIds),
+        now.toISOString(),
+        now.toISOString(),
+      ),
+    db.prepare(ORDER_INSERT).bind(
+      key,
+      lastMonthsOrderDate(now, secureRandom).toISOString(),
+      makePrescriptionReference(secureRandom),
+      "repeat",
+      JSON.stringify(orderItems({ kind: "repeat", medicineIds, message: "" })),
+      null,
+      null,
+      "Collected",
+    ),
+  ]);
+}
 
 async function loadPatient(db: D1Database, key: string) {
   const patient = await db.prepare("SELECT * FROM patients WHERE username_key = ?").bind(key).first<PatientRow>();
@@ -84,40 +127,13 @@ export async function createPatient(request: Request, env: Env): Promise<Respons
   const existing = await env.BANK_DB.prepare("SELECT 1 FROM patients WHERE username_key = ?").bind(key).first();
   if (existing) return json({ error: "username_taken" }, 409);
 
-  const identity = makeIdentity(secureRandom);
-  const medicineIds = pickRepeatMedicines(secureRandom);
-  const now = new Date();
+  const account = await findAccountRow(env.BANK_DB, key);
+  const identity = account ? identityOf(account) : makeIdentity(secureRandom);
 
   try {
-    await env.BANK_DB.batch([
-      env.BANK_DB.prepare(
-        `INSERT INTO patients (username_key, username, full_name, address_line1, town_or_city, postcode, nhs_number, medicine_ids, created_at, last_used_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).bind(
-        key,
-        checked.username,
-        identity.fullName,
-        identity.addressLine1,
-        identity.townOrCity,
-        identity.postcode,
-        makeNhsNumber(secureRandom),
-        JSON.stringify(medicineIds),
-        now.toISOString(),
-        now.toISOString(),
-      ),
-      env.BANK_DB.prepare(ORDER_INSERT).bind(
-        key,
-        lastMonthsOrderDate(now, secureRandom).toISOString(),
-        makePrescriptionReference(secureRandom),
-        "repeat",
-        JSON.stringify(orderItems({ kind: "repeat", medicineIds, message: "" })),
-        null,
-        null,
-        "Collected",
-      ),
-    ]);
+    await insertPatient(env.BANK_DB, key, account?.username ?? checked.username, identity);
   } catch (error) {
-    if (String(error).includes("patients.username_key")) return json({ error: "username_taken" }, 409);
+    if (isPatientTaken(error)) return json({ error: "username_taken" }, 409);
     throw error;
   }
 
@@ -127,7 +143,33 @@ export async function createPatient(request: Request, env: Env): Promise<Respons
 export async function getPatient(env: Env, rawUsername: string): Promise<Response> {
   const checked = validateUsername(rawUsername);
   if ("error" in checked) return json({ error: "patient_not_found" }, 404);
-  const patient = await loadPatient(env.BANK_DB, usernameKey(checked.username));
+  const key = usernameKey(checked.username);
+  const account = await findAccountRow(env.BANK_DB, key);
+  let patient = await loadPatient(env.BANK_DB, key);
+  if (!patient && account) {
+    try {
+      await insertPatient(env.BANK_DB, key, account.username, identityOf(account));
+    } catch (error) {
+      if (!isPatientTaken(error)) throw error;
+    }
+    patient = await loadPatient(env.BANK_DB, key);
+  } else if (patient && account) {
+    const identity = identityOf(account);
+    const samePerson =
+      patient.username === account.username &&
+      patient.fullName === identity.fullName &&
+      patient.addressLine1 === identity.addressLine1 &&
+      patient.townOrCity === identity.townOrCity &&
+      patient.postcode === identity.postcode;
+    if (!samePerson) {
+      await env.BANK_DB.prepare(
+        "UPDATE patients SET username = ?, full_name = ?, address_line1 = ?, town_or_city = ?, postcode = ? WHERE username_key = ?",
+      )
+        .bind(account.username, identity.fullName, identity.addressLine1, identity.townOrCity, identity.postcode, key)
+        .run();
+      patient = await loadPatient(env.BANK_DB, key);
+    }
+  }
   return patient ? json({ patient }) : json({ error: "patient_not_found" }, 404);
 }
 
@@ -162,6 +204,15 @@ export async function orderPrescription(request: Request, env: Env, rawUsername:
     env.BANK_DB.prepare("UPDATE patients SET last_used_at = ? WHERE username_key = ?").bind(now, key),
   ]);
   const items = orderItems(order).join(", ");
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "gp.prescription_ordered",
+    sourceSite: "gp",
+    status: "completed",
+    entityRef: reference,
+    metadata: { reference, kind: order.kind, items: orderItems(order) },
+    createdAt: now,
+  });
   await sendScenarioMail(env.BANK_DB, key, (holder) =>
     serviceMail(holder, {
       from: "gp",
@@ -169,7 +220,7 @@ export async function orderPrescription(request: Request, env: Env, rawUsername:
       subject: `Prescription request — ${reference}`,
       body: `Dear ${holder.fullName},
 
-Yama Clinic has received your prescription request.
+${SURGERY_NAME} has received your prescription request.
 
 Reference: ${reference}
 Items: ${items}
@@ -177,7 +228,7 @@ Status: ${order.kind === "repeat" && !order.message ? "Sent to your practice pha
 
 You can see this request in your prescription history. No real medicine will be prepared.
 
-Yama Clinic`,
+${SURGERY_NAME}`,
       at: now,
       eventKey: `gp.prescription:${reference}`,
       eventRef: reference,

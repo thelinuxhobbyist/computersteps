@@ -1,0 +1,113 @@
+.stall-shell {
+  --q-ink: #1d2430;
+  --q-soft: #4c4460;
+  --q-paper: #f3ecdf;
+  --q-card: #fffaf3;
+  --q-line: #e4d8c6;
+  --q-accent: #5c4d8a;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.stall {
+  margin-top: 16px;
+  padding: 22px 16px 18px;
+  border-radius: 16px;
+  background:
+    linear-gradient(#c4a574, #c4a574) 0 100% / 100% 16px no-repeat,
+    linear-gradient(#6d5a43, #4e4032);
+}
+
+.stall-plates {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  min-height: 9.5rem;
+}
+
+.stall-slot {
+  width: 7.2rem;
+}
+
+.plate {
+  display: grid;
+  place-items: center;
+  width: 7.2rem;
+  height: 7.2rem;
+  border: 4px solid #d7d2c8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #e6e1d8 70%);
+  color: #1d2430;
+  box-shadow: inset 0 0 0 8px #f7f4ef, 0 8px 0 #2a241c;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.plate .flight-letter {
+  font-size: clamp(2.6rem, 6vw, 3.4rem);
+}
+
+.plate.is-down {
+  transform: translateY(90px) rotate(16deg);
+  opacity: 0;
+}
+
+.stall-ball {
+  width: 28px;
+  height: 28px;
+  margin: 36px auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6d7480, #243044 60%);
+  transition: transform 0.35s ease;
+}
+
+.stall-ball.is-0 {
+  transform: translate(-9.2rem, -11.5rem) scale(0.65);
+}
+
+.stall-ball.is-1 {
+  transform: translate(0, -11.5rem) scale(0.65);
+}
+
+.stall-ball.is-2 {
+  transform: translate(9.2rem, -11.5rem) scale(0.65);
+}
+
+.stall-ball.is-miss {
+  outline: 3px solid #ffe14a;
+}
+
+.play-shell[data-scale="larger"] .plate .flight-letter,
+.play-shell[data-scale="largest"] .plate .flight-letter {
+  font-size: 3.6rem;
+}
+
+.play-shell[data-contrast="high"] .stall {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.play-shell[data-contrast="high"] .plate {
+  background: #ffe14a;
+  color: #000;
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .stall-ball {
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .stall-slot,
+  .plate {
+    width: 5.6rem;
+    height: 5.6rem;
+  }
+
+  .stall-ball.is-0 {
+    transform: translate(-6.4rem, -10rem) scale(0.65);
+  }
+
+  .stall-ball.is-2 {
+    transform: translate(6.4rem, -10rem) scale(0.65);
+  }
+}

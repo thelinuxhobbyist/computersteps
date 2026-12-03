@@ -1,10 +1,47 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { useLearner } from "../../../lib/learner-session";
+import { recordActivity } from "../../../lib/activity-api";
 import { formatMoney } from "../../practice-bank/bank-data";
 import { ENERGY_BASE, billStatusText, formatDay, formatPence, type EnergyAccount, type EnergyBill } from "../energy-data";
 
 /** One bill, laid out like a paper bill. */
 export default function BillDocument({ bill, energy, showPay }: { bill: EnergyBill; energy: EnergyAccount; showPay?: boolean }) {
+  const username = useLearner();
+  const [savedNotice, setSavedNotice] = useState("");
   const left = bill.amountPence - bill.paidPence;
+
+  const downloadCopy = () => {
+    const lines = [
+      `Westford Energy — Electricity Bill`,
+      `Account: ${energy.accountNumber}`,
+      `Bill reference: ${bill.reference}`,
+      `Bill date: ${formatDay(bill.issuedOn)}`,
+      `Period: ${formatDay(bill.periodStart)} to ${formatDay(bill.periodEnd)} (${bill.days} days)`,
+      `Units used: ${bill.kwh} kWh (${bill.readingType} end reading)`,
+      `Total: ${formatMoney(bill.amountPence)}`,
+      `Please pay by: ${formatDay(bill.dueOn)}`,
+      `Status: ${billStatusText(bill)}`,
+    ].join("\n");
+    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `westford-energy-bill-${bill.reference.toLowerCase()}.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setSavedNotice(`Saved a copy of bill ${bill.reference} to your Downloads folder.`);
+    if (username) {
+      void recordActivity(username, {
+        eventType: "energy.bill_inspected",
+        reference: bill.reference,
+        amountPence: bill.amountPence,
+        status: bill.status,
+      });
+    }
+  };
 
   return (
     <article className="we-bill" aria-label={`Bill ${bill.reference}`}>
@@ -121,10 +158,20 @@ export default function BillDocument({ bill, energy, showPay }: { bill: EnergyBi
         </p>
       ) : null}
 
-      {showPay && bill.status !== "paid" && energy.balancePence > 0 ? (
-        <Link href={`${ENERGY_BASE}/payments/pay/`} className="we-btn we-btn--primary">
-          Pay this bill
-        </Link>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center", marginTop: "16px" }}>
+        {showPay && bill.status !== "paid" && energy.balancePence > 0 ? (
+          <Link href={`${ENERGY_BASE}/payments/pay/`} className="we-btn we-btn--primary">
+            Pay this bill
+          </Link>
+        ) : null}
+        <button type="button" className="we-btn we-btn--secondary" onClick={downloadCopy}>
+          Download bill copy
+        </button>
+      </div>
+      {savedNotice ? (
+        <p className="we-small" role="status" style={{ marginTop: "10px", fontWeight: 600 }}>
+          {savedNotice}
+        </p>
       ) : null}
     </article>
   );

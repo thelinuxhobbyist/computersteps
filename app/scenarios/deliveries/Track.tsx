@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { ScenarioSignIn } from "../../components/ScenarioSignIn";
 import { useLearner } from "../../lib/learner-session";
+import { recordActivity } from "../../lib/activity-api";
 import { formatDay } from "../energy/energy-data";
 import { ACTION_LABELS, COLLECTION_POINT, findParcel, type DeliveryAction } from "../../../workers/practice-bank/src/shared/deliveries";
 import { getDeliveries, saveDelivery, type DeliveryIdentity, type DeliveryRequest } from "./delivery-api";
@@ -76,6 +77,15 @@ function ParcelResult({ code }: { code: string }) {
   const [reference, setReference] = useState("");
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!username || !parcel) return;
+    void recordActivity(username, {
+      eventType: "deliveries.parcel_tracked",
+      code: parcel.code,
+      parcelStatus: parcel.statusLabel,
+    });
+  }, [username, code, parcel]);
 
   useEffect(() => {
     if (!username) return;

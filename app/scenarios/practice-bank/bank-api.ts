@@ -55,15 +55,23 @@ export async function getAccount(username: string): Promise<GetAccountResult> {
 
 export type PaymentResult =
   | { ok: true; username: string; balancePence: number }
-  | { ok: false; reason: "card-not-found" | "unavailable" }
+  | { ok: false; reason: "card-not-found" | "unavailable" | "wrong-account" | "sign-in" }
   | { ok: false; reason: "card-details"; errors: Partial<Record<keyof PaymentFields, string>> }
   | { ok: false; reason: "insufficient-funds"; balancePence: number };
 
-export async function payWithPracticeBank(details: PaymentFields, amountPence: number, reference: string): Promise<PaymentResult> {
-  const result = await request("/payments", { method: "POST", body: JSON.stringify({ ...details, amountPence, reference }) });
+export async function payWithPracticeBank(
+  details: PaymentFields,
+  amountPence: number,
+  reference: string,
+  username: string,
+  items?: { id: string; quantity: number }[],
+): Promise<PaymentResult> {
+  const result = await request("/payments", { method: "POST", body: JSON.stringify({ ...details, amountPence, reference, items, username }) });
   if (!result) return { ok: false, reason: "unavailable" };
   const { status, body } = result;
   if (status === 200) return { ok: true, username: String(body.username), balancePence: Number(body.balancePence) };
+  if (status === 401) return { ok: false, reason: "sign-in" };
+  if (status === 403) return { ok: false, reason: "wrong-account" };
   if (status === 404) return { ok: false, reason: "card-not-found" };
   if (status === 402) return { ok: false, reason: "insufficient-funds", balancePence: Number(body.balancePence) };
   if (status === 400 && body.error === "card_details_wrong") {

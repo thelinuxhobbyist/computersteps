@@ -16,9 +16,9 @@ export const courseGroups: CourseGroup[] = [
   {
     id: "computer-basics",
     title: "Computer basics",
-    description: "Learn to click, double-click, drag and drop.",
+    description: "Learn to click, click twice, drag and drop.",
     number: "1",
-    accent: "#0f766e",
+    accent: "#0B1F4B",
     items: ["computer", "mouse", "put-in-place"],
   },
   {
@@ -26,7 +26,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Keyboard skills",
     description: "Learn to type letters, numbers and UK keyboard symbols.",
     number: "2",
-    accent: "#0d9488",
+    accent: "#E09A12",
     items: ["keyboard", "characters"],
   },
   {
@@ -34,7 +34,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Going online",
     description: "Use websites, search the internet and stay safe.",
     number: "3",
-    accent: "#3b82f6",
+    accent: "#1A57D6",
     items: ["internet", "safety", "passwords"],
   },
   {
@@ -42,7 +42,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Email & messages",
     description: "Read, write and send email. Share files with people.",
     number: "4",
-    accent: "#8b5cf6",
+    accent: "#1A57D6",
     items: ["email", "attachments", "email-advanced"],
   },
   {
@@ -50,7 +50,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Files & photos",
     description: "Open, move, upload and organise files and pictures.",
     number: "5",
-    accent: "#d97706",
+    accent: "#FFB020",
     items: ["files", "photos"],
   },
   {
@@ -58,7 +58,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Forms & shopping",
     description: "Fill in forms online and practise shopping on websites.",
     number: "6",
-    accent: "#ea580c",
+    accent: "#0B1F4B",
     items: ["forms", "shopping"],
   },
   {
@@ -66,7 +66,7 @@ export const courseGroups: CourseGroup[] = [
     title: "Play & learn",
     description: "Practise the same skills through games, pets and parties.",
     number: "7",
-    accent: "#db2777",
+    accent: "#E09A12",
     items: ["playground", "birthday", "petshop", "toyroom", "garden", "rainyday"],
   },
 ];

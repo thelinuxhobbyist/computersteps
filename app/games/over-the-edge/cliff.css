@@ -1,0 +1,122 @@
+.cliff-shell {
+  --q-ink: #1d2430;
+  --q-soft: #3d5160;
+  --q-paper: #e4eef3;
+  --q-card: #f7fbfd;
+  --q-line: #d0dee6;
+  --q-accent: #3d5a6b;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.cliff-view {
+  position: relative;
+  height: 340px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #c5d7e4;
+}
+
+.cliff-sky,
+.cliff-sea,
+.cliff-face,
+.cliff-grass {
+  position: absolute;
+}
+
+.cliff-sky {
+  inset: 0 0 46% 0;
+  background: linear-gradient(#d5e6f0, #c5d7e4);
+}
+
+.cliff-sea {
+  left: 42%;
+  right: 0;
+  bottom: 0;
+  height: 52%;
+  background: linear-gradient(#7ea3b8, #4f7488);
+}
+
+.cliff-face {
+  left: 0;
+  bottom: 0;
+  width: 58%;
+  height: 42%;
+  background: linear-gradient(#e7e0d4, #cfc4b2);
+  clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%);
+}
+
+.cliff-grass {
+  left: 0;
+  bottom: 38%;
+  width: 56%;
+  height: 18%;
+  background: #6d7d58;
+  clip-path: polygon(0 40%, 100% 0, 92% 100%, 0 100%);
+}
+
+.cliff-tile {
+  position: absolute;
+  left: 34%;
+  top: 42%;
+  display: grid;
+  place-items: center;
+  width: 6.2rem;
+  height: 6.2rem;
+  border: 2px solid #243044;
+  border-radius: 6px;
+  background: #f4f0e8;
+  color: #1d2430;
+  box-shadow: 0 10px 18px rgb(29 36 48 / 16%);
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+
+.cliff-tile.is-gone {
+  transform: translate(120px, 190px) rotate(64deg);
+  opacity: 0;
+}
+
+.cliff-tile.is-miss {
+  outline: 3px solid #8c3d3d;
+  outline-offset: 4px;
+}
+
+.cliff-splash {
+  position: absolute;
+  left: 62%;
+  bottom: 18%;
+  width: 70px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 70%);
+  opacity: 0;
+}
+
+.cliff-view.is-flight .cliff-splash {
+  opacity: 1;
+}
+
+.play-shell[data-contrast="high"] .cliff-view {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.play-shell[data-contrast="high"] .cliff-tile {
+  background: #000;
+  color: #ffe14a;
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .cliff-grass,
+.play-shell[data-contrast="high"] .cliff-sea,
+.play-shell[data-contrast="high"] .cliff-face {
+  background: #111;
+  outline: 1px solid #fff;
+}
+
+@media (max-width: 700px) {
+  .cliff-tile.is-gone {
+    transform: translate(70px, 160px) rotate(64deg);
+  }
+}

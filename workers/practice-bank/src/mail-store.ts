@@ -1,4 +1,5 @@
 import { BALANCE_SQL, findAccountRow, identityOf } from "./accounts";
+import { recordActivityEvent } from "./activity-events";
 import { usernameKey, validateUsername } from "./bank";
 import { json, readJson } from "./http";
 import { findVacancy } from "./shared/job-catalogue";
@@ -249,9 +250,24 @@ export async function markMailRead(request: Request, env: Env, rawUsername: stri
   const body = await readJson(request);
   const id = body && typeof body.id === "number" ? body.id : 0;
   if (!id) return json({ error: "bad_request" }, 400);
+  const row = await env.BANK_DB.prepare("SELECT subject, scenario, folder, event_key FROM mail_messages WHERE id = ? AND username_key = ?")
+    .bind(id, key)
+    .first<{ subject: string; scenario: string; folder: string; event_key: string }>();
+  const now = new Date().toISOString();
   await env.BANK_DB.prepare("UPDATE mail_messages SET read_at = ? WHERE id = ? AND username_key = ? AND read_at IS NULL")
-    .bind(new Date().toISOString(), id, key)
+    .bind(now, id, key)
     .run();
+  if (row) {
+    await recordActivityEvent(env.BANK_DB, {
+      usernameKey: key,
+      eventType: "mail.read",
+      sourceSite: "mail",
+      status: "completed",
+      entityRef: String(id),
+      metadata: { messageId: id, subject: row.subject, scenario: row.scenario, folder: row.folder, eventKey: row.event_key },
+      createdAt: now,
+    });
+  }
   return json({ ok: true });
 }
 
@@ -263,7 +279,9 @@ export async function updateMail(request: Request, env: Env, rawUsername: string
   const body = await readJson(request);
   const id = body && typeof body.id === "number" ? body.id : 0;
   if (!id) return json({ error: "bad_request" }, 400);
-  const owned = await env.BANK_DB.prepare("SELECT id FROM mail_messages WHERE id = ? AND username_key = ?").bind(id, key).first();
+  const owned = await env.BANK_DB.prepare("SELECT id, folder, subject, scenario, event_key FROM mail_messages WHERE id = ? AND username_key = ?")
+    .bind(id, key)
+    .first<{ id: number; folder: string; subject: string; scenario: string; event_key: string }>();
   if (!owned) return json({ error: "not_found" }, 404);
   if (typeof body?.starred === "boolean") {
     await env.BANK_DB.prepare("UPDATE mail_messages SET starred = ? WHERE id = ? AND username_key = ?").bind(body.starred ? 1 : 0, id, key).run();
@@ -271,6 +289,22 @@ export async function updateMail(request: Request, env: Env, rawUsername: string
   if (typeof body?.folder === "string" && MAIL_FOLDERS.has(body.folder)) {
     await env.BANK_DB.prepare("UPDATE mail_messages SET folder = ? WHERE id = ? AND username_key = ?").bind(body.folder, id, key).run();
   }
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "mail.updated",
+    sourceSite: "mail",
+    status: "completed",
+    entityRef: String(id),
+    metadata: {
+      messageId: id,
+      fromFolder: owned.folder,
+      toFolder: typeof body?.folder === "string" && MAIL_FOLDERS.has(body.folder) ? body.folder : owned.folder,
+      starred: typeof body?.starred === "boolean" ? body.starred : undefined,
+      subject: owned.subject,
+      scenario: owned.scenario,
+      eventKey: owned.event_key,
+    },
+  });
   return json({ ok: true });
 }
 
@@ -346,13 +380,15 @@ export async function sendLearnerMail(request: Request, env: Env, rawUsername: s
 
   let conversationId = `sent:${crypto.randomUUID()}`;
   let subject = checked.value.subject;
+  let repliedEventKey: string | null = null;
   if (checked.value.inReplyTo) {
-    const previous = await env.BANK_DB.prepare("SELECT conversation_id, subject FROM mail_messages WHERE id = ? AND username_key = ?")
+    const previous = await env.BANK_DB.prepare("SELECT conversation_id, subject, event_key FROM mail_messages WHERE id = ? AND username_key = ?")
       .bind(checked.value.inReplyTo, key)
-      .first<{ conversation_id: string; subject: string }>();
+      .first<{ conversation_id: string; subject: string; event_key: string }>();
     if (!previous) return json({ error: "not_found" }, 404);
     conversationId = previous.conversation_id;
     subject = replySubject(previous.subject);
+    repliedEventKey = previous.event_key;
   }
 
   const now = new Date().toISOString();
@@ -378,6 +414,24 @@ export async function sendLearnerMail(request: Request, env: Env, rawUsername: s
       attachments: checked.value.attachmentNames.map((name) => ({ name })),
     },
   ]);
+
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "mail.sent",
+    sourceSite: "mail",
+    status: "completed",
+    entityRef: sentKey,
+    metadata: {
+      to: destination.address,
+      orgId: destination.id,
+      subject,
+      isReply: Boolean(checked.value.inReplyTo),
+      inReplyTo: checked.value.inReplyTo,
+      repliedEventKey,
+      attachmentCount: checked.value.attachmentNames.length,
+    },
+    createdAt: now,
+  });
 
   const context = await replyContext(env.BANK_DB, key);
   const replyBody = organisationReply(destination.id, holder, subject, checked.value.message, checked.value.attachmentNames.join(", ") || null, context);
@@ -415,8 +469,17 @@ export async function recordClientEvent(request: Request, env: Env, rawUsername:
   if (!body || body.type !== "gp.consultation") return json({ error: "bad_request" }, 400);
   const reference = typeof body.reference === "string" ? body.reference.trim() : "";
   const reason = typeof body.reason === "string" ? body.reason.trim().slice(0, 120) : "";
-  if (!/^YC-\d{6}$/.test(reference) || reason.length < 2) return json({ error: "bad_request" }, 400);
+  if (!/^(WS|YC)-\d{6}$/.test(reference) || reason.length < 2) return json({ error: "bad_request" }, 400);
   const at = new Date().toISOString();
+  await recordActivityEvent(env.BANK_DB, {
+    usernameKey: key,
+    eventType: "gp.consultation_submitted",
+    sourceSite: "gp",
+    status: "completed",
+    entityRef: reference,
+    metadata: { reference, reason },
+    createdAt: at,
+  });
   await sendScenarioMail(env.BANK_DB, key, (holder) =>
     serviceMail(holder, {
       from: "gp",
@@ -424,14 +487,14 @@ export async function recordClientEvent(request: Request, env: Env, rawUsername:
       subject: `Consultation received — ${reference}`,
       body: `Dear ${holder.fullName},
 
-Yama Clinic has received your online consultation.
+Westford Surgery has received your online consultation.
 
 Reference: ${reference}
 Reason: ${reason}
 
 A clinician will look at this practice form. You do not need to do anything else unless we write again. This is not a real GP surgery.
 
-Yama Clinic`,
+Westford Surgery`,
       at,
       eventKey: `gp.consultation:${reference}`,
       eventRef: reference,

@@ -1578,14 +1578,14 @@ const crossSite: Exercise[] = [
     id: "cross.gp.monday-evening",
     category: "cross_site",
     title: "Decide who can be phoned on a Monday evening",
-    instruction: "It is 7pm on a Monday. {person.firstName} needs to phone the GP surgery (Yama Clinic) and Westford Energy.\n\nWhich of them can {person.firstName} phone right now?",
+    instruction: "It is 7pm on a Monday. {person.firstName} needs to phone Westford Surgery and Westford Energy.\n\nWhich of them can {person.firstName} phone right now?",
     difficulty: "confident",
     skills: ["cross_site_navigation", "finding_information", "decision_making"],
     answer: {
       type: "choice",
       options: [
         { id: "both", label: "Both of them" },
-        { id: "gp", label: "Only Yama Clinic" },
+        { id: "gp", label: "Only Westford Surgery" },
         { id: "energy", label: "Only Westford Energy" },
         { id: "neither", label: "Neither of them" },
       ],

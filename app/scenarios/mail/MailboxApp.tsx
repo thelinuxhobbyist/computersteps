@@ -261,7 +261,8 @@ export default function MailboxApp() {
         <div className="wm-av" aria-label="You">{initial}</div>
       </header>
       <div className="wm-banner">
-        Practice mode: nothing you write here is sent to a real person. <Link href="/scenarios/">Back to Computer Steps</Link>
+        Practice mode: nothing you write here is sent to a real person.
+        <Link href="/scenarios/">Back to Computer Steps</Link>
       </div>
       <main className="wm-main">
         <nav className="wm-nav" aria-label="Folders">

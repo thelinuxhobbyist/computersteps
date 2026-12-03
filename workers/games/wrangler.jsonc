@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tutri-games",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-18",
+  // Remote D1 id comes from `npx wrangler d1 create tutri-games`.
+  // Local `wrangler dev` uses this placeholder and a local SQLite database.
+  "d1_databases": [
+    {
+      "binding": "GAMES_DB",
+      "database_name": "tutri-games",
+      "database_id": "11111111-1111-4111-8111-111111111111",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "GAMES_BUCKET",
+      "bucket_name": "tutri-games"
+    }
+  ]
+}

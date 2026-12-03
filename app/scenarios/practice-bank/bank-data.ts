@@ -19,7 +19,7 @@ export type BankTransaction = {
   reference: string | null;
 };
 
-/** The same rules the Worker uses for Westford Bank and Yama Clinic usernames. */
+/** The same rules the Worker uses for Westford Bank and Westford Surgery usernames. */
 export function checkUsername(username: string): string {
   if (!username) return "Please choose a username.";
   if (/\s/.test(username)) return "A username cannot have spaces. Try JohnSmith instead of John Smith.";

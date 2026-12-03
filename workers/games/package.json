@@ -1,0 +1,13 @@
+{
+  "name": "games",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler d1 migrations apply tutri-games --local && wrangler dev",
+    "deploy": "wrangler d1 migrations apply tutri-games --remote && wrangler deploy",
+    "test": "node --experimental-strip-types --import ./register.mjs --test src/games.test.ts"
+  },
+  "devDependencies": {
+    "wrangler": "^4.114.0"
+  }
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ShopGate from "../../components/shop/ShopGate";
 import OrderConfirmation from "./OrderConfirmation";
 import { SHOP_NAME } from "../../shop/shop-data";
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function CheckoutSuccessPage() {
-  return <OrderConfirmation />;
+  return (
+    <ShopGate>
+      <OrderConfirmation />
+    </ShopGate>
+  );
 }

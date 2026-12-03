@@ -26,6 +26,7 @@ function CouncilHeader() {
           <Link href="/scenarios/council/">Home</Link>
           <Link href="/scenarios/council/account/">My Account</Link>
           <Link href="/scenarios/council/council-tax/">Council Tax</Link>
+          <Link href="/scenarios/council/parking/">Parking Permits</Link>
           <Link href="/scenarios/council/bins/">Bins &amp; Recycling</Link>
           <Link href="/scenarios/council/report/">Report a Problem</Link>
           <Link href="/scenarios/council/contact/">Contact Us</Link>
@@ -43,7 +44,9 @@ export default function CouncilLayout({ children }: { children: ReactNode }) {
           <p>
             <strong>Practice website.</strong> Westford Council is a fictional council service for learning safe online tasks. Nothing here is real.
           </p>
-          <Link href="/scenarios/">← Back to Computer Steps</Link>
+          <span>
+            <Link href="/scenarios/">← Back to Computer Steps</Link>
+          </span>
         </div>
       </div>
       <CouncilHeader />

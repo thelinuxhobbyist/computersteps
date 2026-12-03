@@ -1,0 +1,307 @@
+.games-page {
+  padding-bottom: 48px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 100%;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+a.game-card:hover {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+
+.game-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.game-card p {
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.game-card__mark {
+  width: 2.5rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.game-card--keyboard-racers .game-card__mark {
+  background: #FFB020;
+}
+
+.game-card--road-sweeper .game-card__mark {
+  background: #E09A12;
+}
+
+.game-card--over-the-edge .game-card__mark {
+  background: #0B1F4B;
+}
+
+.game-card--target-stall .game-card__mark {
+  background: #1A57D6;
+}
+
+.game-card--colour-pots .game-card__mark {
+  background: #FFB020;
+}
+
+.game-card--screen-explorer .game-card__mark {
+  background: #1A57D6;
+}
+
+.game-card--later {
+  background: var(--mist);
+}
+
+.game-card--later .game-card__mark {
+  background: var(--border);
+}
+
+.game-card__go,
+.game-card__later {
+  font-weight: 700;
+}
+
+.game-card__go {
+  color: var(--teal);
+}
+
+.game-card__later {
+  color: var(--ink-faint);
+}
+
+.games-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.play-shell {
+  flex: 1;
+  padding: 28px 0 64px;
+}
+
+.play-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.play-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--q-soft, var(--ink-soft));
+}
+
+.play-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.play-toggle,
+.play-size {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--q-line, var(--border));
+  border-radius: 10px;
+  background: var(--q-card, #fff);
+  color: var(--q-ink, var(--ink));
+  font-weight: 700;
+}
+
+.play-toggle[aria-pressed="true"],
+.play-size[aria-pressed="true"] {
+  background: var(--q-accent, var(--teal));
+  border-color: var(--q-accent, var(--teal));
+  color: #fff;
+}
+
+.play-sizes {
+  display: flex;
+  gap: 6px;
+}
+
+.play-size {
+  width: 44px;
+  padding: 0;
+}
+
+.play-size--large {
+  font-size: 1rem;
+}
+
+.play-size--larger {
+  font-size: 1.25rem;
+}
+
+.play-size--largest {
+  font-size: 1.5rem;
+}
+
+.play-shell[data-contrast="high"] {
+  --q-ink: #fff;
+  --q-soft: #f2f2f2;
+  --q-paper: #000;
+  --q-card: #000;
+  --q-line: #fff;
+  --q-accent: #ffe14a;
+  --q-accent-soft: #3a3208;
+  --r-ink: #fff;
+  --r-soft: #f2f2f2;
+  --r-paper: #000;
+  --r-card: #111;
+  --r-line: #fff;
+}
+
+.play-shell[data-contrast="high"] .btn-outline {
+  color: #fff;
+  border-color: #fff;
+}
+
+.play-shell[data-contrast="high"] .btn-primary,
+.play-shell[data-contrast="high"] .play-toggle[aria-pressed="true"],
+.play-shell[data-contrast="high"] .play-size[aria-pressed="true"] {
+  background: #ffe14a;
+  border-color: #ffe14a;
+  color: #000;
+}
+
+.play-shell[data-contrast="high"] :focus-visible {
+  outline-color: #ffe14a;
+}
+
+.scene-brand {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  color: var(--q-accent, var(--teal));
+}
+
+.scene,
+.scene-done {
+  margin-top: 12px;
+  padding: 22px;
+  border: 1px solid var(--q-line, var(--border));
+  border-radius: 18px;
+  background: var(--q-card, var(--surface));
+  color: var(--q-ink, var(--ink));
+}
+
+.scene-status {
+  margin: 0;
+  color: var(--q-soft, var(--ink-soft));
+  font-weight: 700;
+}
+
+.scene-title {
+  margin: 4px 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.scene-live,
+.scene-done p {
+  margin: 8px 0 0;
+  font-size: 1.2rem;
+  color: var(--q-soft, var(--ink-soft));
+}
+
+.scene-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.scene-guide {
+  margin: 10px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--q-ink, var(--ink));
+}
+
+.flight-letter {
+  font-size: clamp(4rem, 12vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.play-shell[data-scale="larger"] .scene-title {
+  font-size: 2.5rem;
+}
+
+.play-shell[data-scale="largest"] .scene-title {
+  font-size: 2.9rem;
+}
+
+.play-shell[data-scale="larger"] .scene-live,
+.play-shell[data-scale="larger"] .scene-guide,
+.play-shell[data-scale="larger"] .scene-done p {
+  font-size: 1.45rem;
+}
+
+.play-shell[data-scale="larger"] .flight-letter {
+  font-size: 7rem;
+}
+
+.play-shell[data-scale="largest"] .scene-live,
+.play-shell[data-scale="largest"] .scene-guide,
+.play-shell[data-scale="largest"] .scene-done p {
+  font-size: 1.7rem;
+}
+
+.play-shell[data-scale="largest"] .flight-letter {
+  font-size: 8rem;
+}
+
+@media (max-width: 980px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .play-settings {
+    justify-content: flex-start;
+  }
+}

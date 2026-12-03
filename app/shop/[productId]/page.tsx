@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ShopGate from "../../components/shop/ShopGate";
 import ProductDetail from "./ProductDetail";
 import { PRODUCTS, SHOP_NAME, getProduct } from "../shop-data";
 
@@ -23,5 +24,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 export default async function ProductPage({ params }: ProductPageProps) {
   const { productId } = await params;
   if (!getProduct(productId)) notFound();
-  return <ProductDetail productId={productId} />;
+  return (
+    <ShopGate>
+      <ProductDetail productId={productId} />
+    </ShopGate>
+  );
 }

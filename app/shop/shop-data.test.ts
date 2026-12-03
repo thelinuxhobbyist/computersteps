@@ -42,7 +42,22 @@ test("sorts by price in both directions", () => {
   const lowToHigh = filterProducts(PRODUCTS, { sort: "price-asc" });
   const highToLow = filterProducts(PRODUCTS, { sort: "price-desc" });
   assert.equal(lowToHigh[0].id, "carrots");
-  assert.equal(highToLow[0].id, "laundry-detergent");
+  assert.equal(highToLow[0].id, "laptop-15");
+});
+
+test("search finds a department, a television, and words that are not in the product name", () => {
+  const toys = filterProducts(PRODUCTS, { query: "toys" });
+  assert.ok(toys.length > 0);
+  assert.ok(toys.every((product) => product.category === "toys"));
+  assert.deepEqual(
+    filterProducts(PRODUCTS, { query: "television" }).map((product) => product.id),
+    ["smart-tv-32", "smart-tv-43"],
+  );
+  assert.equal(filterProducts(PRODUCTS, { query: "laptop" }).length, 1);
+  assert.equal(filterProducts(PRODUCTS, { category: "technology" }).length, 5);
+  const home = filterProducts(PRODUCTS, { query: "home" });
+  assert.ok(home.every((product) => product.category === "home"));
+  assert.equal(home.some((product) => product.id === "laundry-detergent"), false);
 });
 
 test("charges £3.99 delivery under £35", () => {

@@ -1,0 +1,181 @@
+.race-shell {
+  --r-ink: #1d2430;
+  --r-soft: #5c6570;
+  --r-paper: #f3f6f5;
+  --r-card: #fff;
+  --r-line: #d5e0dc;
+  --r-left: #1e3a5f;
+  --r-right: #9a4d12;
+  background: var(--r-paper);
+  color: var(--r-ink);
+}
+
+.race-brand {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.race-tier {
+  margin: 18px 0 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--r-right);
+}
+
+.race-help {
+  margin: 6px 0 0;
+  color: var(--r-soft);
+  font-size: 1.1rem;
+}
+
+.race-track {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.race-lane {
+  position: relative;
+  height: 7rem;
+  border: 1px solid var(--r-line);
+  border-radius: 18px;
+  background: var(--r-card);
+  overflow: hidden;
+}
+
+.race-token {
+  position: absolute;
+  top: 50%;
+  left: calc(0.7rem + (100% - 8rem) * var(--step) / var(--steps));
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 4.4rem;
+  height: 4.4rem;
+  padding: 0 0.7rem;
+  border-radius: 14px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: left 0.16s ease;
+}
+
+.play-shell[data-scale="larger"] .race-token {
+  min-width: 5.2rem;
+  height: 5.2rem;
+  font-size: 3rem;
+}
+
+.play-shell[data-scale="largest"] .race-token {
+  min-width: 6rem;
+  height: 6rem;
+  font-size: 3.6rem;
+}
+
+.play-shell[data-scale="largest"] .race-lane {
+  height: 8.4rem;
+}
+
+.race-lane--left .race-token {
+  background: var(--r-left);
+  color: #fff;
+}
+
+.race-lane--right .race-token {
+  background: var(--r-right);
+  color: #fff;
+}
+
+.race-flag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 1.15rem;
+  border-radius: 3px;
+  background-image: repeating-conic-gradient(#1d2430 0% 25%, #f4f1ea 0% 50%);
+  background-size: 0.58rem 0.58rem;
+}
+
+.race-track.is-miss .race-lane {
+  border-color: #c4a15a;
+}
+
+.race-lane.is-won {
+  border-color: var(--r-left);
+}
+
+.race-win {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(22rem, calc(100% - 2rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px 22px;
+  border: 1px solid var(--r-line);
+  border-radius: 18px;
+  background: var(--r-card);
+  box-shadow: 0 16px 40px rgb(29 36 48 / 14%);
+}
+
+.race-win__char {
+  margin: 0;
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  animation: race-pop 0.45s ease;
+}
+
+.race-win__text {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.race-again {
+  min-height: 56px;
+  padding: 14px 28px;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes race-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.play-shell[data-contrast="high"] .race-lane--left .race-token {
+  background: #ffe14a;
+  color: #000;
+}
+
+.play-shell[data-contrast="high"] .race-lane--right .race-token {
+  background: #fff;
+  color: #000;
+}
+
+.play-shell[data-contrast="high"] .race-flag {
+  background-image: repeating-conic-gradient(#fff 0% 25%, #000 0% 50%);
+}
+
+.play-shell[data-contrast="high"] .race-win {
+  background: #000;
+  box-shadow: none;
+}

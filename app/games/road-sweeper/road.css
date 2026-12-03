@@ -1,0 +1,364 @@
+.sweep-shell {
+  --q-ink: #1d2430;
+  --q-soft: #3e4a38;
+  --q-paper: #e7eee4;
+  --q-card: #f7fbf4;
+  --q-line: #d3e0d0;
+  --q-accent: #6d7420;
+  background: var(--q-paper);
+  color: var(--q-ink);
+}
+
+.sweep-scene {
+  position: relative;
+  height: 460px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#b7c9dc 0 16%, #8ea888 16% 100%);
+}
+
+.sweep-road {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(78%, 520px);
+  height: 86%;
+  transform: translateX(-50%);
+  background: #454c53;
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+}
+
+.sweep-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #f3ead0;
+}
+
+.sweep-edge--left {
+  left: 34%;
+  transform: rotate(13deg);
+  transform-origin: top center;
+}
+
+.sweep-edge--right {
+  right: 34%;
+  transform: rotate(-13deg);
+  transform-origin: top center;
+}
+
+.sweep-dashes {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, #f3ead0 0 16px, transparent 16px 36px);
+}
+
+.sweep-scene.is-rolling .sweep-dashes {
+  animation: sweep-roll 0.45s linear infinite;
+}
+
+@keyframes sweep-roll {
+  to {
+    background-position: 0 36px;
+  }
+}
+
+.litter {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 292px;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid #1d2430;
+  border-radius: 6px;
+  background: #f7f3ea;
+  color: #1d2430;
+  font-size: 1.8rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 20%);
+  transform: translateX(-50%);
+  animation: litter-in 0.4s ease both;
+}
+
+@keyframes litter-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-18px) scale(0.8);
+  }
+}
+
+.litter.is-here {
+  outline: 3px solid #e07020;
+  outline-offset: 3px;
+}
+
+.litter.is-miss {
+  outline: 3px solid #8c3d3d;
+  outline-offset: 3px;
+}
+
+.litter.is-taken {
+  bottom: 150px;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+}
+
+.sweeper {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 4px;
+  width: 250px;
+  height: 196px;
+}
+
+.sweeper-cab {
+  position: absolute;
+  left: 58px;
+  right: 58px;
+  top: 18px;
+  height: 58px;
+  border: 3px solid #243044;
+  border-radius: 12px 12px 4px 4px;
+  background: #f4d453;
+}
+
+.sweeper-beacon {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 16px;
+  height: 14px;
+  transform: translateX(-50%);
+  border: 2px solid #3a3410;
+  border-radius: 5px 5px 2px 2px;
+  background: #e24b2a;
+}
+
+.sweeper-mirror {
+  position: absolute;
+  top: 16px;
+  width: 14px;
+  height: 22px;
+  border: 2px solid #243044;
+  border-radius: 3px;
+  background: #8fd0ea;
+}
+
+.sweeper-mirror--left {
+  left: -16px;
+}
+
+.sweeper-mirror--right {
+  right: -16px;
+}
+
+.sweeper-window {
+  height: 28px;
+  margin: 8px 14px 0;
+  border: 2px solid #243044;
+  border-radius: 4px;
+  background: linear-gradient(#d7f3ff, #243044 72%);
+}
+
+.sweeper-hopper {
+  position: absolute;
+  z-index: 2;
+  left: 42px;
+  right: 42px;
+  top: 70px;
+  height: 92px;
+  border: 3px solid #3a3410;
+  border-radius: 4px;
+  background: linear-gradient(#ffe56a, #e0b423 55%, #c49612);
+}
+
+.sweeper-light {
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: #d2453a;
+  border: 2px solid #3a3410;
+}
+
+.sweeper-light--left {
+  left: 8px;
+}
+
+.sweeper-light--right {
+  right: 8px;
+}
+
+.sweeper-chevron {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 18px;
+  background: repeating-linear-gradient(115deg, #1d2430 0 8px, #f4d453 8px 16px);
+}
+
+.sweeper-bumper {
+  position: absolute;
+  z-index: 3;
+  left: 48px;
+  right: 48px;
+  top: 156px;
+  height: 12px;
+  border: 3px solid #1a1e22;
+  border-radius: 3px;
+  background: #2c3238;
+}
+
+.sweeper-wheel {
+  position: absolute;
+  z-index: 0;
+  top: 124px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 5px solid #1a1e22;
+  border-radius: 50%;
+  background: #3a414a;
+}
+
+.sweeper-wheel--left {
+  left: 58px;
+}
+
+.sweeper-wheel--right {
+  right: 58px;
+}
+
+.sweeper-hub {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #f4f1ea, #8a9098 60%, #1a1e22);
+}
+
+.sweeper-brush {
+  position: absolute;
+  z-index: 1;
+  top: 158px;
+  width: 28px;
+  height: 10px;
+  border: 2px solid #2c2614;
+  border-radius: 6px;
+  background: repeating-linear-gradient(90deg, #3a3018 0 2px, #f0dc8a 2px 5px);
+}
+
+.sweeper-brush--left {
+  left: 46px;
+}
+
+.sweeper-brush--right {
+  right: 46px;
+}
+
+.sweep-scene.is-rolling .sweeper-wheel {
+  animation: wheel-spin 0.4s linear infinite;
+}
+
+.sweep-scene.is-sucking .sweeper-brush {
+  outline: 3px solid #e07020;
+}
+
+@keyframes wheel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sweep-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.keycap {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #1d2430;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1.3rem;
+}
+
+.sweep-drive {
+  min-width: 8.5rem;
+  min-height: 52px;
+  margin-top: 14px;
+  font-size: 1.25rem;
+}
+
+.sweep-drive:disabled {
+  opacity: 0.45;
+}
+
+.play-shell[data-contrast="high"] .sweep-scene {
+  background: #000;
+  border: 2px solid #fff;
+}
+
+.play-shell[data-contrast="high"] .sweep-road {
+  background: #111;
+  outline: 2px solid #fff;
+}
+
+.play-shell[data-contrast="high"] .litter {
+  background: #000;
+  color: #ffe14a;
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .litter.is-here {
+  outline-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .sweeper-hopper,
+.play-shell[data-contrast="high"] .sweeper-cab,
+.play-shell[data-contrast="high"] .sweeper-brush {
+  background: #ffe14a;
+  border-color: #ffe14a;
+}
+
+.play-shell[data-contrast="high"] .sweeper-window,
+.play-shell[data-contrast="high"] .sweeper-mirror,
+.play-shell[data-contrast="high"] .sweeper-bumper,
+.play-shell[data-contrast="high"] .keycap {
+  background: #000;
+  border-color: #ffe14a;
+}
+
+@media (max-width: 700px) {
+  .sweep-scene {
+    height: 400px;
+  }
+
+  .litter {
+    bottom: 248px;
+  }
+
+  .sweeper {
+    width: 210px;
+    height: 170px;
+  }
+}
