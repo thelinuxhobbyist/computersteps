@@ -401,7 +401,7 @@ function AnswerInput({ task, text, chosen, busy, onText, onChosen, onSubmit }: A
           inputMode={task.answerType === "number" ? "decimal" : undefined}
           autoComplete="off"
           spellCheck={false}
-          placeholder={task.answerType === "date" ? "For example: 3 March 2026" : undefined}
+          placeholder={task.answerType === "date" ? "For example: 3 March" : undefined}
         />
         {task.unit?.after ? <span>{task.unit.after}</span> : null}
       </div>

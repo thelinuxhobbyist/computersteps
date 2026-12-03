@@ -21,8 +21,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-02",
-    closesOn: "2026-11-06",
+    openDays: 35,
     summary: "Pick, pack and move customer orders in a dry warehouse. Training is given on the scanner and the pallet truck.",
     responsibilities: [
       "Pick orders from the shelves using a handheld scanner",
@@ -51,8 +50,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-08",
-    closesOn: "2026-11-12",
+    openDays: 35,
     summary: "Night shift role unloading inbound cages and replenishing pick faces before the day team arrives.",
     responsibilities: [
       "Unload inbound deliveries and check them against the delivery note",
@@ -80,8 +78,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "experienced",
-    postedOn: "2026-09-28",
-    closesOn: "2026-10-30",
+    openDays: 32,
     summary: "Lead a team of twelve operatives on a busy outbound shift and keep the dispatch lane on schedule.",
     responsibilities: [
       "Brief the team at the start of the shift and allocate work",
@@ -109,8 +106,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-10",
-    closesOn: "2026-11-09",
+    openDays: 30,
     summary: "Short-term packing role for the festive peak. You pack small parcels and apply the correct courier label.",
     responsibilities: [
       "Pack items using the right box and void fill",
@@ -138,8 +134,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-22",
-    closesOn: "2026-10-28",
+    openDays: 36,
     summary: "Move pallets between goods-in, racking and the dispatch doors with a counterbalance forklift.",
     responsibilities: [
       "Load and unload curtain-side trailers",
@@ -168,8 +163,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-01",
-    closesOn: "2026-11-02",
+    openDays: 32,
     summary: "Book in deliveries for a builders' merchant, check quantities and raise problems with the buying team.",
     responsibilities: [
       "Check deliveries against purchase orders",
@@ -197,8 +191,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-12",
-    closesOn: "2026-11-20",
+    openDays: 39,
     summary: "Load cages for regional routes and sweep the bay at the end of the shift.",
     responsibilities: [
       "Load route cages in stop order",
@@ -226,8 +219,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-30",
-    closesOn: "2026-11-01",
+    openDays: 32,
     summary: "Twelve-month stock role counting garments in a fashion warehouse and investigating differences.",
     responsibilities: [
       "Count stock in a sample of locations each day",
@@ -255,8 +247,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-10",
+    openDays: 35,
     summary: "Serve customers in a neighbourhood hardware shop, take payments and keep the counter tidy.",
     responsibilities: [
       "Serve customers and take card and cash payments",
@@ -286,8 +277,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-09",
-    closesOn: "2026-11-16",
+    openDays: 38,
     summary: "Help on a household stall inside the market hall. You wrap goods, take payments and keep the display straight.",
     responsibilities: [
       "Greet shoppers and help them find kitchenware",
@@ -316,8 +306,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-18",
-    closesOn: "2026-10-29",
+    openDays: 41,
     summary: "Lead the homewares floor on shift, coach two assistants and keep the sales target visible.",
     responsibilities: [
       "Open and close the department",
@@ -345,8 +334,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-03",
-    closesOn: "2026-11-04",
+    openDays: 32,
     summary: "Twelve-month contract dressing windows and floor tables for a city-centre clothing shop.",
     responsibilities: [
       "Follow the monthly look book and dress two windows",
@@ -374,8 +362,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-11",
-    closesOn: "2026-10-30",
+    openDays: 21,
     summary: "Cover while a colleague recovers from an operation. You receive stock and take it to the shop floor.",
     responsibilities: [
       "Check deliveries and sign the driver's note",
@@ -403,8 +390,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-04",
-    closesOn: "2026-11-08",
+    openDays: 35,
     summary: "Welcome shoppers, answer where-to-find questions and keep the front of the store presentable.",
     responsibilities: [
       "Greet customers and offer a basket or trolley",
@@ -432,8 +418,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-25",
-    closesOn: "2026-11-01",
+    openDays: 37,
     summary: "Full-time shop floor role helping people choose clothes and keeping the rails in size order.",
     responsibilities: [
       "Help customers find sizes and alternative colours",
@@ -461,8 +446,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-07",
-    closesOn: "2026-11-14",
+    openDays: 38,
     summary: "Early morning clean of meeting rooms, kitchens and toilets before the building opens to the public.",
     responsibilities: [
       "Vacuum meeting rooms and wipe tables",
@@ -491,8 +475,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "contract",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-20",
-    closesOn: "2026-10-31",
+    openDays: 41,
     summary: "Evening contract cleaning two small offices. You work alone after staff have gone home.",
     responsibilities: [
       "Empty bins and wipe desks if they are clear",
@@ -520,8 +503,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-05",
-    closesOn: "2026-11-06",
+    openDays: 32,
     summary: "Clean classrooms and corridors after the school day. You do not work in the school holidays.",
     responsibilities: [
       "Sweep and mop classrooms",
@@ -549,8 +531,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-16",
-    closesOn: "2026-11-03",
+    openDays: 48,
     summary: "Clean wards and waiting areas in a fictional community hospital. Infection-control training is provided.",
     responsibilities: [
       "Clean bed spaces between patients using the colour-coded cloths",
@@ -578,8 +559,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-13",
-    closesOn: "2026-11-18",
+    openDays: 36,
     summary: "Three-month temporary role cleaning empty homes at the end of a tenancy, ready for new residents.",
     responsibilities: [
       "Deep-clean kitchens and bathrooms in empty flats",
@@ -608,8 +588,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-14",
-    closesOn: "2026-11-21",
+    openDays: 38,
     summary: "Early clean of the market aisles and the public toilets before traders set up.",
     responsibilities: [
       "Sweep the main aisles",
@@ -638,8 +617,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "some",
     featured: true,
-    postedOn: "2026-09-21",
-    closesOn: "2026-11-02",
+    openDays: 42,
     summary: "Deliver parcels on a Leicester city route in a company van. You are home most evenings.",
     responsibilities: [
       "Load the van in route order each morning",
@@ -668,8 +646,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "contract",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-02",
-    closesOn: "2026-11-05",
+    openDays: 34,
     summary: "Contract driving for online grocery drops across north Liverpool. The van and fuel are provided.",
     responsibilities: [
       "Deliver grocery totes to doorsteps",
@@ -697,8 +674,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-29",
-    closesOn: "2026-11-07",
+    openDays: 39,
     summary: "Early part-time round taking bread and dairy to eight Westford cafes.",
     responsibilities: [
       "Load the van from the pick list",
@@ -726,8 +702,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "experienced",
-    postedOn: "2026-09-14",
-    closesOn: "2026-10-28",
+    openDays: 44,
     summary: "Class 2 trunking between Nottingham and regional depots. You do not do multi-drop work.",
     responsibilities: [
       "Complete walk-round checks and record defects",
@@ -756,8 +731,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-13",
+    openDays: 38,
     summary: "Drive people to clinic appointments in a car, not an ambulance. You wait and bring them home.",
     responsibilities: [
       "Collect passengers from home at the booked time",
@@ -785,8 +759,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-11",
-    closesOn: "2026-11-15",
+    openDays: 35,
     summary: "Weekend home-delivery shifts from the Croydon store. Customers book two-hour windows.",
     responsibilities: [
       "Deliver grocery orders inside the time window",
@@ -815,8 +788,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "hybrid",
     experience: "some",
     featured: true,
-    postedOn: "2026-10-01",
-    closesOn: "2026-11-19",
+    openDays: 49,
     summary: "Answer calls and emails about home insurance policies. You explain cover in plain language.",
     responsibilities: [
       "Answer customer calls about existing policies",
@@ -844,8 +816,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-08",
-    closesOn: "2026-11-22",
+    openDays: 45,
     summary: "Help people with broadband faults. Scripts and a knowledge base are provided. No telecoms experience is needed.",
     responsibilities: [
       "Follow the fault script and try the listed checks",
@@ -873,8 +844,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "some",
-    postedOn: "2026-09-24",
-    closesOn: "2026-11-04",
+    openDays: 41,
     summary: "Investigate billing complaints and write a clear outcome letter within ten working days.",
     responsibilities: [
       "Read the account history before you call the customer back",
@@ -902,8 +872,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-04",
-    closesOn: "2026-11-11",
+    openDays: 38,
     summary: "Answer energy-account questions in English and Welsh for a fictional local supplier. This is not Westford Energy.",
     responsibilities: [
       "Answer calls in the customer's preferred language",
@@ -932,8 +901,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "remote",
     experience: "entry",
-    postedOn: "2026-10-09",
-    closesOn: "2026-11-17",
+    openDays: 39,
     summary: "Answer webchat messages about furniture orders in the evening. You need a quiet corner and reliable broadband.",
     responsibilities: [
       "Reply to webchat questions about delivery dates",
@@ -961,8 +929,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-27",
-    closesOn: "2026-11-09",
+    openDays: 43,
     summary: "Answer guest emails and phone calls about bookings, then pass hotel-specific questions to reception.",
     responsibilities: [
       "Reply to booking emails within one working day",
@@ -991,8 +958,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-03",
-    closesOn: "2026-11-20",
+    openDays: 48,
     summary: "Run the community centre office: room bookings, invoices and a friendly welcome at the hatch.",
     responsibilities: [
       "Take room bookings by phone and email",
@@ -1021,8 +987,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-19",
-    closesOn: "2026-11-02",
+    openDays: 44,
     summary: "Morning reception for a fictional private clinic. You book appointments and take payments for consultations.",
     responsibilities: [
       "Greet patients and ask them to take a seat",
@@ -1050,8 +1015,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-13",
+    openDays: 38,
     summary: "Support three solicitors with post, diaries and bundling papers for meetings. You do not give legal advice.",
     responsibilities: [
       "Open and scan the post each morning",
@@ -1079,8 +1043,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "remote",
     experience: "entry",
-    postedOn: "2026-10-12",
-    closesOn: "2026-10-30",
+    openDays: 21,
     summary: "Type survey answers from scanned forms into a spreadsheet. The work is repetitive and needs care.",
     responsibilities: [
       "Copy answers exactly as written",
@@ -1108,8 +1071,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-26",
-    closesOn: "2026-11-06",
+    openDays: 41,
     summary: "Admin for a facilities team: visitor passes, meeting rooms and low-value purchase orders.",
     responsibilities: [
       "Issue visitor passes and keep the signing-in book",
@@ -1137,8 +1099,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "experienced",
-    postedOn: "2026-09-17",
-    closesOn: "2026-10-29",
+    openDays: 42,
     summary: "Diary and travel support for the director of a fictional arts charity, plus board-paper preparation.",
     responsibilities: [
       "Manage a busy diary and protect focus time",
@@ -1166,8 +1127,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-10",
-    closesOn: "2026-11-24",
+    openDays: 45,
     summary: "Support the room-hire team with contracts, deposits and the weekly event list.",
     responsibilities: [
       "Send hire agreements and record the deposit",
@@ -1196,8 +1156,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-05",
-    closesOn: "2026-11-15",
+    openDays: 41,
     summary: "Wash up, prep vegetables and keep the pass clear in a small seafood restaurant. No previous job is needed.",
     responsibilities: [
       "Wash pots and keep the dishwasher running",
@@ -1231,8 +1190,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "some",
     featured: true,
-    postedOn: "2026-09-23",
-    closesOn: "2026-11-03",
+    openDays: 41,
     summary: "Check guests in and out, take bookings and be the first person they speak to if something is wrong.",
     responsibilities: [
       "Check guests in and explain breakfast and checkout",
@@ -1260,8 +1218,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-14",
-    closesOn: "2026-11-25",
+    openDays: 42,
     summary: "Set up and clear the breakfast room. You pour coffee, reset tables and tell the kitchen when a dish runs out.",
     responsibilities: [
       "Lay tables before the restaurant opens",
@@ -1289,8 +1246,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "experienced",
-    postedOn: "2026-09-15",
-    closesOn: "2026-10-27",
+    openDays: 42,
     summary: "Run the grill section in a 60-cover restaurant. You write the weekend prep list for your section.",
     responsibilities: [
       "Cook the grill section to the recipe book",
@@ -1318,8 +1274,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-13",
-    closesOn: "2026-10-31",
+    openDays: 21,
     summary: "Serve drinks during a six-week festival. You must be confident asking for proof of age.",
     responsibilities: [
       "Serve drinks and take payment",
@@ -1347,8 +1302,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-02",
-    closesOn: "2026-11-12",
+    openDays: 41,
     summary: "Clean guest rooms to a checklist. You work in pairs for the first fortnight.",
     responsibilities: [
       "Clean and remake rooms using the checklist",
@@ -1376,8 +1330,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-07",
-    closesOn: "2026-11-18",
+    openDays: 42,
     summary: "Full-time prep and wash-up. The chef de partie writes your list each afternoon.",
     responsibilities: [
       "Prep vegetables to the day's list",
@@ -1405,8 +1358,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-11",
-    closesOn: "2026-11-22",
+    openDays: 42,
     summary: "Evening reception for a 30-room hotel next to the station. Night security takes over at 9:00pm.",
     responsibilities: [
       "Check in guests who arrive after 4:00pm",
@@ -1436,8 +1388,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-04",
-    closesOn: "2026-11-23",
+    openDays: 50,
     summary: "Support residents with washing, dressing and meals in a 40-bed care home. Shadow shifts are paid.",
     responsibilities: [
       "Help residents wash, dress and eat, at their own pace",
@@ -1470,8 +1421,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-30",
-    closesOn: "2026-11-10",
+    openDays: 41,
     summary: "Night care in a residential home. You do hourly checks and respond to call bells.",
     responsibilities: [
       "Complete comfort checks through the night",
@@ -1499,8 +1449,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "experienced",
-    postedOn: "2026-09-18",
-    closesOn: "2026-10-30",
+    openDays: 42,
     summary: "Lead a shift of four care assistants, give medication after training and phone the duty nurse when needed.",
     responsibilities: [
       "Allocate residents at the start of the shift",
@@ -1528,8 +1477,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-08",
-    closesOn: "2026-11-19",
+    openDays: 42,
     summary: "Support adults with learning disabilities to cook, budget and get to appointments.",
     responsibilities: [
       "Support people to cook a meal they have chosen",
@@ -1557,8 +1505,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-01",
-    closesOn: "2026-11-08",
+    openDays: 38,
     summary: "Plan and run daytime activities in a care home: music, crafts, and a weekly trip to the seafront.",
     responsibilities: [
       "Publish a weekly activity plan on the noticeboard",
@@ -1586,8 +1533,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-12",
-    closesOn: "2026-11-26",
+    openDays: 45,
     summary: "Part-time care on the ground-floor households. Mealtimes and personal care are the core of the shift.",
     responsibilities: [
       "Help residents get up and dressed if they want support",
@@ -1616,8 +1562,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "hybrid",
     experience: "some",
     featured: true,
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-27",
+    openDays: 52,
     summary: "Build accessible pages for small-business websites. You will pair with a senior developer for the first three months.",
     responsibilities: [
       "Turn a design into a responsive page",
@@ -1646,8 +1591,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-29",
-    closesOn: "2026-11-14",
+    openDays: 46,
     summary: "Fix staff and student computer problems on campus, from password resets to a projector that will not connect.",
     responsibilities: [
       "Work through the ticket queue in order of priority",
@@ -1676,8 +1620,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "remote",
     experience: "some",
-    postedOn: "2026-10-03",
-    closesOn: "2026-11-16",
+    openDays: 44,
     summary: "Second-line support for a fictional payroll product. You investigate tickets the first-line team cannot close.",
     responsibilities: [
       "Reproduce the fault before you escalate it",
@@ -1705,8 +1648,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-09",
-    closesOn: "2026-11-20",
+    openDays: 42,
     summary: "Entry-level IT support for library staff and the public computers. A senior technician reviews your first month.",
     responsibilities: [
       "Reset passwords and replace paper in printers",
@@ -1734,8 +1676,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "some",
-    postedOn: "2026-09-22",
-    closesOn: "2026-11-05",
+    openDays: 44,
     summary: "Help build brochure sites for local charities. The salary is £30,000. Content is supplied by the client.",
     responsibilities: [
       "Build pages from an existing template",
@@ -1763,8 +1704,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-13",
-    closesOn: "2026-11-24",
+    openDays: 42,
     summary: "Look after laptops, meeting-room screens and new-starter accounts for a 40-person studio.",
     responsibilities: [
       "Prepare a laptop for each new starter",
@@ -1792,8 +1732,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-28",
-    closesOn: "2026-11-09",
+    openDays: 42,
     summary: "Process purchase invoices and match them to purchase orders for about thirty small-business clients.",
     responsibilities: [
       "Enter supplier invoices on the ledger",
@@ -1822,8 +1761,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-07",
-    closesOn: "2026-11-18",
+    openDays: 42,
     summary: "First accounts role in a builders' merchant. You match statements and learn the sales ledger from the finance manager.",
     responsibilities: [
       "Match supplier statements to the ledger",
@@ -1851,8 +1789,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "experienced",
-    postedOn: "2026-09-21",
-    closesOn: "2026-11-01",
+    openDays: 41,
     summary: "Chase overdue invoices by phone and agree payment plans that the ledger can support.",
     responsibilities: [
       "Call customers whose invoices are over 30 days",
@@ -1880,8 +1817,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "some",
-    postedOn: "2026-10-02",
-    closesOn: "2026-11-12",
+    openDays: 41,
     summary: "Process weekly and monthly payroll for fictional client companies. You do not give personal tax advice.",
     responsibilities: [
       "Enter starters, leavers and overtime",
@@ -1909,8 +1845,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-14",
-    closesOn: "2026-11-28",
+    openDays: 45,
     summary: "Entry-level ledger role sitting with the credit-control team. You allocate payments and query missing references.",
     responsibilities: [
       "Allocate customer payments to the right invoices",
@@ -1939,8 +1874,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     featured: true,
-    postedOn: "2026-10-05",
-    closesOn: "2026-11-16",
+    openDays: 42,
     summary: "Support a Year 3 class with reading groups and pupils who need a little longer to settle.",
     responsibilities: [
       "Run a small reading group each morning",
@@ -1968,8 +1902,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-25",
-    closesOn: "2026-11-06",
+    openDays: 42,
     summary: "Morning support in a primary school, mostly literacy and playtime cover.",
     responsibilities: [
       "Sit with a group during literacy",
@@ -1997,8 +1930,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-08",
-    closesOn: "2026-11-19",
+    openDays: 42,
     summary: "Support named pupils in lessons at a secondary school, following the strategies in their plan.",
     responsibilities: [
       "Attend the lessons listed on your timetable",
@@ -2026,8 +1958,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-01",
-    closesOn: "2026-11-04",
+    openDays: 34,
     summary: "Supervise classes when a teacher is absent, using the work they have left. You are not the class teacher.",
     responsibilities: [
       "Collect the cover work and take the register",
@@ -2055,8 +1986,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-10",
-    closesOn: "2026-11-21",
+    openDays: 42,
     summary: "Classroom support in the foundation phase, including outdoor play when the weather allows.",
     responsibilities: [
       "Support play activities indoors and outdoors",
@@ -2084,8 +2014,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-20",
-    closesOn: "2026-11-02",
+    openDays: 43,
     summary: "Static guarding of an office reception and a loading bay. You sign visitors in and walk the site twice a shift.",
     responsibilities: [
       "Control access at the front desk",
@@ -2114,8 +2043,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "contract",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-09",
+    openDays: 34,
     summary: "Visible presence on the shop floor. You deter theft and support staff. You do not put hands on customers.",
     responsibilities: [
       "Walk the shop floor in uniform",
@@ -2143,8 +2071,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "temporary",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-12",
-    closesOn: "2026-10-28",
+    openDays: 21,
     summary: "Steward outdoor queues and fire exits at weekend markets. This is not a licensed door-supervisor role.",
     responsibilities: [
       "Point visitors to the right entrance",
@@ -2172,8 +2099,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-27",
-    closesOn: "2026-11-07",
+    openDays: 41,
     summary: "Night reception and lock-up for a small office building. Most of the night is quiet monitoring.",
     responsibilities: [
       "Lock the building after the last booked meeting",
@@ -2201,8 +2127,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "contract",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-09",
-    closesOn: "2026-11-13",
+    openDays: 35,
     summary: "Licensed security for indoor venues. Shifts are published two weeks ahead.",
     responsibilities: [
       "Search bags according to the site rules",
@@ -2231,8 +2156,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "some",
     featured: true,
-    postedOn: "2026-10-03",
-    closesOn: "2026-11-14",
+    openDays: 42,
     summary: "Day-to-day repairs in fictional council homes: doors, taps, boarding and making safe.",
     responsibilities: [
       "Complete repair jobs from the day's list",
@@ -2260,8 +2184,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-09-24",
-    closesOn: "2026-11-05",
+    openDays: 42,
     summary: "Repairs across a portfolio of rented flats. You order parts up to £50 and book bigger jobs back to the office.",
     responsibilities: [
       "Attend repairs in the order the office sets",
@@ -2289,8 +2212,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-06",
-    closesOn: "2026-11-17",
+    openDays: 42,
     summary: "Small jobs that help someone stay at home: grab rails, curtain poles, dripping taps and flat-pack furniture.",
     responsibilities: [
       "Carry out the job written on the referral",
@@ -2318,8 +2240,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-11",
-    closesOn: "2026-11-22",
+    openDays: 42,
     summary: "Help the estates team with porterage, room set-ups and simple repairs around a college site.",
     responsibilities: [
       "Set up rooms for lectures and clear them afterwards",
@@ -2347,8 +2268,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "some",
-    postedOn: "2026-10-13",
-    closesOn: "2026-11-10",
+    openDays: 28,
     summary: "Evening repairs while teaching rooms are empty. Fixed term for this academic year.",
     responsibilities: [
       "Work through the evening repair list",
@@ -2376,8 +2296,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-04",
-    closesOn: "2026-11-15",
+    openDays: 42,
     summary: "Meet clients, make tea for meetings and keep the reception diary. A separate administrator supports the solicitors.",
     responsibilities: [
       "Welcome visitors and let the right person know they have arrived",
@@ -2406,8 +2325,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-14",
-    closesOn: "2026-11-25",
+    openDays: 42,
     summary: "Morning reception at the care home. You sign visitors in and answer the phone. Care work is a different job.",
     responsibilities: [
       "Sign visitors in and offer them a seat",
@@ -2435,8 +2353,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-09-26",
-    closesOn: "2026-11-06",
+    openDays: 41,
     summary: "Front desk of a design studio. You meet clients, book taxis and keep the meeting-room screen working with the IT team.",
     responsibilities: [
       "Meet visitors and make them a drink",
@@ -2464,8 +2381,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "permanent",
     workplace: "hybrid",
     experience: "some",
-    postedOn: "2026-10-10",
-    closesOn: "2026-11-20",
+    openDays: 41,
     summary: "Edit website articles for a small publisher in Southwark. You check spelling, headings and links before a page goes live.",
     responsibilities: [
       "Edit articles so they are clear and accurate",
@@ -2494,8 +2410,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     contract: "fixed-term",
     workplace: "on-site",
     experience: "entry",
-    postedOn: "2026-10-08",
-    closesOn: "2026-11-18",
+    openDays: 41,
     summary: "Help edit short lesson videos for an adult-learning charity in Islington. Training is given on the editing software.",
     responsibilities: [
       "Trim lesson recordings and add captions",
@@ -2525,8 +2440,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "remote",
     experience: "entry",
     suspicious: true,
-    postedOn: "2026-10-14",
-    closesOn: "2026-10-16",
+    openDays: 3,
     summary:
       "Earn £800 a day stuffing digital forms. No experience. Pay a £149 training fee today to unlock the work. Message only. There is no company address and no landline. Places close tonight.",
     responsibilities: [
@@ -2557,8 +2471,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "on-site",
     experience: "entry",
     suspicious: true,
-    postedOn: "2026-10-15",
-    closesOn: "2026-10-16",
+    openDays: 3,
     summary:
       "£45 an hour, no driving licence needed, start tomorrow. Pay a £95 equipment fee before the van is allocated. The advert does not name a depot manager.",
     responsibilities: [
@@ -2589,8 +2502,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "remote",
     experience: "entry",
     suspicious: true,
-    postedOn: "2026-10-15",
-    closesOn: "2026-10-16",
+    openDays: 3,
     summary:
       "£400 for each shop. Send a copy of your passport and your bank details before any interview. Reply within the hour. The company address is not given.",
     responsibilities: [
@@ -2621,8 +2533,7 @@ export const VACANCY_INPUTS: VacancyInput[] = [
     workplace: "remote",
     experience: "entry",
     suspicious: true,
-    postedOn: "2026-10-15",
-    closesOn: "2026-10-17",
+    openDays: 3,
     summary:
       "£4,000 a week for various online tasks. The employer is named only as HR Desk 9. There is no street address, no description of the tasks and no named manager. Contact is by messaging app.",
     responsibilities: [

@@ -37,8 +37,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "28 days of holiday including bank holidays",
@@ -85,8 +84,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A formal qualification is not required if you have the two years of office experience."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "25 days of holiday plus bank holidays",
@@ -132,8 +130,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "AAT Level 2, or one year of paid accounts work."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "available",
     "benefits": [
       "Study support towards the next AAT level",
@@ -180,8 +177,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-18",
+    "openDays": 43,
     "sponsorship": "not-offered",
     "benefits": [
       "Uniform is provided",
@@ -228,8 +224,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Safety boots are provided",
@@ -276,8 +271,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required. Call handling is taught in the first fortnight."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "24 days of holiday",
@@ -324,8 +318,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A Care Certificate is required. If yours is still in progress, say so. A nursing qualification is not required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Pension",
@@ -371,8 +364,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "CompTIA A+, or two years of paid IT support work."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "available",
     "benefits": [
       "Certification renewal is paid after a year",
@@ -419,8 +411,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "The 12-month contract may be extended, but that is not promised",
@@ -466,8 +457,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "English and maths at a level that lets you start the apprenticeship. Support is available if you need to keep studying them."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Apprentice wage, rising after the first year",
@@ -515,8 +505,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required. COSHH training is given on the first day."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Uniform provided",
@@ -563,8 +552,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A current SIA licence is required before you start. This employer does not pay for the first licence."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Boots and a radio are provided",
@@ -611,8 +599,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required. A food-hygiene briefing is given before you touch the product."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Protective clothing is provided and must stay on site",
@@ -659,8 +646,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A CSCS card is not required on day one. The practice employer says it will book the test during the first fortnight if you do not have one."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Helmet, boots and a vest are provided",
@@ -707,8 +693,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No CIPD qualification is required for this administrator post."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "27 days of holiday",
@@ -755,8 +740,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A driving licence is essential. A CPC or HGV licence is not required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "The van, fuel and insurance are provided",
@@ -803,8 +787,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No clinical qualification is required. You will not give medical advice."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Uniform provided",
@@ -851,8 +834,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "A Level 2 food hygiene certificate is required. A culinary degree is not."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "Staff meal on shift",
@@ -899,8 +881,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required. Food hygiene training is given before the first service."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "A staff meal each shift",
@@ -947,8 +928,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "qualifications": [
       "No formal qualification is required."
     ],
-    "postedOn": "2026-10-06",
-    "closesOn": "2026-11-20",
+    "openDays": 45,
     "sponsorship": "not-offered",
     "benefits": [
       "This temporary job ends after 10 weeks",
@@ -1003,8 +983,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2021",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Clerical assistant",
@@ -1049,8 +1028,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2022",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "School office assistant",
@@ -1095,8 +1073,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2023",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Lettings administrator",
@@ -1141,8 +1118,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2024",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Data entry clerk",
@@ -1187,8 +1163,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2025",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Senior administrator",
@@ -1233,8 +1208,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2026",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Workshop administrator",
@@ -1279,8 +1253,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2027",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Library administrator",
@@ -1325,8 +1298,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2028",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Medical secretary",
@@ -1371,8 +1343,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2029",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Contracts assistant",
@@ -1417,8 +1388,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2030",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Parish administrator",
@@ -1463,8 +1433,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2031",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Team administrator",
@@ -1509,8 +1478,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2032",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Customer service adviser",
@@ -1555,8 +1523,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2033",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Complaints officer",
@@ -1601,8 +1568,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2034",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Call centre agent",
@@ -1647,8 +1613,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2035",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Customer support assistant",
@@ -1693,8 +1658,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2036",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Service adviser",
@@ -1739,8 +1703,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2037",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Contact centre coach",
@@ -1785,8 +1748,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2038",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Customer service apprentice",
@@ -1832,8 +1794,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2039",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Returns adviser",
@@ -1878,8 +1839,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2040",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Live chat adviser",
@@ -1924,8 +1884,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2041",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Complaints administrator",
@@ -1970,8 +1929,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2042",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Member support adviser",
@@ -2016,8 +1974,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2043",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Retail assistant",
@@ -2062,8 +2019,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2044",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Sales adviser",
@@ -2108,8 +2064,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2045",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Stock assistant",
@@ -2154,8 +2109,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2046",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Retail supervisor",
@@ -2200,8 +2154,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2047",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Visual merchandiser",
@@ -2246,8 +2199,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2048",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Garden centre assistant",
@@ -2292,8 +2244,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2049",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Butcher's assistant",
@@ -2338,8 +2289,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2050",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Pharmacy counter assistant",
@@ -2384,8 +2334,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2051",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Department supervisor",
@@ -2430,8 +2379,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2052",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Market trader assistant",
@@ -2476,8 +2424,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2053",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Sales assistant",
@@ -2522,8 +2469,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2054",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Online order picker",
@@ -2568,8 +2514,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2055",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Warehouse team member",
@@ -2614,8 +2559,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2056",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Reach-truck operator",
@@ -2660,8 +2604,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2057",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Goods-in clerk",
@@ -2706,8 +2649,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2058",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Inventory assistant",
@@ -2752,8 +2694,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2059",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Despatch supervisor",
@@ -2798,8 +2739,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2060",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Returns processor",
@@ -2844,8 +2784,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2061",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Yard marshal",
@@ -2890,8 +2829,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2062",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Cold-store operative",
@@ -2936,8 +2874,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2063",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Warehouse apprentice",
@@ -2983,8 +2920,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2064",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Van driver",
@@ -3029,8 +2965,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2065",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Courier",
@@ -3075,8 +3010,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2066",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Passenger assistant",
@@ -3121,8 +3055,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2067",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "HGV class 2 driver",
@@ -3167,8 +3100,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2068",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Minibus driver",
@@ -3213,8 +3145,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2069",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Driver's mate",
@@ -3259,8 +3190,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2070",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Taxi office controller",
@@ -3305,8 +3235,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2071",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Transport administrator",
@@ -3351,8 +3280,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2072",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Motorcycle courier",
@@ -3397,8 +3325,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2073",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Workshop porter",
@@ -3443,8 +3370,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2074",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Hotel receptionist",
@@ -3489,8 +3415,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2075",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Breakfast assistant",
@@ -3535,8 +3460,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2076",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Barista",
@@ -3581,8 +3505,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2077",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Waiting staff",
@@ -3627,8 +3550,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2078",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Pub supervisor",
@@ -3673,8 +3595,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2079",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Catering assistant",
@@ -3719,8 +3640,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2080",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Housekeeping assistant",
@@ -3765,8 +3685,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2081",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Commis chef",
@@ -3811,8 +3730,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2082",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Hotel night porter",
@@ -3857,8 +3775,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2083",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Cafe assistant",
@@ -3903,8 +3820,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2084",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Domestic assistant",
@@ -3949,8 +3865,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2085",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Facilities operative",
@@ -3995,8 +3910,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2086",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "School cleaner",
@@ -4041,8 +3955,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2087",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Window cleaner",
@@ -4087,8 +4000,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2088",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Housekeeper",
@@ -4133,8 +4045,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2089",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Carpet technician",
@@ -4179,8 +4090,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2090",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Relief cleaner",
@@ -4225,8 +4135,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2091",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Support worker",
@@ -4271,8 +4180,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2092",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Senior care assistant",
@@ -4317,8 +4225,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2093",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Home care worker",
@@ -4363,8 +4270,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2094",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Activities coordinator",
@@ -4409,8 +4315,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2095",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Reablement assistant",
@@ -4455,8 +4360,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2096",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Nursing associate",
@@ -4502,8 +4406,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "available",
     "sponsorshipCondition": "A registered nursing associate qualification with the NMC",
     "id": "wfj-2097",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Care coordinator",
@@ -4548,8 +4451,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2098",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Support worker days",
@@ -4594,8 +4496,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2099",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Mental health support worker",
@@ -4640,8 +4541,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2100",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "IT support apprentice",
@@ -4687,8 +4587,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2101",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Junior IT technician",
@@ -4733,8 +4632,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2102",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Service desk analyst",
@@ -4779,8 +4677,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2103",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Cyber awareness trainer",
@@ -4825,8 +4722,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2104",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Desktop publisher",
@@ -4871,8 +4767,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2105",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Data analyst",
@@ -4917,8 +4812,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2106",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Web content assistant",
@@ -4963,8 +4857,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2107",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Field technician",
@@ -5009,8 +4902,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2108",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "QA tester",
@@ -5055,8 +4947,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2109",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Accounts payable clerk",
@@ -5101,8 +4992,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2110",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Payroll officer",
@@ -5147,8 +5037,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2111",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Finance apprentice",
@@ -5194,8 +5083,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2112",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Credit controller",
@@ -5240,8 +5128,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2113",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Management accountant",
@@ -5287,8 +5174,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "available",
     "sponsorshipCondition": "A part-qualified or qualified accountant, such as AAT Level 4, CIMA, ACCA or ACA",
     "id": "wfj-2114",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Purchase ledger assistant",
@@ -5333,8 +5219,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2115",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Cashier",
@@ -5379,8 +5264,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2116",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Billing clerk",
@@ -5425,8 +5309,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2117",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "HR adviser",
@@ -5471,8 +5354,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2118",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Recruitment coordinator",
@@ -5517,8 +5399,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2119",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Learning administrator",
@@ -5563,8 +5444,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2120",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "HR apprentice",
@@ -5610,8 +5490,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2121",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "People partner",
@@ -5656,8 +5535,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2122",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Reward assistant",
@@ -5702,8 +5580,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2123",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Staff engagement assistant",
@@ -5748,8 +5625,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2124",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Onboarding officer",
@@ -5794,8 +5670,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2125",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Marketing apprentice",
@@ -5841,8 +5716,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2126",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Communications officer",
@@ -5887,8 +5761,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2127",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Social media assistant",
@@ -5933,8 +5806,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2128",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Brand designer",
@@ -5979,8 +5851,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2129",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "PR assistant",
@@ -6025,8 +5896,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2130",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Events assistant",
@@ -6071,8 +5941,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2131",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Copywriter",
@@ -6117,8 +5986,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2132",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Internal communications assistant",
@@ -6163,8 +6031,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2133",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Door supervisor",
@@ -6209,8 +6076,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2134",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "CCTV operator",
@@ -6255,8 +6121,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2135",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Mobile patrol officer",
@@ -6301,8 +6166,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2136",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Reception security officer",
@@ -6347,8 +6211,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2137",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Lock-up officer",
@@ -6393,8 +6256,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2138",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Events steward",
@@ -6439,8 +6301,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2139",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Maintenance electrician",
@@ -6486,8 +6347,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "available",
     "sponsorshipCondition": "A City and Guilds 2391 or equivalent inspection qualification, and a completed apprenticeship or equivalent experience",
     "id": "wfj-2140",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Painter and decorator",
@@ -6532,8 +6392,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2141",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Carpenter",
@@ -6578,8 +6437,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2142",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Handy person",
@@ -6624,8 +6482,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2143",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Multi-skilled technician",
@@ -6670,8 +6527,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2144",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Groundskeeper",
@@ -6716,8 +6572,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2145",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Maintenance apprentice",
@@ -6763,8 +6618,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2146",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Facilities coordinator",
@@ -6809,8 +6663,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2147",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Bricklayer",
@@ -6855,8 +6708,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2148",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Site administrator",
@@ -6901,8 +6753,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2149",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Plant operator",
@@ -6947,8 +6798,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2150",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Construction apprentice",
@@ -6994,8 +6844,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "not-offered",
     "apprenticeship": true,
     "id": "wfj-2151",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Scaffolder",
@@ -7040,8 +6889,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2152",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "General labourer",
@@ -7086,8 +6934,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2153",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Forklift on site",
@@ -7132,8 +6979,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2154",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Civil engineer",
@@ -7179,8 +7025,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     "sponsorship": "available",
     "sponsorshipCondition": "A degree or HND in civil engineering, or a completed technician apprenticeship plus five years",
     "id": "wfj-2155",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Production team leader",
@@ -7225,8 +7070,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2156",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Sewing machinist",
@@ -7271,8 +7115,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2157",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Bakery production assistant",
@@ -7317,8 +7160,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2158",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Quality checker",
@@ -7363,8 +7205,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2159",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Print-finishing assistant",
@@ -7409,8 +7250,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2160",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Process operator",
@@ -7455,8 +7295,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2161",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Assembly technician",
@@ -7501,8 +7340,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2162",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "Food production operative",
@@ -7547,8 +7385,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2163",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Teaching assistant",
@@ -7593,8 +7430,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2164",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Cover supervisor",
@@ -7639,8 +7475,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2165",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   },
   {
     "title": "Nursery assistant",
@@ -7685,8 +7520,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2166",
-    "postedOn": "2026-09-29",
-    "closesOn": "2026-11-13"
+    "openDays": 45
   },
   {
     "title": "Learning mentor",
@@ -7731,8 +7565,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2167",
-    "postedOn": "2026-10-03",
-    "closesOn": "2026-11-20"
+    "openDays": 48
   },
   {
     "title": "Exam invigilator",
@@ -7777,8 +7610,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2168",
-    "postedOn": "2026-10-08",
-    "closesOn": "2026-11-27"
+    "openDays": 50
   },
   {
     "title": "College receptionist",
@@ -7823,8 +7655,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2169",
-    "postedOn": "2026-10-13",
-    "closesOn": "2026-12-04"
+    "openDays": 52
   },
   {
     "title": "Lab technician",
@@ -7869,8 +7700,7 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2170",
-    "postedOn": "2026-10-16",
-    "closesOn": "2026-12-11"
+    "openDays": 56
   },
   {
     "title": "Lunchtime supervisor",
@@ -7915,7 +7745,6 @@ export const VACANCY_EXPANSION: VacancyInput[] = [
     ],
     "sponsorship": "not-offered",
     "id": "wfj-2171",
-    "postedOn": "2026-09-22",
-    "closesOn": "2026-11-06"
+    "openDays": 45
   }
 ];

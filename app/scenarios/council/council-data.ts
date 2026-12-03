@@ -56,23 +56,3 @@ export function councilRequestStatus(status: string): string {
   if (status === "submitted") return "Submitted";
   return "Received";
 }
-
-export const COUNCIL_BILL = {
-  reference: "WK-74624591",
-  year: "2026/27",
-  dueOn: "2026-11-11",
-  amountPence: 186450,
-  outstandingPence: 186450,
-  instalments: 10,
-  paymentHistory: [
-    { label: "March 2026", amountPence: 18645 },
-    { label: "April 2026", amountPence: 18645 },
-    { label: "May 2026", amountPence: 18645 },
-  ],
-};
-
-export const BIN_COLLECTIONS = {
-  nextDate: "2026-10-15",
-  binType: "Blue recycling bin",
-  briefing: "Put out your blue recycling bin tonight. The collection team will check for cardboard, paper and plastic bottles.",
-};

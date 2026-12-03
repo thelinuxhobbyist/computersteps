@@ -17,6 +17,8 @@ import {
   refineJobQuery,
   searchJobs,
 } from "./shared/jobs";
+import { jobDates } from "./shared/jobs";
+import { daysBetween, ukToday } from "./shared/rolling-dates";
 import { JOB_EXERCISES } from "./shared/job-exercises";
 import { checkJobExercise, type ExerciseSnapshot } from "./job-exercise-checks";
 
@@ -247,13 +249,17 @@ test("every guided task can be checked, and a wrong answer explains where to loo
   assert.equal(right.correct, true);
   const salary = checkJobExercise("find-salary", "£12.21 an hour", [], null);
   assert.equal(salary.correct, true);
-  const date = checkJobExercise("closing-date", "06/11/2026", [], null);
-  assert.equal(date.correct, true);
+  const numeric = (id: string) => {
+    const [year, month, day] = jobDates(VACANCIES.find((job) => job.id === id)!, ukToday()).closesOn.split("-");
+    return `${day}/${month}/${year}`;
+  };
+  assert.equal(checkJobExercise("closing-date", numeric("wfj-1001"), [], null).correct, true);
+  assert.equal(checkJobExercise("closing-date", "06/11/2020", [], null).correct, false);
   assert.equal(checkJobExercise("office-ealing", "Larch Ledger", [], null).correct, true);
   assert.equal(checkJobExercise("read-sponsorship", "", ["deskworks"], null).correct, true);
   assert.equal(checkJobExercise("suitability-priya", "", ["larch"], null).correct, true);
   assert.equal(checkJobExercise("sponsorship-amira", "", ["both"], null).correct, false);
-  assert.equal(checkJobExercise("acton-closing", "18/11/2026", [], null).correct, true);
+  assert.equal(checkJobExercise("acton-closing", numeric("wfj-2004"), [], null).correct, true);
   const signs = checkJobExercise("spot-warning-signs", "", ["fee", "pay", "pressure"], null);
   assert.equal(signs.correct, true);
   const tooBroad = checkJobExercise("spot-warning-signs", "", ["fee", "pay", "pressure", "address"], null);
@@ -300,4 +306,18 @@ test("saved jobs and applications are checked against the signed-in learner only
   assert.equal(checkJobExercise("interview-invitation", "10:30", [], snapshot).correct, true);
   const other: ExerciseSnapshot = { savedJobIds: ["wfj-1001"], applications: [] };
   assert.equal(checkJobExercise("save-job", "", [], other).correct, false);
+});
+
+test("every advert was posted 5 to 10 days ago and closes in the future, whatever today is", () => {
+  const checkDays = ["2026-12-03", "2027-03-31", "2030-01-15", "2040-07-01"];
+  for (const today of checkDays) {
+    for (const job of VACANCIES) {
+      const { postedOn, closesOn } = jobDates(job, today);
+      const posted = daysBetween(postedOn, today);
+      if (job.suspicious) assert.ok(posted >= 0 && posted <= 1, `${job.id} posted ${posted} days ago`);
+      else assert.ok(posted >= 5 && posted <= 10, `${job.id} posted ${posted} days ago`);
+      assert.ok(closesOn > today, `${job.id} closes ${closesOn}, which is not after ${today}`);
+      assert.ok(closesOn > postedOn);
+    }
+  }
 });

@@ -1,6 +1,7 @@
 import { interviewDate, type ApplicationStatus } from "./shared/job-application";
-import { VACANCIES } from "./shared/job-catalogue";
-import { PAGE_SIZE, emptyJobQuery, formatUkDate, normText, searchJobs, type JobQuery } from "./shared/jobs";
+import { VACANCIES, findVacancy } from "./shared/job-catalogue";
+import { PAGE_SIZE, emptyJobQuery, formatUkDate, jobDates, normText, searchJobs, type JobQuery } from "./shared/jobs";
+import { addDays, formatLongDay, ukToday } from "./shared/rolling-dates";
 import { JOB_EXERCISES } from "./shared/job-exercises";
 
 export type ExerciseApplication = {
@@ -35,6 +36,25 @@ function sameDay(input: string, iso: string): boolean {
   const month = MONTHS.indexOf(long[2]);
   if (month < 0) return false;
   return `${long[3]}-${String(month + 1).padStart(2, "0")}-${long[1].padStart(2, "0")}` === iso;
+}
+
+/**
+ * Closing dates move with today's date, so the right answer is worked out when the answer is checked.
+ * Yesterday's and tomorrow's dates are accepted too, so a learner who starts just before midnight is not marked wrong.
+ */
+function closingDateCheck(answer: string, jobId: string, now: Date): { correct: boolean; closesOn: string } {
+  const job = findVacancy(jobId);
+  const today = ukToday(now);
+  if (!job) return { correct: false, closesOn: today };
+  const closesOn = jobDates(job, today).closesOn;
+  const accepted = [closesOn, jobDates(job, addDays(today, -1)).closesOn, jobDates(job, addDays(today, 1)).closesOn];
+  return { correct: accepted.some((day) => sameDay(answer, day)), closesOn };
+}
+
+/** "2026-12-02" becomes "02/12/2026". */
+function numericDay(day: string): string {
+  const [year, month, date] = day.split("-");
+  return `${date}/${month}/${year}`;
 }
 
 function looseMatch(answer: string, accepted: string[]): boolean {
@@ -94,7 +114,7 @@ function allMatches(query: JobQuery) {
   return jobs;
 }
 
-export function checkJobExercise(exerciseId: string, answer: string, answers: string[], snapshot: ExerciseSnapshot | null): ExerciseCheck {
+export function checkJobExercise(exerciseId: string, answer: string, answers: string[], snapshot: ExerciseSnapshot | null, now: Date = new Date()): ExerciseCheck {
   const exercise = JOB_EXERCISES.find((item) => item.id === exerciseId);
   if (!exercise) return { correct: false, feedback: "That practice task could not be found." };
   if (exercise.needsAccount && !snapshot) return signIn();
@@ -128,10 +148,12 @@ export function checkJobExercise(exerciseId: string, answer: string, answers: st
       return answers.includes("part-time") && answers.length === 1
         ? { correct: true, feedback: "Harrow Lane Stores is advertising 16 hours a week, so the job is part-time. The working-hours line tells you which shifts." }
         : { correct: false, feedback: "Open the Harrow Lane Stores retail assistant advert. The hours line says part-time and lists a small number of hours each week." };
-    case "closing-date":
-      return sameDay(answer, "2026-11-06")
-        ? { correct: true, feedback: `Applications close on ${formatUkDate("2026-11-06")}. On a real site you would need to apply before that date.` }
-        : { correct: false, feedback: "On the Northgate Storage advert, find Apply by. You can type the date as 6 November 2026 or 06/11/2026." };
+    case "closing-date": {
+      const check = closingDateCheck(answer, "wfj-1001", now);
+      return check.correct
+        ? { correct: true, feedback: `Applications close on ${formatUkDate(check.closesOn)}. On a real site you would need to apply before that date.` }
+        : { correct: false, feedback: `On the Northgate Storage advert, find the closing date. Write the day, the month and the year, such as ${formatLongDay(addDays(ukToday(now), -1))} or in numbers like ${numericDay(addDays(ukToday(now), -1))}.` };
+    }
     case "part-time-retail":
       return fullTitle(answer, ["Retail assistant"])
         ? { correct: true, feedback: "Kirkstall Market Hall is advertising a part-time retail assistant in Leeds. The filters kept the hours and the place together." }
@@ -258,10 +280,12 @@ export function checkJobExercise(exerciseId: string, answer: string, answers: st
       return answers.length === 1 && answers[0] === "neither"
         ? { correct: true, feedback: "Larch Ledger does not offer sponsorship. Marlow Figures may, but only for someone who already has AAT Level 2 or one year of paid accounts work. Amira's fictional profile does not meet that condition. This is practice wording, not immigration advice." }
         : { correct: false, feedback: "Read Right to work on both adverts. Larch Ledger says sponsorship is not offered. Marlow Figures names a qualification or a year of accounts work. Compare that condition with Amira's fictional profile." };
-    case "acton-closing":
-      return sameDay(answer, "2026-11-18")
-        ? { correct: true, feedback: `Applications for Acton Gate Rooms close on ${formatUkDate("2026-11-18")}. The closing date is separate from the date the job was posted.` }
-        : { correct: false, feedback: "Open the Receptionist advert at Acton Gate Rooms and read Closes near the top. You can type 18 November 2026 or 18/11/2026." };
+    case "acton-closing": {
+      const check = closingDateCheck(answer, "wfj-2004", now);
+      return check.correct
+        ? { correct: true, feedback: `Applications for Acton Gate Rooms close on ${formatUkDate(check.closesOn)}. The closing date is separate from the date the job was posted.` }
+        : { correct: false, feedback: `Open the Receptionist advert at Acton Gate Rooms and read Closes near the top. Write the day, the month and the year, such as ${formatLongDay(addDays(ukToday(now), -1))} or in numbers like ${numericDay(addDays(ukToday(now), -1))}.` };
+    }
     default:
       return { correct: false, feedback: "That practice task could not be checked." };
   }

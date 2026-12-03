@@ -9,7 +9,9 @@ import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import ShopBar from "../../components/shop/ShopBar";
 import StarRating from "../../components/shop/StarRating";
+import { useToday } from "../../lib/use-today";
 import { setQuantity, useBasket } from "../basket-store";
+import { reviewDate } from "../review-dates";
 import { MAX_QUANTITY_PER_ITEM, SHOP_NAME, categoryLabel, formatItemCount, formatPrice, getPhotoCredit, getProduct } from "../shop-data";
 import { getAverageRating, getProductDetails, type Nutrition } from "../product-details";
 
@@ -28,6 +30,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
   const product = getProduct(productId)!;
   const details = getProductDetails(productId)!;
   const credit = getPhotoCredit(productId);
+  const today = useToday();
   const { lines } = useBasket();
   const [quantity, setLocalQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState<number | null>(null);
@@ -244,7 +247,7 @@ export default function ProductDetail({ productId }: { productId: string }) {
                   <h3>{review.title}</h3>
                 </div>
                 <p className="review__meta">
-                  {review.author} · {review.date}
+                  {review.author} · {reviewDate(review.date, today)}
                 </p>
                 <p>{review.body}</p>
               </li>

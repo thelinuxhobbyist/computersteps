@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Vacancy } from "../../../workers/practice-bank/src/shared/jobs";
-import { CONTRACT_LABELS, HOURS_LABELS, WORKPLACE_LABELS, formatLocation, formatUkDate } from "../../../workers/practice-bank/src/shared/jobs";
+import { CONTRACT_LABELS, HOURS_LABELS, WORKPLACE_LABELS, formatLocation, formatUkDate, jobDates } from "../../../workers/practice-bank/src/shared/jobs";
+import { useToday } from "../../lib/use-today";
 
 export function JobCard({ job, actions, from }: { job: Vacancy; actions?: ReactNode; from?: string }) {
+  const today = useToday();
   const href = from ? `/scenarios/jobs/job/?id=${job.id}&from=${encodeURIComponent(from)}` : `/scenarios/jobs/job/?id=${job.id}`;
   return (
     <article className="wj-job">
@@ -34,7 +38,7 @@ export function JobCard({ job, actions, from }: { job: Vacancy; actions?: ReactN
       <p className="wj-job__summary">{job.summary}</p>
       <div className="wj-job__foot">
         <p>
-          Posted {formatUkDate(job.postedOn)} · Ref: {job.reference}
+          Posted {formatUkDate(jobDates(job, today).postedOn)} · Ref: {job.reference}
         </p>
         <div className="wj-job__actions">
           <Link className="wj-btn" href={href}>

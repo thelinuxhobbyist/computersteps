@@ -7,13 +7,6 @@ const WORKPLACES = new Set(["on-site", "hybrid", "remote"]);
 const EXPERIENCE = new Set(["entry", "some", "experienced"]);
 const PERIODS = new Set(["year", "hour", "day", "week", "task"]);
 
-function isoDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
-
 function filled(values: string[] | undefined): boolean {
   return Boolean(values?.length && values.every((item) => item.trim().length > 0));
 }
@@ -43,7 +36,8 @@ export function validateVacancyInput(input: VacancyInput, seen: Set<string>): st
   if (!filled(input.responsibilities) || !filled(input.essential) || !filled(input.desirable) || !filled(input.qualifications)) {
     errors.push("requirements are incomplete");
   }
-  if (!isoDate(input.postedOn) || !isoDate(input.closesOn) || input.closesOn < input.postedOn) errors.push("dates are missing or contradictory");
+  if (!Number.isInteger(input.openDays) || input.openDays < 1 || input.openDays > 90) errors.push("openDays must be a whole number from 1 to 90");
+  if (!input.suspicious && input.openDays < 21) errors.push("a normal advert must stay open for at least 21 days, so it never closes before today");
   const requirements = [...input.essential, ...input.qualifications].join(" ");
   if (input.experience === "entry" && /at least \d+ year|(\d+) years' experience/i.test(input.essential.join(" "))) {
     errors.push("entry-level essential list still demands years of experience");

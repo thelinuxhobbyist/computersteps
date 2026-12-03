@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 
 import type { ActivityEventRecord } from "../activity-events";
 import { PRODUCTS } from "../../../../app/shop/shop-data";
-import { PARCELS } from "../shared/deliveries";
+import { parcelsFor } from "../shared/deliveries";
+import { ukToday } from "../shared/rolling-dates";
 import { LEISURE_ACTIVITIES } from "../shared/leisure";
 import { DAILY_LIFE_CATEGORY_LABELS, type DailyLifeCategory } from "../shared/daily-life-types";
 import { pageIdFor } from "../shared/sites";
@@ -50,7 +51,7 @@ test("task bank covers all 9 areas of everyday life with rich variety and valid 
   const categories = new Set<DailyLifeCategory>();
   const productIds = new Set(PRODUCTS.map((p) => p.id));
   const leisureIds = new Set(LEISURE_ACTIVITIES.map((a) => a.id));
-  const parcelCodes = new Set(PARCELS.map((p) => p.code));
+  const parcelCodes = new Set(parcelsFor(ukToday()).map((p) => p.code));
 
   for (const task of DAILY_LIFE_TASKS) {
     assert.equal(ids.has(task.id), false, `Duplicate task id ${task.id}`);

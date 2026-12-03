@@ -3,6 +3,8 @@
 // so the one-year account cleanup cannot delete them. Saved jobs, applications and
 // exercise progress are stored per learner in D1 and removed with the account.
 
+import { addDays, stableDays, type Day } from "./rolling-dates";
+
 export const JOBS_SITE = {
   name: "Westford Jobs",
   email: "help@westfordjobs.practice",
@@ -138,8 +140,8 @@ export type VacancyInput = {
   essential: string[];
   desirable: string[];
   qualifications: string[];
-  postedOn: string;
-  closesOn: string;
+  /** How many days the advert stays open, counted from the day it was posted. */
+  openDays: number;
   featured?: boolean;
   /** The advert itself contains the warning. The listing is not stamped as a scam. */
   suspicious?: boolean;
@@ -156,6 +158,8 @@ export type VacancyInput = {
 };
 
 export type Vacancy = VacancyInput & {
+  /** How many days before today the advert was posted. Worked out from the job, so it never changes between visits. */
+  postedDaysAgo: number;
   reference: string;
   payLabel: string;
   payAnnualMin: number;
@@ -262,10 +266,25 @@ export function rightToWorkText(input: Pick<VacancyInput, "sponsorship" | "spons
   return "You must already have the right to work in the UK. This employer does not offer visa sponsorship. This is a fictional practice job and is not immigration advice.";
 }
 
+/**
+ * Adverts are always posted 5 to 10 days ago, and close well after today, so the site never shows an old date.
+ * Adverts with a warning sign in them are posted today or yesterday, with only a short time to apply.
+ */
+export function postedDaysAgoFor(input: Pick<VacancyInput, "id" | "suspicious">): number {
+  return input.suspicious ? stableDays(input.id, 0, 1) : stableDays(input.id, 5, 10);
+}
+
+/** The posted and closing dates for a job, counted from today. */
+export function jobDates(job: Pick<Vacancy, "postedDaysAgo" | "openDays">, today: Day): { postedOn: Day; closesOn: Day } {
+  const postedOn = addDays(today, -job.postedDaysAgo);
+  return { postedOn, closesOn: addDays(postedOn, job.openDays) };
+}
+
 export function toVacancy(input: VacancyInput): Vacancy {
   const sponsorship = input.sponsorship ?? "not-offered";
   return {
     ...input,
+    postedDaysAgo: postedDaysAgoFor(input),
     sponsorship,
     reference: input.id.replace(/^wfj-/i, "WFJ-").toUpperCase(),
     payLabel: buildPayLabel(input),
@@ -544,7 +563,7 @@ export function searchJobs(jobs: readonly Vacancy[], query: JobQuery): { total: 
   matched.sort((a, b) => {
     if (query.sort === "salary" && b.job.payAnnualMax !== a.job.payAnnualMax) return b.job.payAnnualMax - a.job.payAnnualMax;
     if (query.sort === "relevant" && tokens.length && b.score !== a.score) return b.score - a.score;
-    if (a.job.postedOn !== b.job.postedOn) return b.job.postedOn.localeCompare(a.job.postedOn);
+    if (a.job.postedDaysAgo !== b.job.postedDaysAgo) return a.job.postedDaysAgo - b.job.postedDaysAgo;
     return b.job.id.localeCompare(a.job.id);
   });
 

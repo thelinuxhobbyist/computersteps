@@ -12,7 +12,8 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import OpeningHoursTable from "./components/OpeningHoursTable";
 import UrgentHelp from "./components/UrgentHelp";
-import { GP_BASE, NEWS, SURGERY } from "./surgery-data";
+import { SurgeryNews, LatestNotice } from "./components/SurgeryNotices";
+import { GP_BASE, SURGERY } from "./surgery-data";
 
 const QUICK_LINKS = [
   { href: `${GP_BASE}/online-consultation/`, icon: faLaptopMedical, title: "Contact us online", body: "Ask for help." },
@@ -24,8 +25,6 @@ const QUICK_LINKS = [
 ];
 
 export default function GpHomePage() {
-  const latestNotice = NEWS[0];
-
   return (
     <>
       <section className="gp-hero">
@@ -48,12 +47,7 @@ export default function GpHomePage() {
       <div className="gp-wrap">
         <div className="gp-notice" role="note">
           <FontAwesomeIcon icon={faCircleInfo} aria-hidden="true" className="gp-notice__icon" />
-          <p>
-            <strong>
-              {latestNotice.title}: {latestNotice.date}.
-            </strong>{" "}
-            {latestNotice.body}
-          </p>
+          <LatestNotice />
         </div>
 
         <section className="gp-section" aria-labelledby="gp-how-heading">
@@ -111,15 +105,7 @@ export default function GpHomePage() {
           <h2 id="gp-news-heading" className="gp-section__title">
             Surgery news
           </h2>
-          <ul className="gp-news">
-            {NEWS.map((item) => (
-              <li key={item.title} className="gp-news__item">
-                <p className="gp-news__date">{item.date}</p>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          <SurgeryNews />
         </section>
       </div>
     </>

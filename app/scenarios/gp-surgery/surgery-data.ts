@@ -1,3 +1,4 @@
+import { addDays, formatWeekdayDay, monthNameOf, nextWeekday, previousMonthYearOf } from "../../../workers/practice-bank/src/shared/rolling-dates";
 export const GP_BASE = "/scenarios/gp-surgery";
 
 // Phone numbers use Ofcom's reserved drama ranges, so they can never reach a real person.
@@ -64,20 +65,23 @@ export const TEAM: { heading: string; members: TeamMember[] }[] = [
   },
 ];
 
-export const NEWS = [
-  {
-    date: "Wednesday 14 October",
-    title: "Closed in the afternoon",
-    body: "We close at 1:00pm for staff training. Need help? Call 111.",
-  },
-  {
-    date: "From 1 October",
-    title: "Flu jabs",
-    body: "Free flu jabs for people aged 65 and over, and some other people. Ask at reception.",
-  },
-  {
-    date: "September",
-    title: "Contact us online",
-    body: "You can now use our online form at any time of day.",
-  },
-];
+/** Surgery news. The dates are counted from today, so the notices never look out of date. */
+export function newsFor(today: string) {
+  return [
+    {
+      date: formatWeekdayDay(nextWeekday(today, 3, 2)),
+      title: "Closed in the afternoon",
+      body: "We close at 1:00pm for staff training. Need help? Call 111.",
+    },
+    {
+      date: `From 1 ${previousMonthYearOf(today).split(" ")[0]}`,
+      title: "Flu jabs",
+      body: "Free flu jabs for people aged 65 and over, and some other people. Ask at reception.",
+    },
+    {
+      date: monthNameOf(addDays(today, -60)),
+      title: "Contact us online",
+      body: "You can now use our online form at any time of day.",
+    },
+  ];
+}

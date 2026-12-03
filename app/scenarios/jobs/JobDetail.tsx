@@ -13,19 +13,18 @@ import {
   categoryLabel,
   formatLocation,
   formatUkDate,
+  jobDates,
   type Vacancy,
 } from "../../../workers/practice-bank/src/shared/jobs";
+import { daysBetween } from "../../../workers/practice-bank/src/shared/rolling-dates";
+import { useToday } from "../../lib/use-today";
 import { coursesForJob } from "./job-skills";
 import { CompareButton } from "./SearchResults";
 import { getJobsAccount, saveVacancy, unsaveVacancy } from "./jobs-api";
 import { safeJobsPath } from "./jobs-client";
 
-function daysAgo(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  const posted = Date.UTC(year, month - 1, day);
-  const now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.round((today - posted) / 86_400_000);
+function daysAgo(postedOn: string, today: string): string {
+  const days = daysBetween(postedOn, today);
   if (days <= 0) return "Posted today";
   if (days === 1) return "Posted yesterday";
   return `Posted ${days} days ago`;
@@ -41,6 +40,7 @@ function similarJobs(job: Vacancy): Vacancy[] {
 export function JobDetail() {
   const params = useSearchParams();
   const username = useLearner();
+  const today = useToday();
   const job = findVacancy(params.get("id") ?? "");
   const back = safeJobsPath(params.get("from")) ?? "/scenarios/jobs/search/";
   const [saved, setSaved] = useState(false);
@@ -70,8 +70,8 @@ export function JobDetail() {
     );
   }
 
-  const today = new Date().toISOString().slice(0, 10);
-  const closed = job.closesOn < today;
+  const { postedOn, closesOn } = jobDates(job, today);
+  const closed = closesOn < today;
   const signInHref = `/scenarios/jobs/account/?next=${encodeURIComponent(safeJobsPath(`/scenarios/jobs/job/?id=${job.id}`) ?? "/scenarios/jobs/find/")}`;
   const applyHref = `/scenarios/jobs/apply/?id=${job.id}`;
   const employerHref = `/scenarios/jobs/search/?q=${encodeURIComponent(job.employer)}`;
@@ -130,7 +130,7 @@ export function JobDetail() {
               {shift && shift.length <= 42 ? <li>{shift}</li> : null}
             </ul>
             <p className="wj-posted">
-              {daysAgo(job.postedOn)} · Closes {formatUkDate(job.closesOn)} · Ref: {job.reference}
+              {daysAgo(postedOn, today)} · Closes {formatUkDate(closesOn)} · Ref: {job.reference}
             </p>
           </section>
 
@@ -240,9 +240,9 @@ export function JobDetail() {
               <dt>Category</dt>
               <dd>{categoryLabel(job.category)}</dd>
               <dt>Posted</dt>
-              <dd>{formatUkDate(job.postedOn)}</dd>
+              <dd>{formatUkDate(postedOn)}</dd>
               <dt>Closes</dt>
-              <dd>{formatUkDate(job.closesOn)}</dd>
+              <dd>{formatUkDate(closesOn)}</dd>
               <dt>Reference</dt>
               <dd>{job.reference}</dd>
             </dl>

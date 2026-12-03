@@ -9,37 +9,11 @@ import {
   type ContactTopic,
   type EnergyPaymentMethod,
 } from "./shared/westford";
+import { addDays, daysInMonth, makeDay, splitDay, ukToday, type Day } from "./shared/rolling-dates";
 
-/** A calendar day, "YYYY-MM-DD". */
-export type Day = string;
+export { addDays, daysInMonth, makeDay, splitDay, ukToday, type Day };
 
 const pad = (value: number) => String(value).padStart(2, "0");
-
-/** Months count from 1 and may overflow: month 0 is December of the year before. */
-export function makeDay(year: number, month: number, day: number): Day {
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
-}
-
-export function splitDay(day: Day): { year: number; month: number; day: number } {
-  const [year, month, date] = day.split("-").map(Number);
-  return { year, month, day: date };
-}
-
-export function addDays(day: Day, count: number): Day {
-  const { year, month, day: date } = splitDay(day);
-  return makeDay(year, month, date + count);
-}
-
-export function daysInMonth(year: number, month: number): number {
-  return new Date(Date.UTC(year, month, 0)).getUTCDate();
-}
-
-export function ukToday(now: Date): Day {
-  const parts = new Intl.DateTimeFormat("en-GB", { year: "numeric", month: "numeric", day: "numeric", timeZone: "Europe/London" }).formatToParts(now);
-  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value);
-  return makeDay(get("year"), get("month"), get("day"));
-}
 
 export type NewBill = {
   reference: string;

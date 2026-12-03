@@ -2,6 +2,7 @@ import { usernameKey, validateUsername } from "./bank";
 import { findAccountRow, identityOf, loadAccount } from "./accounts";
 import { recordActivityEvent } from "./activity-events";
 import { addDays, ukToday } from "./energy";
+import { formatLongDay, nextWeekday, rollForward, rollOffsetDays, splitDay, type Day } from "./shared/rolling-dates";
 import { json, readJson, secureRandom } from "./http";
 import { makeEnquiryReference, simulatedReply } from "./messaging";
 import { debitSharedBalance, readIdempotencyKey } from "./payments";
@@ -53,19 +54,33 @@ function digits(count: number): string {
   return Array.from({ length: count }, () => Math.floor(secureRandom() * 10)).join("");
 }
 
-const BINS = {
-  nextDate: "2026-10-21",
-  binType: "Blue recycling bin",
-  briefing: "Put the blue recycling bin out by 7am. The crew collects cardboard, paper, tins and plastic bottles.",
-};
+/** The blue bin is collected on Wednesdays, so the next collection is always a few days away. */
+function binsFor(today: Day) {
+  return {
+    nextDate: nextWeekday(today, 3, 2),
+    binType: "Blue recycling bin",
+    briefing: "Put the blue recycling bin out by 7am. The crew collects cardboard, paper, tins and plastic bottles.",
+  };
+}
+
+/** The council tax year starts in April, so January to March still belongs to the year before. */
+function taxYearStart(today: Day): number {
+  const { year, month } = splitDay(today);
+  return month >= 4 ? year : year - 1;
+}
+
+function taxYearLabel(today: Day): string {
+  const start = taxYearStart(today);
+  return `${start}/${String(start + 1).slice(2)}`;
+}
 
 async function createCouncilAccount(db: D1Database, usernameKeyValue: string): Promise<void> {
   const now = new Date();
   const today = ukToday(now);
   const issuedOn = today;
   const dueOn = addDays(today, 14);
-  const year = Number(today.slice(0, 4));
-  const yearLabel = `${year}/${String(year + 1).slice(2)}`;
+  const year = taxYearStart(today);
+  const yearLabel = taxYearLabel(today);
 
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const residentNumber = `RC-${digits(5)}`;
@@ -120,18 +135,20 @@ async function ensureParkingPermit(db: D1Database, key: string): Promise<Council
   const existing = await db.prepare("SELECT * FROM council_parking_permits WHERE username_key = ?").bind(key).first<ParkingRow>();
   if (existing) {
     const status = existing.status === "active" ? "active" : "renewal_due";
+    // A permit waiting to be renewed is always due soon, however long ago the account was opened.
+    const expiresOn = status === "renewal_due" ? rollForward(existing.expires_on, ukToday(new Date())) : existing.expires_on;
     return {
       permitNumber: existing.permit_number,
       zone: existing.zone,
       status,
-      expiresOn: existing.expires_on,
+      expiresOn,
       renewalFeePence: existing.renewal_fee_pence,
       visitorVouchers: existing.visitor_vouchers,
       lastRenewedAt: existing.last_renewed_at,
       reminderMessage:
         status === "renewal_due"
-          ? `Reminder: your Zone B resident parking permit (${existing.permit_number}) is due for renewal on ${existing.expires_on}. Renew online or query this notice if you no longer need a permit.`
-          : `Your Zone B resident parking permit (${existing.permit_number}) is active until ${existing.expires_on}.`,
+          ? `Reminder: your Zone B resident parking permit (${existing.permit_number}) is due for renewal on ${formatLongDay(expiresOn)}. Renew online or query this notice if you no longer need a permit.`
+          : `Your Zone B resident parking permit (${existing.permit_number}) is active until ${formatLongDay(expiresOn)}.`,
     };
   }
   const now = new Date();
@@ -154,7 +171,7 @@ async function ensureParkingPermit(db: D1Database, key: string): Promise<Council
         renewalFeePence: PARKING_RENEWAL_PENCE,
         visitorVouchers: 4,
         lastRenewedAt: null,
-        reminderMessage: `Reminder: your Zone B resident parking permit (${permitNumber}) is due for renewal on ${expiresOn}. Renew online or query this notice if you no longer need a permit.`,
+        reminderMessage: `Reminder: your Zone B resident parking permit (${permitNumber}) is due for renewal on ${formatLongDay(expiresOn)}. Renew online or query this notice if you no longer need a permit.`,
       };
     } catch (error) {
       const message = String(error);
@@ -194,19 +211,24 @@ export async function loadCouncil(db: D1Database, key: string): Promise<CouncilA
     method: row.method,
     reference: row.reference,
   }));
+  // Bills opened weeks ago still show a due date that is coming up, never one that has passed.
+  const today = ukToday(new Date());
   const billList = withPaymentStatus(
-    (bills.results as BillRow[]).map((row) => ({
-      id: row.id,
-      reference: row.reference,
-      yearLabel: row.year_label,
-      issuedOn: row.issued_on,
-      periodStart: row.period_start,
-      dueOn: row.due_on,
-      instalmentNumber: row.instalment_number,
-      instalmentsTotal: row.instalments_total,
-      amountPence: row.amount_pence,
-      status: "unpaid" as const,
-    })),
+    (bills.results as BillRow[]).map((row) => {
+      const shift = rollOffsetDays(row.due_on, today);
+      return {
+        id: row.id,
+        reference: row.reference,
+        yearLabel: taxYearLabel(today),
+        issuedOn: addDays(row.issued_on, shift),
+        periodStart: row.period_start,
+        dueOn: addDays(row.due_on, shift),
+        instalmentNumber: row.instalment_number,
+        instalmentsTotal: row.instalments_total,
+        amountPence: row.amount_pence,
+        status: "unpaid" as const,
+      };
+    }),
     paymentList,
   );
   const billed = billList.reduce((sum, bill) => sum + bill.amountPence, 0);
@@ -237,7 +259,7 @@ export async function loadCouncil(db: D1Database, key: string): Promise<CouncilA
         replyBody: row.reply_body,
       }),
     ),
-    bins: BINS,
+    bins: binsFor(today),
     parkingPermit,
   };
 }

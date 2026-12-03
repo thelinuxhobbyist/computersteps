@@ -6,7 +6,8 @@ import { makeEnquiryReference, simulatedReply } from "./messaging";
 import { debitSharedBalance, readIdempotencyKey } from "./payments";
 import { sendScenarioMail } from "./mail-store";
 import { movementMail, pounds, serviceMail } from "./shared/mail";
-import { CURRENT_BILL_PENCE, MOBILE, MOBILE_TOPICS, PREVIOUS_BILL_PENCE, planById, usageFor, type MobilePlanId } from "./shared/mobile";
+import { CURRENT_BILL_PENCE, MOBILE, MOBILE_TOPICS, PREVIOUS_BILL_PENCE, planById, seededBillDates, seededPaymentAt, usageFor, type MobilePlanId } from "./shared/mobile";
+import { ukToday } from "./shared/rolling-dates";
 import type { MobileAccount, MobileBill, MobileMessage, MobilePayment } from "./shared/mobile-types";
 
 function readUsername(raw: string): string | null {
@@ -20,6 +21,9 @@ function digits(count: number): string {
 
 async function createMobileAccount(db: D1Database, key: string): Promise<void> {
   const now = new Date().toISOString();
+  const today = ukToday();
+  const older = seededBillDates(0, 2, today);
+  const newest = seededBillDates(1, 2, today);
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const customerNumber = `WM${digits(8)}`;
     const mobileNumber = `07700 9${digits(5)}`;
@@ -29,14 +33,14 @@ async function createMobileAccount(db: D1Database, key: string): Promise<void> {
           .prepare("INSERT INTO mobile_accounts (username_key, customer_number, mobile_number, plan_id, created_at) VALUES (?, ?, ?, 'everyday', ?)")
           .bind(key, customerNumber, mobileNumber, now),
         db
-          .prepare("INSERT INTO mobile_bills (username_key, reference, period_label, issued_on, due_on, amount_pence) VALUES (?, ?, 'August 2026', '2026-09-01', '2026-09-14', ?)")
-          .bind(key, `MB${digits(7)}`, PREVIOUS_BILL_PENCE),
+          .prepare("INSERT INTO mobile_bills (username_key, reference, period_label, issued_on, due_on, amount_pence) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(key, `MB${digits(7)}`, older.periodLabel, older.issuedOn, older.dueOn, PREVIOUS_BILL_PENCE),
         db
-          .prepare("INSERT INTO mobile_bills (username_key, reference, period_label, issued_on, due_on, amount_pence) VALUES (?, ?, 'September 2026', '2026-10-01', '2026-10-28', ?)")
-          .bind(key, `MB${digits(7)}`, CURRENT_BILL_PENCE),
+          .prepare("INSERT INTO mobile_bills (username_key, reference, period_label, issued_on, due_on, amount_pence) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(key, `MB${digits(7)}`, newest.periodLabel, newest.issuedOn, newest.dueOn, CURRENT_BILL_PENCE),
         db
-          .prepare("INSERT INTO mobile_payments (username_key, paid_at, amount_pence, reference) VALUES (?, '2026-09-10T09:00:00.000Z', ?, ?)")
-          .bind(key, PREVIOUS_BILL_PENCE, `MP${digits(7)}`),
+          .prepare("INSERT INTO mobile_payments (username_key, paid_at, amount_pence, reference) VALUES (?, ?, ?, ?)")
+          .bind(key, seededPaymentAt(2, today), PREVIOUS_BILL_PENCE, `MP${digits(7)}`),
       ]);
       return;
     } catch (error) {
@@ -52,15 +56,15 @@ export async function loadMobile(db: D1Database, key: string): Promise<MobileAcc
   const account = await findAccountRow(db, key);
   if (!account) return null;
   let mobile = await db
-    .prepare("SELECT customer_number, mobile_number, plan_id FROM mobile_accounts WHERE username_key = ?")
+    .prepare("SELECT customer_number, mobile_number, plan_id, created_at FROM mobile_accounts WHERE username_key = ?")
     .bind(key)
-    .first<{ customer_number: string; mobile_number: string; plan_id: string }>();
+    .first<{ customer_number: string; mobile_number: string; plan_id: string; created_at: string }>();
   if (!mobile) {
     await createMobileAccount(db, key);
     mobile = await db
-      .prepare("SELECT customer_number, mobile_number, plan_id FROM mobile_accounts WHERE username_key = ?")
+      .prepare("SELECT customer_number, mobile_number, plan_id, created_at FROM mobile_accounts WHERE username_key = ?")
       .bind(key)
-      .first<{ customer_number: string; mobile_number: string; plan_id: string }>();
+      .first<{ customer_number: string; mobile_number: string; plan_id: string; created_at: string }>();
     if (!mobile) throw new Error("Mobile account was not created.");
   }
 
@@ -73,22 +77,26 @@ export async function loadMobile(db: D1Database, key: string): Promise<MobileAcc
     db.prepare("UPDATE accounts SET last_used_at = ? WHERE username_key = ?").bind(new Date().toISOString(), key),
   ]);
 
+  // Bill dates and the starter payment are counted from today, so an older account never shows dates that have passed.
+  const today = ukToday();
+  const billRows = bills.results as { id: number; reference: string; period_label: string; issued_on: string; due_on: string; amount_pence: number }[];
   const paymentList: MobilePayment[] = (payments.results as { id: number; paid_at: string; amount_pence: number; reference: string }[]).map((row) => ({
     id: row.id,
-    paidAt: row.paid_at,
+    paidAt: row.paid_at < mobile.created_at ? seededPaymentAt(billRows.length, today) : row.paid_at,
     amountPence: row.amount_pence,
     reference: row.reference,
   }));
   let remaining = paymentList.reduce((sum, payment) => sum + payment.amountPence, 0);
-  const billList: MobileBill[] = (bills.results as { id: number; reference: string; period_label: string; issued_on: string; due_on: string; amount_pence: number }[]).map((row) => {
+  const billList: MobileBill[] = billRows.map((row, index) => {
     const paid = Math.min(row.amount_pence, remaining);
     remaining -= paid;
+    const dates = seededBillDates(index, billRows.length, today);
     return {
       id: row.id,
       reference: row.reference,
-      periodLabel: row.period_label,
-      issuedOn: row.issued_on,
-      dueOn: row.due_on,
+      periodLabel: dates.periodLabel,
+      issuedOn: dates.issuedOn,
+      dueOn: dates.dueOn,
       amountPence: row.amount_pence,
       status: paid >= row.amount_pence ? "paid" : "unpaid",
     };
@@ -106,7 +114,7 @@ export async function loadMobile(db: D1Database, key: string): Promise<MobileAcc
     planName: plan.name,
     monthlyPence: plan.monthlyPence,
     balancePence: Math.max(0, billed - paid),
-    usage: usageFor(plan.id),
+    usage: usageFor(plan.id, today),
     bills: [...billList].reverse(),
     payments: [...paymentList].reverse(),
     messages: (messages.results as { id: number; sent_at: string; topic: string; message: string; reference: string; status: string; reply_body: string | null }[]).map(

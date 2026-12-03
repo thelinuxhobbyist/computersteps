@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the fictional Westford Jobs seed. Employers, wages and dates are invented."""
+"""Build the fictional Westford Jobs seed. Employers and wages are invented. Dates are worked out from today by the site."""
 
 import json
 from pathlib import Path
@@ -596,8 +596,7 @@ def main():
             "essential": essential,
             "desirable": desirable,
             "qualifications": [qualification],
-            "postedOn": "2026-10-06",
-            "closesOn": "2026-11-20" if index != 2004 else "2026-11-18",
+            "openDays": 45 if index != 2004 else 43,
             "sponsorship": sponsorship,
             "benefits": benefits,
             "howToApply": how,
@@ -608,12 +607,11 @@ def main():
         if apprenticeship:
             job["apprenticeship"] = True
         jobs.append(job)
-    posted = ["2026-09-22", "2026-09-29", "2026-10-03", "2026-10-08", "2026-10-13", "2026-10-16"]
-    closes = ["2026-11-06", "2026-11-13", "2026-11-20", "2026-11-27", "2026-12-04", "2026-12-11"]
+    # Dates are never fixed. The site works out the posted date from today, and the advert stays open this many days.
+    open_days = [45, 45, 48, 50, 52, 56]
     for offset, job in enumerate(bulk()):
         job["id"] = f"wfj-{2001 + len(jobs)}"
-        job["postedOn"] = posted[offset % len(posted)]
-        job["closesOn"] = closes[offset % len(closes)]
+        job["openDays"] = open_days[offset % len(open_days)]
         jobs.append(job)
     path = Path(__file__).resolve().parents[1] / "seeds" / "vacancy-expansion.json"
     path.parent.mkdir(parents=True, exist_ok=True)

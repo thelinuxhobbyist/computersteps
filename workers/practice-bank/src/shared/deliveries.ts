@@ -1,3 +1,5 @@
+import { addDays, formatLongDay, ukToday, type Day } from "./rolling-dates";
+
 export const DELIVERIES = {
   name: "Westford Deliveries",
   phone: "0306 999 0610",
@@ -27,87 +29,93 @@ export type ParcelRecord = {
   actions: DeliveryAction[];
 };
 
-const HISTORY = {
-  created: { at: "2026-10-10", label: "Label created" },
-  received: { at: "2026-10-11", label: "Parcel received at the Westford depot" },
-  transit: { at: "2026-10-13", label: "In transit to the local depot" },
-  out: { at: "2026-10-14", label: "Out for delivery" },
-  attempted: { at: "2026-10-13", label: "Delivery attempted. Nobody was in, and no safe place was nominated." },
-  delivered: { at: "2026-10-10", label: "Delivered" },
-};
+/**
+ * The practice parcels. Every date is counted from today, so a parcel that is "out for delivery"
+ * is always out for delivery today, and one that was "delivered" was delivered a few days ago.
+ */
+export function parcelsFor(today: Day): ParcelRecord[] {
+  const day = (offset: number): Day => addDays(today, offset);
+  const created = (offset: number) => ({ at: day(offset), label: "Label created" });
+  const received = (offset: number) => ({ at: day(offset), label: "Parcel received at the Westford depot" });
+  const transit = (offset: number) => ({ at: day(offset), label: "In transit to the local depot" });
+  const out = (offset: number) => ({ at: day(offset), label: "Out for delivery" });
+  const attempted = (offset: number) => ({ at: day(offset), label: "Delivery attempted. Nobody was in, and no safe place was nominated." });
+  const delivered = (offset: number) => ({ at: day(offset), label: "Delivered" });
 
-export const PARCELS: ParcelRecord[] = [
-  {
-    code: "WF48271936",
-    status: "in_transit",
-    statusLabel: "In transit",
-    estimatedDelivery: "2026-10-16",
-    note: "The parcel is on its way to the local depot.",
-    history: [HISTORY.created, HISTORY.received, HISTORY.transit],
-    dateFrom: "2026-10-17",
-    dateTo: "2026-11-16",
-    actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions", "correct_address"],
-  },
-  {
-    code: "WF19384720",
-    status: "out_for_delivery",
-    statusLabel: "Out for delivery",
-    estimatedDelivery: "2026-10-14",
-    note: "A driver has this parcel and expects to deliver it today.",
-    history: [HISTORY.created, HISTORY.received, HISTORY.transit, HISTORY.out],
-    dateFrom: "",
-    dateTo: "",
-    actions: ["safe_place", "neighbour", "instructions"],
-  },
-  {
-    code: "WF55019283",
-    status: "attempted",
-    statusLabel: "Delivery attempted",
-    estimatedDelivery: "2026-10-15",
-    note: "We tried to deliver this parcel on 13 October 2026. Nobody was in, and no safe place was nominated.",
-    history: [HISTORY.created, HISTORY.received, HISTORY.transit, HISTORY.attempted],
-    dateFrom: "2026-10-16",
-    dateTo: "2026-11-15",
-    actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions"],
-  },
-  {
-    code: "WF22018475",
-    status: "delivered",
-    statusLabel: "Delivered",
-    estimatedDelivery: null,
-    note: "This parcel was delivered on 10 October 2026.",
-    history: [HISTORY.created, HISTORY.delivered],
-    dateFrom: "",
-    dateTo: "",
-    actions: [],
-  },
-  {
-    code: "WF77190334",
-    status: "label_created",
-    statusLabel: "Label created",
-    estimatedDelivery: "2026-10-18",
-    note: "The sender has created a label. We have not received the parcel yet.",
-    history: [HISTORY.created],
-    dateFrom: "2026-10-19",
-    dateTo: "2026-11-18",
-    actions: ["change_date", "safe_place", "instructions", "correct_address"],
-  },
-  {
-    code: "WF33018462",
-    status: "received",
-    statusLabel: "Parcel received",
-    estimatedDelivery: "2026-10-17",
-    note: "The parcel is at the Westford depot and has not left for delivery yet.",
-    history: [HISTORY.created, HISTORY.received],
-    dateFrom: "2026-10-18",
-    dateTo: "2026-11-17",
-    actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions", "correct_address"],
-  },
-];
+  return [
+    {
+      code: "WF48271936",
+      status: "in_transit",
+      statusLabel: "In transit",
+      estimatedDelivery: day(2),
+      note: "The parcel is on its way to the local depot.",
+      history: [created(-4), received(-3), transit(-1)],
+      dateFrom: day(3),
+      dateTo: day(33),
+      actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions", "correct_address"],
+    },
+    {
+      code: "WF19384720",
+      status: "out_for_delivery",
+      statusLabel: "Out for delivery",
+      estimatedDelivery: day(0),
+      note: "A driver has this parcel and expects to deliver it today.",
+      history: [created(-4), received(-3), transit(-1), out(0)],
+      dateFrom: "",
+      dateTo: "",
+      actions: ["safe_place", "neighbour", "instructions"],
+    },
+    {
+      code: "WF55019283",
+      status: "attempted",
+      statusLabel: "Delivery attempted",
+      estimatedDelivery: day(1),
+      note: `We tried to deliver this parcel on ${formatLongDay(day(-1))}. Nobody was in, and no safe place was nominated.`,
+      history: [created(-4), received(-3), transit(-2), attempted(-1)],
+      dateFrom: day(2),
+      dateTo: day(32),
+      actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions"],
+    },
+    {
+      code: "WF22018475",
+      status: "delivered",
+      statusLabel: "Delivered",
+      estimatedDelivery: null,
+      note: `This parcel was delivered on ${formatLongDay(day(-2))}.`,
+      history: [created(-5), delivered(-2)],
+      dateFrom: "",
+      dateTo: "",
+      actions: [],
+    },
+    {
+      code: "WF77190334",
+      status: "label_created",
+      statusLabel: "Label created",
+      estimatedDelivery: day(4),
+      note: "The sender has created a label. We have not received the parcel yet.",
+      history: [created(-1)],
+      dateFrom: day(5),
+      dateTo: day(35),
+      actions: ["change_date", "safe_place", "instructions", "correct_address"],
+    },
+    {
+      code: "WF33018462",
+      status: "received",
+      statusLabel: "Parcel received",
+      estimatedDelivery: day(3),
+      note: "The parcel is at the Westford depot and has not left for delivery yet.",
+      history: [created(-2), received(-1)],
+      dateFrom: day(4),
+      dateTo: day(34),
+      actions: ["change_date", "safe_place", "neighbour", "collection_point", "instructions", "correct_address"],
+    },
+  ];
+}
 
-export function findParcel(code: string): ParcelRecord | undefined {
+/** Looks a parcel up by tracking code. Dates are counted from `today`, which is the UK date now unless a test says otherwise. */
+export function findParcel(code: string, today: Day = ukToday()): ParcelRecord | undefined {
   const cleaned = code.replace(/\s/g, "").toUpperCase();
-  return PARCELS.find((parcel) => parcel.code === cleaned);
+  return parcelsFor(today).find((parcel) => parcel.code === cleaned);
 }
 
 export const ACTION_LABELS: Record<DeliveryAction, string> = {

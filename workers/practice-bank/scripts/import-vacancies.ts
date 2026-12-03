@@ -1,6 +1,7 @@
 // Validates a JSON seed of fictional vacancies and writes the TypeScript module the site imports.
-// Usage, from the repository root:
-//   node --experimental-strip-types workers/practice-bank/scripts/import-vacancies.ts workers/practice-bank/seeds/vacancy-expansion.json
+// Usage, from the repository root (esbuild bundles the shared code, which uses extensionless imports):
+//   npx esbuild workers/practice-bank/scripts/import-vacancies.ts --bundle --platform=node --format=esm --outfile=/tmp/import-vacancies.mjs
+//   node /tmp/import-vacancies.mjs workers/practice-bank/seeds/vacancy-expansion.json
 import { readFileSync, writeFileSync } from "node:fs";
 import { validateVacancyList } from "../src/shared/validate-vacancies.ts";
 import type { VacancyInput } from "../src/shared/jobs.ts";

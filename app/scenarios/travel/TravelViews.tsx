@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useLearner } from "../../lib/learner-session";
+import { useToday } from "../../lib/use-today";
 import { formatDay } from "../energy/energy-data";
 import { BANK_BASE, formatMoney } from "../practice-bank/bank-data";
 import { formatCardNumberInput, formatCvvInput, formatExpiryInput } from "../../shop/shop-data";
@@ -21,6 +22,7 @@ import {
   type Stay,
   type TravelQuote,
 } from "../../../workers/practice-bank/src/shared/travel";
+import { addDays } from "../../../workers/practice-bank/src/shared/rolling-dates";
 import { StayScene, WestfordAirLogo } from "./TravelArt";
 import { bookTrip, cancelTrip, getTravel, type TravelBooking } from "./travel-api";
 
@@ -62,11 +64,19 @@ function cheapestFare(from: string, to: string) {
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
-const ROUTES: { from: string; to: string; depart: string; return?: string; travellers: string; trip: Journey }[] = [
-  { from: "London", to: "Edinburgh", depart: "2026-11-02", return: "2026-11-04", travellers: "1", trip: "return" },
-  { from: "London", to: "Manchester", depart: "2026-11-12", return: "2026-11-14", travellers: "1", trip: "return" },
-  { from: "Edinburgh", to: "London", depart: "2026-11-18", travellers: "1", trip: "oneway" },
-];
+/** The search form starts three weeks ahead with a two-night trip, so the dates are always in the future. */
+function defaultDates(today: string) {
+  const depart = addDays(today, 21);
+  return { depart, ret: addDays(depart, 2) };
+}
+
+function routesFor(today: string): { from: string; to: string; depart: string; return?: string; travellers: string; trip: Journey }[] {
+  return [
+    { from: "London", to: "Edinburgh", depart: addDays(today, 21), return: addDays(today, 23), travellers: "1", trip: "return" },
+    { from: "London", to: "Manchester", depart: addDays(today, 31), return: addDays(today, 33), travellers: "1", trip: "return" },
+    { from: "Edinburgh", to: "London", depart: addDays(today, 37), travellers: "1", trip: "oneway" },
+  ];
+}
 
 function flightSearchQuery(input: { from: string; to: string; depart: string; ret?: string; travellers: string; trip: Journey }) {
   const params: Record<string, string> = {
@@ -81,6 +91,7 @@ function flightSearchQuery(input: { from: string; to: string; depart: string; re
 }
 
 export function TravelSearch() {
+  const routes = routesFor(useToday());
   return (
     <>
       <section className="wt-hero">
@@ -95,7 +106,7 @@ export function TravelSearch() {
       <div className="ps-wrap wt-page">
         <h2>Routes to try</h2>
         <div className="wt-results">
-          {ROUTES.map((route) => {
+          {routes.map((route) => {
             const fare = cheapestFare(route.from, route.to);
             const href = `/scenarios/travel/flights/?${flightSearchQuery({
               from: route.from,
@@ -130,6 +141,7 @@ export function TravelSearch() {
 }
 
 function SearchCard() {
+  const defaults = defaultDates(useToday());
   const router = useRouter();
   const params = useSearchParams();
   const tabParam = params.get("tab");
@@ -137,8 +149,8 @@ function SearchCard() {
   const [trip, setTrip] = useState<Journey>(params.get("trip") === "oneway" ? "oneway" : "return");
   const [from, setFrom] = useState(params.get("from") ?? "London");
   const [to, setTo] = useState(params.get("to") ?? "Edinburgh");
-  const [depart, setDepart] = useState(params.get("depart") ?? params.get("checkIn") ?? "2026-11-02");
-  const [ret, setRet] = useState(params.get("return") ?? params.get("checkOut") ?? "2026-11-04");
+  const [depart, setDepart] = useState(params.get("depart") ?? params.get("checkIn") ?? defaults.depart);
+  const [ret, setRet] = useState(params.get("return") ?? params.get("checkOut") ?? defaults.ret);
   const [travellers, setTravellers] = useState(validPeople(params.get("travellers"), "1"));
   const [city, setCity] = useState(params.get("city") ?? params.get("to") ?? "Edinburgh");
   const [guests, setGuests] = useState(validPeople(params.get("guests"), "2"));
@@ -262,6 +274,7 @@ export function FlightResults() {
 }
 
 function FlightList() {
+  const defaults = defaultDates(useToday());
   const params = useSearchParams();
   const hasSearch = params.has("from") || params.has("depart") || params.has("trip") || params.has("return");
   const requested = params.get("trip");
@@ -269,8 +282,8 @@ function FlightList() {
     requested === "oneway" ? "oneway" : requested === "return" || params.has("return") || !hasSearch ? "return" : "oneway";
   const from = params.get("from") ?? "London";
   const to = params.get("to") ?? "Edinburgh";
-  const depart = params.get("depart") ?? "2026-11-02";
-  const ret = trip === "return" ? params.get("return") ?? (hasSearch ? "" : "2026-11-04") : "";
+  const depart = params.get("depart") ?? defaults.depart;
+  const ret = trip === "return" ? params.get("return") ?? (hasSearch ? "" : defaults.ret) : "";
   const travellers = validPeople(params.get("travellers"), "1");
   const outbound = FLIGHTS.filter((flight) => flight.from === from && flight.to === to).sort((a, b) => a.depart.localeCompare(b.depart));
   const returns = FLIGHTS.filter((flight) => flight.from === to && flight.to === from);
@@ -373,10 +386,11 @@ export function StayResults({ kind }: { kind: "hotel" | "rental" }) {
 }
 
 function StayList({ kind }: { kind: "hotel" | "rental" }) {
+  const defaults = defaultDates(useToday());
   const params = useSearchParams();
   const city = params.get("city") ?? "Edinburgh";
-  const checkIn = params.get("checkIn") ?? "2026-11-02";
-  const checkOut = params.get("checkOut") ?? "2026-11-04";
+  const checkIn = params.get("checkIn") ?? defaults.depart;
+  const checkOut = params.get("checkOut") ?? defaults.ret;
   const guestsRaw = Number(params.get("guests") ?? "2");
   const guestsOk = Number.isInteger(guestsRaw) && guestsRaw >= 1 && guestsRaw <= 6;
   const guests = guestsOk ? guestsRaw : 2;
@@ -453,6 +467,7 @@ export function FlightDetail() {
 }
 
 function FlightDetailBody() {
+  const defaults = defaultDates(useToday());
   const params = useSearchParams();
   const [chosenReturn, setChosenReturn] = useState("");
   const flight = FLIGHTS.find((item) => item.id === (params.get("id") ?? ""));
@@ -485,7 +500,7 @@ function FlightDetailBody() {
   const resultsHref = `/scenarios/travel/flights/?${flightSearchQuery({
     from: flight.from,
     to: flight.to,
-    depart: depart || "2026-11-02",
+    depart: depart || defaults.depart,
     ret,
     travellers,
     trip,
@@ -493,7 +508,7 @@ function FlightDetailBody() {
   const searchHref = `/scenarios/travel/?${flightSearchQuery({
     from: flight.from,
     to: flight.to,
-    depart: depart || "2026-11-02",
+    depart: depart || defaults.depart,
     ret,
     travellers,
     trip,

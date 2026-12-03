@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ScenarioSignIn } from "../../components/ScenarioSignIn";
 import { useLearner } from "../../lib/learner-session";
+import { useToday } from "../../lib/use-today";
 import { recordActivity } from "../../lib/activity-api";
 import { formatDay } from "../energy/energy-data";
 import { ACTION_LABELS, COLLECTION_POINT, findParcel, type DeliveryAction } from "../../../workers/practice-bank/src/shared/deliveries";
@@ -68,7 +69,8 @@ function TrackForm() {
 }
 
 function ParcelResult({ code }: { code: string }) {
-  const parcel = findParcel(code);
+  const today = useToday();
+  const parcel = useMemo(() => findParcel(code, today), [code, today]);
   const username = useLearner();
   const [identity, setIdentity] = useState<DeliveryIdentity | null>(null);
   const [requests, setRequests] = useState<DeliveryRequest[]>([]);

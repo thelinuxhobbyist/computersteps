@@ -165,7 +165,7 @@ export const JOB_EXERCISES: PublicExercise[] = [
     hint: "The closing date is under the job title, next to the date the job was posted.",
     startHref: "/scenarios/jobs/job/?id=wfj-1001",
     needsAccount: false,
-    check: { kind: "text", prompt: "On what date do applications close for the Northgate Storage warehouse operative?", example: "6 November 2026 or 06/11/2026" },
+    check: { kind: "text", prompt: "On what date do applications close for the Northgate Storage warehouse operative?", example: "the day, the month and the year, in words or as numbers" },
   },
   {
     id: "part-time-retail",
@@ -733,7 +733,7 @@ export const JOB_EXERCISES: PublicExercise[] = [
     hint: "The closing date is shown as Closes, next to the date the job was posted.",
     startHref: "/scenarios/jobs/job/?id=wfj-2004",
     needsAccount: false,
-    check: { kind: "text", prompt: "On what date do applications close for the receptionist at Acton Gate Rooms?", example: "18 November 2026 or 18/11/2026" },
+    check: { kind: "text", prompt: "On what date do applications close for the receptionist at Acton Gate Rooms?", example: "the day, the month and the year, in words or as numbers" },
   },
 ];
 
